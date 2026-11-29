@@ -29,7 +29,7 @@
   --bg:#f5f6f8; --panel:#fff; --ink:#1d2129; --muted:#5f6878; --faint:#9aa3b2;
   --line:#e6e8ec; --hover:#f0f2f6; --accent:#4f46e5; --accent-soft:#eef0ff;
   --shadow:0 1px 2px rgba(20,24,40,.06),0 6px 20px rgba(20,24,40,.07);
-  --c-start:#e11d48; --c-agent:#7c3aed; --c-command:#2563eb; --c-skill:#059669; --c-rule:#d97706; --c-reference:#0891b2;
+  --c-start:#e11d48; --c-agent:#7c3aed; --c-command:#2563eb; --c-skill:#059669; --c-rule:#d97706; --c-reference:#0891b2; --c-outputstyle:#9333ea;
   --code-bg:#f3f4f7;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -684,7 +684,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     sdlcLeg2:{vi:"vòng lặp phản hồi — Maintain quay lại Plan", en:"feedback loop — Maintain returns to Plan"},
     sdlcLeg3:{vi:"giai đoạn tự chạy, không cần người", en:"stage runs itself, no human in the loop"},
     typesTitle:{vi:"Các loại nội dung", en:"Content types"},
-    typesSub:{vi:"5 loại: Agent · Command · Skill · Rule · Reference (+ điểm bắt đầu).", en:"5 types: Agent · Command · Skill · Rule · Reference (+ entry point)."},
+    typesSub:{vi:"6 loại: Agent · Command · Skill · Rule · Reference · Output Style (+ điểm bắt đầu).", en:"6 types: Agent · Command · Skill · Rule · Reference · Output Style (+ entry point)."},
     codeNote:{vi:"— đoạn code, xem đầy đủ trên GitHub —", en:"— code block, see full source on GitHub —"},
     copyCmd: {vi:"Copy lệnh", en:"Copy command"},
     okOpen:  {vi:"Đang mở GitHub…", en:"Opening GitHub…"},    okL:     {vi:"Đã copy link", en:"Link copied"},
@@ -699,6 +699,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     skill:    {icon:"puzzle", color:"var(--c-skill)", vi:"Skill", en:"Skill", wv:"Kỹ năng tự kích hoạt", we:"Auto skill", hv:"Tự bật khi bạn mô tả đúng việc, hoặc gọi /tên.", he:"Auto-activates when you describe the task, or call /name."},
     rule:     {icon:"ruler", color:"var(--c-rule)", vi:"Rule", en:"Rule", wv:"Luật luôn bật", we:"Always-on rule", hv:"Ràng buộc Claude luôn tuân thủ trong mọi phiên.", he:"A constraint Claude always follows every session."},
     reference:{icon:"book-open", color:"var(--c-reference)", vi:"Reference", en:"Reference", wv:"Tài liệu tra cứu", we:"Reference doc", hv:"Kiến thức sâu, Claude tự đọc khi làm đúng mảng.", he:"Deep knowledge Claude reads when working in that area."},
+    "output-style":{icon:"mic-vocal", color:"var(--c-outputstyle)", vi:"Output Style", en:"Output Style", wv:"Cách trả lời", we:"Response style", hv:"Đổi cách Claude trình bày câu trả lời — gọn, dạy học, hay dễ hiểu.", he:"Changes how Claude presents answers — concise, teaching, or plain."},
   };
   const TAGS = {
     infra:     {vi:"Hạ tầng & Deploy", en:"Infra & Deploy", icon:"server"},
@@ -926,7 +927,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     const c = pool.reduce((a,i)=>(a[i.type]=(a[i.type]||0)+1,a),{});
     $("#tabs").innerHTML =
       `<button class="tab" role="tab" data-type="all" aria-selected="${state.type==='all'}">${ic("layout-grid")} ${tr("allTypes")}<span class="n">${pool.length}</span></button>` +
-      ["start","agent","command","skill","rule","reference"].filter(k=>c[k]).map(k =>
+      ["start","agent","command","skill","rule","reference","output-style"].filter(k=>c[k]).map(k =>
         `<button class="tab" role="tab" data-type="${k}" aria-selected="${state.type===k}">${ic(TYPES[k].icon)} ${typeLabel(k)}<span class="n">${c[k]}</span></button>`).join("");
   }
   function buildAcc(){

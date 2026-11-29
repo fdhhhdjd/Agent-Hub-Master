@@ -308,6 +308,12 @@ def collect_master():
         items.append(make_item("rule", "master", f.stem, f, ROOT, invoke="Luôn bật — nạp qua CLAUDE.md"))
     for f in sorted((C / "references").rglob("*.md")):
         items.append(make_item("reference", "master", f.relative_to(C / "references").with_suffix("").as_posix(), f, ROOT, invoke="Tra cứu khi cần"))
+    osdir = C / "output-styles"
+    if osdir.exists():
+        for f in sorted(osdir.glob("*.md")):
+            if f.stem.lower() == "readme":
+                continue
+            items.append(make_item("output-style", "master", f.stem, f, ROOT, invoke=f"/output-style {f.stem}"))
     return items
 
 
