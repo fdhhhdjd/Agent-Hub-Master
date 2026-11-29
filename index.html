@@ -146,6 +146,14 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .g .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
 .g .ic .i{width:19px;height:19px}
 .g-tx{min-inline-size:0}
+.g{cursor:pointer}
+.g:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.g-more{margin-top:8px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:999px;padding:4px 10px;cursor:pointer;transition:background .15s}
+.g-more:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.g-more .i{width:14px;height:14px}
+.lcard.hl,.lt-row.hl{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px;background:color-mix(in srgb,var(--accent) 8%,var(--panel));animation:hlPulse 1.1s ease 2}
+@keyframes hlPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent)}}
+@media (prefers-reduced-motion:reduce){.lcard.hl,.lt-row.hl{animation:none}}
 .g b{display:block;font-size:13.5px;line-height:1.32;min-height:2.64em}
 .g span{font-size:12px;color:var(--muted);display:block;margin-top:3px}
 
@@ -684,6 +692,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     sdlcLeg2:{vi:"vòng lặp phản hồi — Maintain quay lại Plan", en:"feedback loop — Maintain returns to Plan"},
     sdlcLeg3:{vi:"giai đoạn tự chạy, không cần người", en:"stage runs itself, no human in the loop"},
     typesTitle:{vi:"Các loại nội dung", en:"Content types"},
+    explainBtn:{vi:"Giải thích", en:"Explain"},
+    explainAria:{vi:"Giải thích và xem cấu trúc thư mục", en:"Explain and view the folder structure"},
     typesSub:{vi:"6 loại: Agent · Command · Skill · Rule · Reference · Output Style (+ điểm bắt đầu).", en:"6 types: Agent · Command · Skill · Rule · Reference · Output Style (+ entry point)."},
     codeNote:{vi:"— đoạn code, xem đầy đủ trên GitHub —", en:"— code block, see full source on GitHub —"},
     copyCmd: {vi:"Copy lệnh", en:"Copy command"},
@@ -906,11 +916,15 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   }
   function buildGuide(){
     const cards = Object.entries(TYPES).filter(([k])=>k!=="all").map(([k,t],idx) =>
-      `<div class="g" style="--i:${idx}"><div class="ic" style="background:color-mix(in srgb,${t.color} 15%,transparent);color:${t.color}">${ic(t.icon)}</div>
-       <div class="g-tx"><b>${t[lang]} · ${t["w"+lang[0]]}</b><span>${t["h"+lang[0]]}</span></div></div>`).join("");
+      `<div class="g" style="--i:${idx}" data-learn="${k}" role="button" tabindex="0" aria-label="${t[lang]} · ${tr("explainAria")}"><div class="ic" style="background:color-mix(in srgb,${t.color} 15%,transparent);color:${t.color}">${ic(t.icon)}</div>
+       <div class="g-tx"><b>${t[lang]} · ${t["w"+lang[0]]}</b><span>${t["h"+lang[0]]}</span>
+       <button type="button" class="g-more" data-learn="${k}" tabindex="-1">${ic("folder-tree")} ${tr("explainBtn")}</button></div></div>`).join("");
     $("#gwrap").innerHTML = foldHeader("layout-grid", tr("typesTitle"), tr("typesSub")) +
       `<div class="fold-b"><div class="guide in">${cards}</div></div>`;
     applyFold($("#gwrap"), "guide", true);
+    const g = $("#gwrap .guide");
+    g.onclick = e => { const el = e.target.closest("[data-learn]"); if (el) openLearn(el.dataset.learn); };
+    g.onkeydown = e => { if ((e.key==="Enter"||e.key===" ") && e.target.matches(".g[data-learn]")) { e.preventDefault(); openLearn(e.target.dataset.learn); } };
   }
   function buildColls(){
     const c = items.reduce((a,i)=>(a[i.source]=(a[i.source]||0)+1,a),{});
@@ -1126,9 +1140,24 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   $("#toggleGuide").onclick = openAbout;
   $("#aboutClose").onclick = closeAbout;
   $("#aScrim").onclick = closeAbout;
-  function openLearn(){ $("#learn").classList.add("open"); $("#lScrim").classList.add("open"); $("#learn").setAttribute("aria-hidden","false"); paintIcons(); }
+  // Loại nội dung → mục tương ứng trong popup Giải thích (thẻ + dòng trong cây thư mục).
+  const LEARN_KEY = {start:"CLAUDE.md", agent:"agents/", command:"commands/", skill:"skills/", rule:"rules/", reference:"references/", "output-style":"output-styles/"};
+  let learnHlTimer;
+  function focusLearn(k){
+    const name = LEARN_KEY[k]; const box = $("#learn");
+    box.querySelectorAll(".hl").forEach(x => x.classList.remove("hl"));
+    if (!name) { box.scrollTop = 0; return; }
+    const card = [...box.querySelectorAll(".lcard")].find(c => (c.querySelector(".lc-top code")||{}).textContent === name);
+    const row = [...box.querySelectorAll(".l-tree .lt-row")].find(r => (r.querySelector("b")||{}).textContent === name);
+    [row, card].forEach(x => x && x.classList.add("hl"));
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (card) setTimeout(() => card.scrollIntoView({behavior: smooth ? "smooth" : "auto", block: "center"}), 140);
+    clearTimeout(learnHlTimer);
+    learnHlTimer = setTimeout(() => [row, card].forEach(x => x && x.classList.remove("hl")), 4000);
+  }
+  function openLearn(k){ $("#learn").classList.add("open"); $("#lScrim").classList.add("open"); $("#learn").setAttribute("aria-hidden","false"); paintIcons(); focusLearn(typeof k === "string" ? k : null); }
   function closeLearn(){ $("#learn").classList.remove("open"); $("#lScrim").classList.remove("open"); $("#learn").setAttribute("aria-hidden","true"); }
-  $("#learnBtn").onclick = openLearn;
+  $("#learnBtn").onclick = () => openLearn();
   $("#learnClose").onclick = closeLearn;
   $("#lScrim").onclick = closeLearn;
 
