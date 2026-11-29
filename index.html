@@ -308,6 +308,64 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .ab-list li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .ab-list li .i{width:16px;height:16px;color:var(--accent);margin-top:2px;flex:none}
 .ab-close{position:absolute;top:15px;right:15px;border:0;background:var(--hover);width:32px;height:32px;border-radius:9px;display:grid;place-items:center}
+.learn-btn{gap:6px}
+.learn-btn .i{width:16px;height:16px;color:var(--accent)}
+.learn{position:fixed;z-index:22;top:50%;left:50%;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;transition:.2s;width:min(940px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.32);padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+.learn.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.l-hero{padding:26px 26px 20px;background:linear-gradient(135deg,var(--accent-soft),transparent 70%);border-radius:20px 20px 0 0}
+.l-badge{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+.l-badge .i{width:14px;height:14px}
+.l-hero h3{margin:12px 0 4px;font-size:21px;padding-right:40px;color:var(--ink)}
+.l-hero p{margin:0;color:var(--muted);font-size:14px;max-width:62ch}
+.l-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 26px;border-bottom:1px solid var(--line)}
+.lf-node{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;font-weight:600;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 11px;line-height:1.2}
+.lf-node .i{width:15px;height:15px;color:var(--accent)}
+.lf-node small{font-weight:500;font-size:10.5px;color:var(--faint)}
+.lf-brain{border-color:color-mix(in srgb,#e11d48 40%,var(--line))}
+.lf-brain .i{color:#e11d48}
+.lf-claude{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.lf-arrow .i{width:18px;height:18px;color:var(--faint)}
+.lf-pullwrap{display:flex;flex-direction:column;gap:4px}
+.lf-pull{font-size:12px;color:var(--muted)}.lf-pull b{color:var(--ink)}
+.lf-pull.soft{color:var(--faint);display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.lf-pull.soft .i{width:13px;height:13px;color:var(--accent)}
+.l-tree-wrap{padding:16px 26px 2px}
+.l-sub{display:flex;align-items:center;gap:7px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);font-weight:600;margin-bottom:10px}
+.l-sub .i{width:15px;height:15px;color:var(--accent)}
+.l-tree{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:"JetBrains Mono",monospace}
+.lt-row{display:flex;align-items:center;gap:7px;padding:3.5px 0;font-size:13px;color:var(--ink)}
+.lt-row .i{width:16px;height:16px;color:hsl(var(--h) 60% 48%);flex:none}
+.lt-root{font-size:14px;margin-bottom:2px}
+.lt-con{color:var(--faint);white-space:pre}
+.lt-row b{font-weight:700}
+.lt-note{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:12px;color:var(--muted);font-weight:400;margin-left:2px}
+.lt-note code{font-family:"JetBrains Mono",monospace;font-size:11.5px;background:var(--code-bg);padding:0 4px;border-radius:5px}
+.lt-ext{margin-top:6px;padding-top:9px;border-top:1px dashed var(--line)}
+:root[data-theme="dark"] .lt-row .i{color:hsl(var(--h) 60% 68%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lt-row .i{color:hsl(var(--h) 60% 68%)}}
+@media (max-width:560px){.l-tree-wrap{padding-left:18px;padding-right:18px}.lt-note{display:none}}
+.l-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;padding:18px 26px}
+.lcard{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid hsl(var(--h) 70% 55%);border-radius:12px;padding:13px 14px;transition:transform .12s,box-shadow .12s}
+.lcard:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,24,40,.1)}
+.lc-ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,hsl(var(--h) 70% 50%) 16%,transparent)}
+.lc-ic .i{width:21px;height:21px;color:hsl(var(--h) 60% 42%)}
+.lc-body{min-width:0}
+.lc-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:4px}
+.lc-top code{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--ink);background:var(--code-bg);padding:1px 6px;border-radius:6px}
+.lc-tag{font-size:11.5px;font-weight:600;color:hsl(var(--h) 55% 45%)}
+.lcard p{margin:0 0 5px;font-size:13px;color:var(--muted);line-height:1.5}
+.lcard p b{color:var(--ink)}
+.lcard code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code-bg);padding:0 4px;border-radius:5px;color:var(--ink)}
+.lc-eg{display:block;font-size:12px;color:var(--faint)}
+.l-memo{margin:4px 26px 0;padding:12px 14px;background:var(--accent-soft);border-radius:12px;font-size:13px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.l-memo .i{width:17px;height:17px;color:var(--accent);flex:none;margin-top:2px}
+:root[data-theme="dark"] .lc-ic .i{color:hsl(var(--h) 65% 70%)}
+:root[data-theme="dark"] .lc-tag{color:hsl(var(--h) 60% 68%)}
+:root[data-theme="dark"] .lcard{border-left-color:hsl(var(--h) 55% 58%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-ic .i{color:hsl(var(--h) 65% 70%)}
+:root:not([data-theme="light"]) .lc-tag{color:hsl(var(--h) 60% 68%)}
+:root:not([data-theme="light"]) .lcard{border-left-color:hsl(var(--h) 55% 58%)}}
+@media (max-width:560px){.l-hero{padding:20px 18px 16px}.l-flow,.l-grid{padding-left:18px;padding-right:18px}.l-memo{margin-left:18px;margin-right:18px}}
 @media (max-width:720px){
   .wrap{padding:14px 12px 60px}
   header.top{gap:8px 8px;margin-bottom:12px}
@@ -352,6 +410,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     </a>
     <div class="actions">
       <button class="intro-link" id="toggleGuide" aria-expanded="true"><i data-lucide="info" class="i"></i> <span data-t="intro"></span></button>
+      <button class="btn learn-btn" id="learnBtn" aria-haspopup="dialog"><i data-lucide="book-open-check" class="i"></i> <span>Giải thích</span></button>
       <button class="btn icon-btn lang" id="langBtn" title="Ngôn ngữ / Language"><i data-lucide="languages" class="i"></i><span id="langLbl">VI</span></button>
       <button class="btn icon-btn" id="themeBtn" aria-label="Sáng/Tối"><i data-lucide="sun-moon" class="i"></i></button>
       <a class="btn course" id="courseBtn"><i data-lucide="graduation-cap" class="i"></i> <span data-t="course"></span></a>
@@ -399,6 +458,108 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   <button class="ab-close" id="aboutClose" aria-label="Đóng"></button>
   <h3 id="aboutTitle"></h3>
   <div id="aboutBody"></div>
+</div>
+<div class="scrim" id="lScrim"></div>
+<div class="learn" id="learn" role="dialog" aria-modal="true" aria-labelledby="learnTitle" aria-hidden="true">
+  <button class="ab-close" id="learnClose" aria-label="Đóng"><i data-lucide="x" class="i"></i></button>
+  <div class="l-hero">
+    <span class="l-badge"><i data-lucide="folder-cog" class="i"></i> .claude/</span>
+    <h3 id="learnTitle">Bộ não phụ của Claude cho dự án này</h3>
+    <p>Mỗi thư mục dạy Claude một kiểu việc. Bấm hiểu từng cái trong 10 giây — không cần biết code.</p>
+  </div>
+
+  <div class="l-flow" aria-label="Cách các phần phối hợp">
+    <span class="lf-node lf-brain"><i data-lucide="scroll-text" class="i"></i> CLAUDE.md<small>đọc đầu tiên</small></span>
+    <span class="lf-arrow"><i data-lucide="arrow-right" class="i"></i></span>
+    <span class="lf-node lf-claude"><i data-lucide="sparkles" class="i"></i> Claude<small>làm việc</small></span>
+    <span class="lf-arrow"><i data-lucide="arrow-right" class="i"></i></span>
+    <span class="lf-pullwrap">
+      <span class="lf-pull">rút khi cần: <b>skills · commands · agents · rules · references</b></span>
+      <span class="lf-pull soft"><i data-lucide="bell-ring" class="i"></i> hooks canh chừng · <i data-lucide="mic-vocal" class="i"></i> output-styles đổi giọng</span>
+    </span>
+  </div>
+
+  <div class="l-tree-wrap">
+    <div class="l-sub"><i data-lucide="folder-tree" class="i"></i> Cấu trúc thư mục</div>
+    <div class="l-tree" role="img" aria-label="Cây thư mục .claude trong dự án">
+      <div class="lt-row lt-root"><i data-lucide="folder-open" class="i" style="color:var(--accent)"></i> <b>.claude/</b></div>
+      <div class="lt-row" style="--h:255"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>skills/</b><span class="lt-note">tủ sách hướng dẫn — tự kích hoạt</span></div>
+      <div class="lt-row" style="--h:212"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>commands/</b><span class="lt-note">lệnh <code>/slash</code></span></div>
+      <div class="lt-row" style="--h:162"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>agents/</b><span class="lt-note">nhân viên chuyên môn</span></div>
+      <div class="lt-row" style="--h:32"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>rules/</b><span class="lt-note">luật luôn bật</span></div>
+      <div class="lt-row" style="--h:190"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>references/</b><span class="lt-note">tài liệu tra cứu</span></div>
+      <div class="lt-row" style="--h:330"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>hooks/</b><span class="lt-note">chuông báo tự động</span></div>
+      <div class="lt-row" style="--h:285"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>output-styles/</b><span class="lt-note">chế độ giọng nói</span></div>
+      <div class="lt-row" style="--h:135"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>plans/</b><span class="lt-note">sổ kế hoạch</span></div>
+      <div class="lt-row" style="--h:225"><span class="lt-con">└─</span><i data-lucide="file-cog" class="i"></i> <b>settings.json</b><span class="lt-note">bảng công tắc</span></div>
+      <div class="lt-row lt-ext" style="--h:4"><i data-lucide="file-text" class="i"></i> <b>CLAUDE.md</b><span class="lt-note">ở gốc dự án — nội quy, đọc đầu tiên</span></div>
+    </div>
+  </div>
+
+  <div class="l-grid"
+    <div class="lcard" style="--h:4">
+      <span class="lc-ic"><i data-lucide="scroll-text" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>CLAUDE.md</code><span class="lc-tag">Nội quy lớp học</span></div>
+      <p>Luôn được đọc <b>ĐẦU TIÊN</b>, trước mọi việc. Nói cho Claude biết luật của dự án.</p>
+      <span class="lc-eg">VD: "Trả lời tiếng Việt, tiết kiệm chữ, đặt file đúng chỗ."</span></div>
+    </div>
+    <div class="lcard" style="--h:255">
+      <span class="lc-ic"><i data-lucide="puzzle" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>skills/</code><span class="lc-tag">Tủ sách hướng dẫn</span></div>
+      <p>Gặp đúng việc thì tự rút đúng cuốn ra đọc — không ôm hết cho nặng đầu.</p>
+      <span class="lc-eg">VD: hỏi về Kafka → tự mở skill <code>kafka</code>.</span></div>
+    </div>
+    <div class="lcard" style="--h:212">
+      <span class="lc-ic"><i data-lucide="square-terminal" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>commands/</code><span class="lc-tag">Nút bấm tắt</span></div>
+      <p>Gõ <code>/lệnh</code> là chạy nguyên một quy trình soạn sẵn.</p>
+      <span class="lc-eg">VD: <code>/build</code>, <code>/seo</code>, <code>/harden</code>.</span></div>
+    </div>
+    <div class="lcard" style="--h:162">
+      <span class="lc-ic"><i data-lucide="users-round" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>agents/</code><span class="lc-tag">Nhân viên chuyên môn</span></div>
+      <p>Gọi đúng người cho đúng việc, mỗi người một vai.</p>
+      <span class="lc-eg">VD: Kiến trúc sư, Quản lý dự án, Designer.</span></div>
+    </div>
+    <div class="lcard" style="--h:32">
+      <span class="lc-ic"><i data-lucide="ruler" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>rules/</code><span class="lc-tag">Luật luôn bật</span></div>
+      <p>Áp dụng mọi lúc, không cần gọi — như nội quy ngầm.</p>
+      <span class="lc-eg">VD: tiết kiệm token, đặt tên chuẩn, để file đúng thư mục.</span></div>
+    </div>
+    <div class="lcard" style="--h:190">
+      <span class="lc-ic"><i data-lucide="library" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>references/</code><span class="lc-tag">Tủ tài liệu tra cứu</span></div>
+      <p>Mở ra xem khi đụng tới — kiến thức dùng lại nhiều lần.</p>
+      <span class="lc-eg">VD: auth-flow, docker, RBAC.</span></div>
+    </div>
+    <div class="lcard" style="--h:330">
+      <span class="lc-ic"><i data-lucide="bell-ring" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>hooks/</code><span class="lc-tag">Chuông báo tự động</span></div>
+      <p>Đụng việc nhạy cảm là kêu nhắc liền, tự chạy không cần ai bấm.</p>
+      <span class="lc-eg">VD: định xoá file → nhắc Write Guard.</span></div>
+    </div>
+    <div class="lcard" style="--h:285">
+      <span class="lc-ic"><i data-lucide="mic-vocal" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>output-styles/</code><span class="lc-tag">Chế độ giọng nói</span></div>
+      <p>Đổi cách Claude trả lời: súc tích, dạy học, hay review khắt khe.</p>
+      <span class="lc-eg">VD: <code>/output-style Súc tích</code>.</span></div>
+    </div>
+    <div class="lcard" style="--h:135">
+      <span class="lc-ic"><i data-lucide="list-checks" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>plans/</code><span class="lc-tag">Sổ kế hoạch</span></div>
+      <p>Ghi đang làm gì, xong tới đâu — Claude tự cập nhật tiến độ.</p>
+      <span class="lc-eg">VD: plan tính năng, đánh dấu việc đã xong.</span></div>
+    </div>
+    <div class="lcard" style="--h:225">
+      <span class="lc-ic"><i data-lucide="sliders-horizontal" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>settings.json</code><span class="lc-tag">Bảng công tắc</span></div>
+      <p>Bật hook nào chạy, cho phép lệnh gì — cấu hình của bộ máy.</p>
+      <span class="lc-eg">VD: wire 3 hook nhắc việc vào sự kiện gửi prompt.</span></div>
+    </div>
+  </div>
+
+  <p class="l-memo"><i data-lucide="lightbulb" class="i"></i> <b>Nhớ nhanh:</b> CLAUDE.md = luật · skills/commands/agents = việc · rules = ràng buộc luôn bật · references = tra cứu · hooks = canh chừng · output-styles = giọng nói.</p>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
@@ -905,10 +1066,16 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   $("#toggleGuide").onclick = openAbout;
   $("#aboutClose").onclick = closeAbout;
   $("#aScrim").onclick = closeAbout;
+  function openLearn(){ $("#learn").classList.add("open"); $("#lScrim").classList.add("open"); $("#learn").setAttribute("aria-hidden","false"); paintIcons(); }
+  function closeLearn(){ $("#learn").classList.remove("open"); $("#lScrim").classList.remove("open"); $("#learn").setAttribute("aria-hidden","true"); }
+  $("#learnBtn").onclick = openLearn;
+  $("#learnClose").onclick = closeLearn;
+  $("#lScrim").onclick = closeLearn;
 
   $("#scrim").onclick = close;
   document.addEventListener("keydown", e => {
-    if (e.key==="Escape" && $("#about").classList.contains("open")) closeAbout();
+    if (e.key==="Escape" && $("#learn").classList.contains("open")) closeLearn();
+    else if (e.key==="Escape" && $("#about").classList.contains("open")) closeAbout();
     else if (e.key==="Escape" && cur) close();
     else if (e.key==="/" && !cur && document.activeElement!==$("#q")) { e.preventDefault(); $("#q").focus(); }
     else if (e.key==="Tab" && cur) {
