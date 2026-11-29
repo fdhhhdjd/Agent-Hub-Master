@@ -55,7 +55,7 @@ def hub_excluded(it):
     if it["type"] == "command":
         return low not in KEEP_COMMAND_SLUGS
     if it["type"] == "skill":
-        return base in EXCLUDE_SKILL_SLUGS or low.startswith("kafka")
+        return base in EXCLUDE_SKILL_SLUGS or low.startswith("kafka-")
     return False
 SECOPS_VI = json.loads((HUB / "secops-vi.json").read_text(encoding="utf-8")) if (HUB / "secops-vi.json").exists() else {}
 
