@@ -464,8 +464,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   <button class="ab-close" id="learnClose" aria-label="Đóng"><i data-lucide="x" class="i"></i></button>
   <div class="l-hero">
     <span class="l-badge"><i data-lucide="folder-cog" class="i"></i> .claude/</span>
-    <h3 id="learnTitle">Bộ não phụ của Claude cho dự án này</h3>
-    <p>Mỗi thư mục dạy Claude một kiểu việc. Bấm hiểu từng cái trong 10 giây — không cần biết code.</p>
+    <h3 id="learnTitle">Claude làm việc theo dự án của bạn nhờ thư mục này</h3>
+    <p>Mỗi thư mục và file lo một việc riêng. Giải thích thật đơn giản cho người mới — không cần biết code.</p>
   </div>
 
   <div class="l-flow" aria-label="Cách các phần phối hợp">
@@ -475,7 +475,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     <span class="lf-arrow"><i data-lucide="arrow-right" class="i"></i></span>
     <span class="lf-pullwrap">
       <span class="lf-pull">rút khi cần: <b>skills · commands · agents · rules · references</b></span>
-      <span class="lf-pull soft"><i data-lucide="bell-ring" class="i"></i> hooks canh chừng · <i data-lucide="mic-vocal" class="i"></i> output-styles đổi giọng</span>
+      <span class="lf-pull soft"><i data-lucide="bell-ring" class="i"></i> hooks tự động nhắc · <i data-lucide="mic-vocal" class="i"></i> output-styles đổi cách trình bày</span>
     </span>
   </div>
 
@@ -483,83 +483,98 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     <div class="l-sub"><i data-lucide="folder-tree" class="i"></i> Cấu trúc thư mục</div>
     <div class="l-tree" role="img" aria-label="Cây thư mục .claude trong dự án">
       <div class="lt-row lt-root"><i data-lucide="folder-open" class="i" style="color:var(--accent)"></i> <b>.claude/</b></div>
-      <div class="lt-row" style="--h:255"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>skills/</b><span class="lt-note">tủ sách hướng dẫn — tự kích hoạt</span></div>
-      <div class="lt-row" style="--h:212"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>commands/</b><span class="lt-note">lệnh <code>/slash</code></span></div>
-      <div class="lt-row" style="--h:162"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>agents/</b><span class="lt-note">nhân viên chuyên môn</span></div>
+      <div class="lt-row" style="--h:255"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>skills/</b><span class="lt-note">cẩm nang theo việc — tự kích hoạt</span></div>
+      <div class="lt-row" style="--h:212"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>commands/</b><span class="lt-note">lệnh tắt <code>/tên</code></span></div>
+      <div class="lt-row" style="--h:162"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>agents/</b><span class="lt-note">vai chuyên môn</span></div>
       <div class="lt-row" style="--h:32"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>rules/</b><span class="lt-note">luật luôn bật</span></div>
       <div class="lt-row" style="--h:190"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>references/</b><span class="lt-note">tài liệu tra cứu</span></div>
-      <div class="lt-row" style="--h:330"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>hooks/</b><span class="lt-note">chuông báo tự động</span></div>
-      <div class="lt-row" style="--h:285"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>output-styles/</b><span class="lt-note">chế độ giọng nói</span></div>
+      <div class="lt-row" style="--h:330"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>hooks/</b><span class="lt-note">tự động theo sự kiện</span></div>
+      <div class="lt-row" style="--h:285"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>output-styles/</b><span class="lt-note">cách trình bày trả lời</span></div>
       <div class="lt-row" style="--h:135"><span class="lt-con">├─</span><i data-lucide="folder" class="i"></i> <b>plans/</b><span class="lt-note">sổ kế hoạch</span></div>
-      <div class="lt-row" style="--h:225"><span class="lt-con">└─</span><i data-lucide="file-cog" class="i"></i> <b>settings.json</b><span class="lt-note">bảng công tắc</span></div>
-      <div class="lt-row lt-ext" style="--h:4"><i data-lucide="file-text" class="i"></i> <b>CLAUDE.md</b><span class="lt-note">ở gốc dự án — nội quy, đọc đầu tiên</span></div>
+      <div class="lt-row" style="--h:225"><span class="lt-con">└─</span><i data-lucide="file-cog" class="i"></i> <b>settings.json</b><span class="lt-note">cấu hình bộ máy</span></div>
+      <div class="lt-row lt-ext"><span class="lt-note" style="margin-left:0;font-style:italic">Ở gốc dự án (ngoài <code>.claude/</code>):</span></div>
+      <div class="lt-row" style="--h:4"><i data-lucide="file-text" class="i"></i> <b>CLAUDE.md</b><span class="lt-note">luật + bản đồ dự án, đọc đầu tiên</span></div>
+      <div class="lt-row" style="--h:14"><i data-lucide="file-lock-2" class="i"></i> <b>CLAUDE.local.md</b><span class="lt-note">luật riêng máy bạn (không commit)</span></div>
+      <div class="lt-row" style="--h:200"><i data-lucide="plug" class="i"></i> <b>.mcp.json</b><span class="lt-note">kết nối công cụ ngoài</span></div>
     </div>
   </div>
 
-  <div class="l-grid"
+  <div class="l-grid">
     <div class="lcard" style="--h:4">
       <span class="lc-ic"><i data-lucide="scroll-text" class="i"></i></span>
-      <div class="lc-body"><div class="lc-top"><code>CLAUDE.md</code><span class="lc-tag">Nội quy lớp học</span></div>
-      <p>Luôn được đọc <b>ĐẦU TIÊN</b>, trước mọi việc. Nói cho Claude biết luật của dự án.</p>
-      <span class="lc-eg">VD: "Trả lời tiếng Việt, tiết kiệm chữ, đặt file đúng chỗ."</span></div>
+      <div class="lc-body"><div class="lc-top"><code>CLAUDE.md</code><span class="lc-tag">Luật + bản đồ dự án</span></div>
+      <p>File Claude đọc <b>ĐẦU TIÊN</b> mỗi phiên. Vừa là nội quy chung (ngôn ngữ, phong cách, điều cấm), vừa là bản tóm tắt cả dự án để Claude biết ở đâu có gì.</p>
+      <span class="lc-eg">VD: "Trả lời tiếng Việt, gọn" + chỉ ra skill/rule nằm ở đâu.</span></div>
     </div>
     <div class="lcard" style="--h:255">
       <span class="lc-ic"><i data-lucide="puzzle" class="i"></i></span>
-      <div class="lc-body"><div class="lc-top"><code>skills/</code><span class="lc-tag">Tủ sách hướng dẫn</span></div>
-      <p>Gặp đúng việc thì tự rút đúng cuốn ra đọc — không ôm hết cho nặng đầu.</p>
-      <span class="lc-eg">VD: hỏi về Kafka → tự mở skill <code>kafka</code>.</span></div>
+      <div class="lc-body"><div class="lc-top"><code>skills/</code><span class="lc-tag">Cẩm nang theo việc</span></div>
+      <p>Mỗi kỹ năng là một cuốn cẩm nang cho một loại việc. Claude tự mở đúng cuốn khi gặp việc khớp — không ôm hết cho nặng.</p>
+      <span class="lc-eg">VD: hỏi về Kafka → Claude tự mở skill <code>kafka</code>.</span></div>
     </div>
     <div class="lcard" style="--h:212">
       <span class="lc-ic"><i data-lucide="square-terminal" class="i"></i></span>
-      <div class="lc-body"><div class="lc-top"><code>commands/</code><span class="lc-tag">Nút bấm tắt</span></div>
-      <p>Gõ <code>/lệnh</code> là chạy nguyên một quy trình soạn sẵn.</p>
-      <span class="lc-eg">VD: <code>/build</code>, <code>/seo</code>, <code>/harden</code>.</span></div>
+      <div class="lc-body"><div class="lc-top"><code>commands/</code><span class="lc-tag">Lệnh tắt /tên</span></div>
+      <p>Gõ <code>/tên</code> để chạy sẵn một quy trình dài đã soạn trước — khỏi mô tả lại từng bước.</p>
+      <span class="lc-eg">VD: <code>/build</code> dựng tính năng, <code>/seo</code> tối ưu SEO.</span></div>
     </div>
     <div class="lcard" style="--h:162">
       <span class="lc-ic"><i data-lucide="users-round" class="i"></i></span>
-      <div class="lc-body"><div class="lc-top"><code>agents/</code><span class="lc-tag">Nhân viên chuyên môn</span></div>
-      <p>Gọi đúng người cho đúng việc, mỗi người một vai.</p>
-      <span class="lc-eg">VD: Kiến trúc sư, Quản lý dự án, Designer.</span></div>
+      <div class="lc-body"><div class="lc-top"><code>agents/</code><span class="lc-tag">Vai chuyên môn</span></div>
+      <p>Nhân vật để Claude "nhập vai" khi cần một góc nhìn riêng, mỗi vai một chuyên môn.</p>
+      <span class="lc-eg">VD: Kiến trúc sư, Quản lý dự án, Tester.</span></div>
     </div>
     <div class="lcard" style="--h:32">
       <span class="lc-ic"><i data-lucide="ruler" class="i"></i></span>
       <div class="lc-body"><div class="lc-top"><code>rules/</code><span class="lc-tag">Luật luôn bật</span></div>
-      <p>Áp dụng mọi lúc, không cần gọi — như nội quy ngầm.</p>
-      <span class="lc-eg">VD: tiết kiệm token, đặt tên chuẩn, để file đúng thư mục.</span></div>
+      <p>Quy tắc áp dụng mọi lúc, không cần gọi — Claude luôn tuân theo trong mọi phiên.</p>
+      <span class="lc-eg">VD: luôn trả lời gọn, đặt tên chuẩn, để file đúng thư mục.</span></div>
     </div>
     <div class="lcard" style="--h:190">
       <span class="lc-ic"><i data-lucide="library" class="i"></i></span>
-      <div class="lc-body"><div class="lc-top"><code>references/</code><span class="lc-tag">Tủ tài liệu tra cứu</span></div>
-      <p>Mở ra xem khi đụng tới — kiến thức dùng lại nhiều lần.</p>
+      <div class="lc-body"><div class="lc-top"><code>references/</code><span class="lc-tag">Tài liệu tra cứu</span></div>
+      <p>Kiến thức sâu để tra khi làm đúng mảng đó — Claude tự đọc khi cần, không nạp sẵn.</p>
       <span class="lc-eg">VD: auth-flow, docker, RBAC.</span></div>
     </div>
     <div class="lcard" style="--h:330">
       <span class="lc-ic"><i data-lucide="bell-ring" class="i"></i></span>
-      <div class="lc-body"><div class="lc-top"><code>hooks/</code><span class="lc-tag">Chuông báo tự động</span></div>
-      <p>Đụng việc nhạy cảm là kêu nhắc liền, tự chạy không cần ai bấm.</p>
-      <span class="lc-eg">VD: định xoá file → nhắc Write Guard.</span></div>
+      <div class="lc-body"><div class="lc-top"><code>hooks/</code><span class="lc-tag">Tự động theo sự kiện</span></div>
+      <p>Lệnh tự chạy khi có việc nhất định xảy ra, không cần ai bấm.</p>
+      <span class="lc-eg">VD: khi bạn định xoá file → tự nhắc kiểm tra lại trước.</span></div>
     </div>
     <div class="lcard" style="--h:285">
       <span class="lc-ic"><i data-lucide="mic-vocal" class="i"></i></span>
-      <div class="lc-body"><div class="lc-top"><code>output-styles/</code><span class="lc-tag">Chế độ giọng nói</span></div>
-      <p>Đổi cách Claude trả lời: súc tích, dạy học, hay review khắt khe.</p>
-      <span class="lc-eg">VD: <code>/output-style Súc tích</code>.</span></div>
+      <div class="lc-body"><div class="lc-top"><code>output-styles/</code><span class="lc-tag">Cách trình bày trả lời</span></div>
+      <p>Đổi cách Claude trình bày câu trả lời: siêu gọn, giải thích cặn kẽ, hay theo một định dạng cố định.</p>
+      <span class="lc-eg">VD: bật <code>/output-style Súc tích</code> cho câu trả lời ngắn.</span></div>
     </div>
     <div class="lcard" style="--h:135">
       <span class="lc-ic"><i data-lucide="list-checks" class="i"></i></span>
       <div class="lc-body"><div class="lc-top"><code>plans/</code><span class="lc-tag">Sổ kế hoạch</span></div>
-      <p>Ghi đang làm gì, xong tới đâu — Claude tự cập nhật tiến độ.</p>
-      <span class="lc-eg">VD: plan tính năng, đánh dấu việc đã xong.</span></div>
+      <p>Nơi lưu kế hoạch dự án: đang làm gì, đã xong tới đâu — Claude tự cập nhật.</p>
+      <span class="lc-eg">VD: plan tính năng + đánh dấu việc đã hoàn thành.</span></div>
     </div>
     <div class="lcard" style="--h:225">
       <span class="lc-ic"><i data-lucide="sliders-horizontal" class="i"></i></span>
-      <div class="lc-body"><div class="lc-top"><code>settings.json</code><span class="lc-tag">Bảng công tắc</span></div>
-      <p>Bật hook nào chạy, cho phép lệnh gì — cấu hình của bộ máy.</p>
-      <span class="lc-eg">VD: wire 3 hook nhắc việc vào sự kiện gửi prompt.</span></div>
+      <div class="lc-body"><div class="lc-top"><code>settings.json</code><span class="lc-tag">Cấu hình bộ máy</span></div>
+      <p>Bật/tắt hook, và cấp quyền cho lệnh nào được phép chạy.</p>
+      <span class="lc-eg">VD: khai báo 3 hook nhắc việc chạy mỗi khi gửi prompt.</span></div>
+    </div>
+    <div class="lcard" style="--h:14">
+      <span class="lc-ic"><i data-lucide="file-lock-2" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>CLAUDE.local.md</code><span class="lc-tag">Luật riêng máy bạn</span></div>
+      <p>Giống CLAUDE.md nhưng chỉ cho máy bạn — không chia sẻ, không commit lên git. <i>(tùy chọn)</i></p>
+      <span class="lc-eg">VD: đường dẫn riêng, ghi chú cá nhân, thói quen của bạn.</span></div>
+    </div>
+    <div class="lcard" style="--h:200">
+      <span class="lc-ic"><i data-lucide="plug" class="i"></i></span>
+      <div class="lc-body"><div class="lc-top"><code>.mcp.json</code><span class="lc-tag">Kết nối công cụ ngoài</span></div>
+      <p>Khai báo MCP server để Claude dùng thêm công cụ bên ngoài. <i>(tùy chọn)</i></p>
+      <span class="lc-eg">VD: nối database, API nội bộ, hay trình duyệt.</span></div>
     </div>
   </div>
 
-  <p class="l-memo"><i data-lucide="lightbulb" class="i"></i> <b>Nhớ nhanh:</b> CLAUDE.md = luật · skills/commands/agents = việc · rules = ràng buộc luôn bật · references = tra cứu · hooks = canh chừng · output-styles = giọng nói.</p>
+  <p class="l-memo"><i data-lucide="lightbulb" class="i"></i> <b>Nhớ nhanh:</b> CLAUDE.md = luật + bản đồ dự án · skills/commands/agents = việc · rules = ràng buộc luôn bật · references = tra cứu · hooks = tự động · output-styles = cách trình bày.</p>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
