@@ -202,6 +202,23 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 @media (prefers-reduced-motion:reduce){ .g,.stage,.st-arrow,.loop-line,.loop-arrow,.loop-label{opacity:1 !important;transform:none !important} .sdlc.in .stage.hl,.sdlc.in .st-ic::after,.sdlc-head h2 .ttl{animation:none !important} }
 /* toolbar */
 .toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin-bottom:6px;display:flex;flex-direction:column;gap:10px}
+/* search — thanh tìm kiếm nổi bật (hero) */
+.searchbar{position:relative;display:flex;align-items:center;width:100%}
+.searchbar>.s-ic{position:absolute;left:15px;width:19px;height:19px;color:var(--muted);pointer-events:none;transition:color .15s;z-index:1}
+.searchbar:focus-within>.s-ic{color:var(--accent)}
+.searchbar input[type=search]{flex:1;width:100%;min-width:0;height:48px;padding:0 94px 0 46px;font-size:15px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.searchbar input[type=search]::placeholder{color:var(--faint)}
+.searchbar input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.searchbar input[type=search]:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.searchbar input[type=search]:focus,.searchbar input[type=search].on{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.searchbar .s-kbd{position:absolute;right:15px;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:23px;padding:0 7px;font:600 12px/1 "JetBrains Mono",monospace;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;pointer-events:none}
+.searchbar .s-clear{position:absolute;right:9px;width:33px;height:33px;border:0;border-radius:10px;background:var(--hover);color:var(--muted);display:none;place-items:center}
+.searchbar .s-clear .i{width:16px;height:16px}
+.searchbar .s-clear:hover{color:var(--ink);background:color-mix(in srgb,var(--accent) 13%,var(--hover))}
+.searchbar:focus-within .s-kbd{display:none}
+.searchbar input[type=search]:not(:placeholder-shown)~.s-kbd{display:none}
+.searchbar input[type=search]:not(:placeholder-shown)~.s-clear{display:grid}
+.row2 #ghScope{margin-left:auto}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
 .pill{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
 .pill .n{font-size:11px;background:var(--hover);padding:0 6px;border-radius:99px}
@@ -346,10 +363,15 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   <section class="fold gwrap" id="gwrap" aria-label="Các loại nội dung"></section>
 
   <div class="toolbar">
+    <div class="searchbar">
+      <i data-lucide="search" class="i s-ic"></i>
+      <input type="search" id="q" placeholder="Tìm kiếm…" autocomplete="off" spellcheck="false" aria-label="Tìm kiếm">
+      <kbd class="s-kbd">/</kbd>
+      <button class="s-clear" id="qClear" type="button" aria-label="Xoá tìm kiếm"><i data-lucide="x" class="i"></i></button>
+    </div>
     <div class="pills" id="colls" role="group" aria-label="Bộ"></div>
     <div class="row2">
       <div class="tabs" role="tablist" id="tabs"></div>
-      <input type="search" id="q" aria-label="Tìm kiếm">
       <button class="btn filt" id="filtBtn" aria-expanded="false"><i data-lucide="sliders-horizontal" class="i"></i> <span data-t="filter"></span></button>
       <div class="morefilters" id="moreFilters">
         <div class="seg" id="accSeg" role="group" aria-label="Public / Private"></div>
@@ -406,7 +428,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     allTypes:{vi:"Tất cả", en:"All"},
     allColl: {vi:"Tất cả các bộ", en:"All sets"},
     allTags: {vi:"Mọi chủ đề", en:"All topics"},
-    search:  {vi:"Tìm kiếm… (phím /)", en:"Search… (press /)"},
+    search:  {vi:"Tìm kiếm agent, skill, command, rule…", en:"Search agents, skills, commands, rules…"},
     items:   {vi:"mục", en:"items"},
     openRepo:{vi:"Mở repo bộ này", en:"Open this set on GitHub"},
     empty:   {vi:"Không tìm thấy mục nào. Thử từ khoá khác.", en:"Nothing found. Try another keyword."},
@@ -725,7 +747,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     if (!v) { runSearch(""); return; }          // xoá hết -> hiện lại ngay
     qTimer = setTimeout(() => runSearch(v), 220); // gõ xong mới tìm, hết nhảy liên tục
   };
-  $("#q").onkeydown = e => { if (e.key === "Enter") { clearTimeout(qTimer); runSearch(e.target.value.trim().toLowerCase()); } };
+  $("#q").onkeydown = e => { if (e.key === "Enter") { clearTimeout(qTimer); runSearch(e.target.value.trim().toLowerCase()); } else if (e.key === "Escape" && e.target.value) { e.stopPropagation(); clearSearch(); render(); paintIcons(); } };
+  { const qc = $("#qClear"); if (qc) qc.onclick = () => { clearSearch(); render(); paintIcons(); const el = $("#q"); if (el) el.focus(); }; }
 
   function filtered(){
     // Có từ khoá -> tìm TOÀN BỘ (bỏ qua bộ/loại/chủ đề/access), khớp đầu-từ + xếp hạng

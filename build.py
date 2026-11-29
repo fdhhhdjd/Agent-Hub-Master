@@ -33,6 +33,30 @@ BLOB = {k: v + "/blob/main/" for k, v in REPO.items()}
 # (Trạng thái repo GitHub 2026-09-30 — cập nhật nếu đổi public/private.)
 ACCESS = {"master": "private", "secops": "private", "mcp": "public"}
 OVERRIDES = json.loads((HUB / "overrides.json").read_text(encoding="utf-8")) if (HUB / "overrides.json").exists() else {}
+
+# --- Hub curation: ẩn khỏi trang (user cần thì tự lấy từ repo gốc) ---
+# Skill ẩn (so theo tên cuối của slug) + toàn bộ kafka. Reference: CHỈ giữ danh sách dưới.
+EXCLUDE_SKILL_SLUGS = {
+    "payment", "plans", "progressive-disclosure", "prompt-injection-defense",
+    "rabbitmq", "ha", "logo-design", "obsidian", "jenkins", "ai-code-review",
+    "policies", "prod-incident",
+}
+KEEP_REFERENCE_SLUGS = {"auth-flow", "docker", "rbac", "domain-ssl-checklist"}
+KEEP_COMMAND_SLUGS = {
+    "achitecture-plan", "build", "cicd-ai", "business-flow", "oss-blueprint",
+    "repo-scan", "logging", "logging-observability", "observability",
+}
+
+def hub_excluded(it):
+    base = it["slug"].split("/")[-1]
+    low = base.lower()
+    if it["type"] == "reference":
+        return low not in KEEP_REFERENCE_SLUGS
+    if it["type"] == "command":
+        return low not in KEEP_COMMAND_SLUGS
+    if it["type"] == "skill":
+        return base in EXCLUDE_SKILL_SLUGS or low.startswith("kafka")
+    return False
 SECOPS_VI = json.loads((HUB / "secops-vi.json").read_text(encoding="utf-8")) if (HUB / "secops-vi.json").exists() else {}
 
 # --- Tag: khoá -> danh sách từ khoá; khớp khi 1 token của đường dẫn/slug trùng,
@@ -390,7 +414,7 @@ def build_zips(items):
 
 
 def main():
-    items = collect_master() + collect_secops() + collect_mcp()
+    items = [it for it in collect_master() + collect_secops() + collect_mcp() if not hub_excluded(it)]
     data = {
         "generated": date.today().isoformat(),
         "repos": REPO,
