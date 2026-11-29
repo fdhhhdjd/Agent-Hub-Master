@@ -299,8 +299,11 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .toc li a{color:inherit;text-decoration:none}.toc li a:hover{color:var(--accent);text-decoration:underline}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;z-index:40;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.about{position:fixed;z-index:22;top:50%;left:50%;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;transition:.2s;width:min(620px,92vw);max-height:86dvh;overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.28);padding:22px 24px calc(24px + env(safe-area-inset-bottom))}
+.about{position:fixed;z-index:22;top:50%;left:50%;transform:translate(-50%,-44%) scale(.95);opacity:0;pointer-events:none;transition:opacity .26s ease,transform .4s cubic-bezier(.34,1.26,.46,1);width:min(620px,92vw);max-height:86dvh;overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.38);padding:22px 24px calc(24px + env(safe-area-inset-bottom))}
 .about.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#aScrim{background:rgba(10,12,20,.5)}
+#aScrim.open{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@media (prefers-reduced-motion:reduce){.about{transition:opacity .2s ease}.about,.about.open{transform:translate(-50%,-50%)}}
 .about h3{margin:0 0 4px;font-size:20px;padding-right:34px}
 .about h4{margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
 .about p{margin:0;color:var(--muted);font-size:14px}
@@ -310,8 +313,11 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .ab-close{position:absolute;top:15px;right:15px;border:0;background:var(--hover);width:32px;height:32px;border-radius:9px;display:grid;place-items:center}
 .learn-btn{gap:6px}
 .learn-btn .i{width:16px;height:16px;color:var(--accent)}
-.learn{position:fixed;z-index:22;top:50%;left:50%;transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;transition:.2s;width:min(940px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.32);padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+.learn{position:fixed;z-index:22;top:50%;left:50%;transform:translate(-50%,-44%) scale(.95);opacity:0;pointer-events:none;transition:opacity .26s ease,transform .4s cubic-bezier(.34,1.26,.46,1);width:min(940px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.38);padding:0 0 calc(18px + env(safe-area-inset-bottom))}
 .learn.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#lScrim{background:rgba(10,12,20,.5);transition:opacity .26s ease}
+#lScrim.open{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@media (prefers-reduced-motion:reduce){.learn{transition:opacity .2s ease}.learn,.learn.open{transform:translate(-50%,-50%)}}
 .l-hero{padding:26px 26px 20px;background:linear-gradient(135deg,var(--accent-soft),transparent 70%);border-radius:20px 20px 0 0}
 .l-badge{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:20px}
 .l-badge .i{width:14px;height:14px}
@@ -345,6 +351,12 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .lt-root .cl-logo{width:19px;height:19px}
 .l-badge .cl-logo{width:14px;height:14px}
 .lf-node .cl-logo{width:16px;height:16px}
+.lt-ico{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;flex:none}
+.lt-ico .lt-folder{width:22px;height:22px;color:hsl(var(--h) 52% 52%);fill:hsl(var(--h) 82% 91%);stroke-width:1.6px}
+.lt-ico .lt-inner{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);width:11px;height:11px;color:hsl(var(--h) 60% 36%);stroke-width:2.2px}
+:root[data-theme="dark"] .lt-ico .lt-folder{color:hsl(var(--h) 50% 60%);fill:hsl(var(--h) 38% 24%)}
+:root[data-theme="dark"] .lt-ico .lt-inner{color:hsl(var(--h) 65% 80%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lt-ico .lt-folder{color:hsl(var(--h) 50% 60%);fill:hsl(var(--h) 38% 24%)}:root:not([data-theme="light"]) .lt-ico .lt-inner{color:hsl(var(--h) 65% 80%)}}
 :root[data-theme="dark"] .lt-row .i{color:hsl(var(--h) 60% 68%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lt-row .i{color:hsl(var(--h) 60% 68%)}}
 @media (max-width:560px){.l-tree-wrap{padding-left:18px;padding-right:18px}.lt-note{display:none}}
@@ -363,6 +375,16 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .lc-eg{display:block;font-size:12px;color:var(--faint)}
 .l-memo{margin:4px 26px 0;padding:12px 14px;background:var(--accent-soft);border-radius:12px;font-size:13px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
 .l-memo .i{width:17px;height:17px;color:var(--accent);flex:none;margin-top:2px}
+.l-docs{padding:16px 26px 4px}
+.l-docs-links{display:flex;flex-wrap:wrap;gap:8px}
+.l-doc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:6px 11px;border-radius:9px;text-decoration:none;transition:border-color .12s,background .12s,color .12s}
+.l-doc:hover{border-color:var(--accent);background:var(--accent-soft)}
+.l-doc .i{width:14px;height:14px;color:var(--accent)}
+.l-doc code{font-family:"JetBrains Mono",monospace;font-size:12px;background:none;padding:0;color:inherit}
+.l-doc .ext{width:12px;height:12px;color:var(--faint)}
+.l-doc:hover .ext{color:var(--accent)}
+.l-doc-home{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+@media(max-width:560px){.l-docs{padding-left:18px;padding-right:18px}}
 :root[data-theme="dark"] .lc-ic .i{color:hsl(var(--h) 65% 70%)}
 :root[data-theme="dark"] .lc-tag{color:hsl(var(--h) 60% 68%)}
 :root[data-theme="dark"] .lcard{border-left-color:hsl(var(--h) 55% 58%)}
@@ -487,14 +509,14 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     <div class="l-sub"><i data-lucide="folder-tree" class="i"></i> Cấu trúc thư mục</div>
     <div class="l-tree" role="img" aria-label="Cây thư mục .claude trong dự án">
       <div class="lt-row lt-root"><svg class="cl-logo" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#D97757" stroke-width="2.6" stroke-linecap="round"><line x1="19" y1="16" x2="27.5" y2="16"/><line x1="18.6" y1="17.5" x2="25.96" y2="21.75"/><line x1="17.5" y1="18.6" x2="21.75" y2="25.96"/><line x1="16" y1="19" x2="16" y2="27.5"/><line x1="13.4" y1="18.6" x2="10.25" y2="25.96"/><line x1="13.4" y1="17.5" x2="6.04" y2="21.75"/><line x1="13" y1="16" x2="4.5" y2="16"/><line x1="13.4" y1="14.5" x2="6.04" y2="10.25"/><line x1="14.5" y1="13.4" x2="10.25" y2="6.04"/><line x1="16" y1="13" x2="16" y2="4.5"/><line x1="17.5" y1="13.4" x2="21.75" y2="6.04"/><line x1="18.6" y1="14.5" x2="25.96" y2="10.25"/></g></svg> <b>.claude/</b></div>
-      <div class="lt-row" style="--h:255"><span class="lt-con">├─</span><i data-lucide="puzzle" class="i"></i> <b>skills/</b><span class="lt-note">cẩm nang theo việc — tự kích hoạt</span></div>
-      <div class="lt-row" style="--h:212"><span class="lt-con">├─</span><i data-lucide="square-terminal" class="i"></i> <b>commands/</b><span class="lt-note">lệnh tắt <code>/tên</code></span></div>
-      <div class="lt-row" style="--h:162"><span class="lt-con">├─</span><i data-lucide="users-round" class="i"></i> <b>agents/</b><span class="lt-note">vai chuyên môn</span></div>
-      <div class="lt-row" style="--h:32"><span class="lt-con">├─</span><i data-lucide="ruler" class="i"></i> <b>rules/</b><span class="lt-note">luật luôn bật</span></div>
-      <div class="lt-row" style="--h:190"><span class="lt-con">├─</span><i data-lucide="library" class="i"></i> <b>references/</b><span class="lt-note">tài liệu tra cứu</span></div>
-      <div class="lt-row" style="--h:330"><span class="lt-con">├─</span><i data-lucide="bell-ring" class="i"></i> <b>hooks/</b><span class="lt-note">tự động theo sự kiện</span></div>
-      <div class="lt-row" style="--h:285"><span class="lt-con">├─</span><i data-lucide="mic-vocal" class="i"></i> <b>output-styles/</b><span class="lt-note">cách trình bày trả lời</span></div>
-      <div class="lt-row" style="--h:135"><span class="lt-con">├─</span><i data-lucide="list-checks" class="i"></i> <b>plans/</b><span class="lt-note">sổ kế hoạch</span></div>
+      <div class="lt-row" style="--h:255"><span class="lt-con">├─</span><span class="lt-ico"><i data-lucide="folder" class="lt-folder"></i><i data-lucide="puzzle" class="lt-inner"></i></span> <b>skills/</b><span class="lt-note">cẩm nang theo việc — tự kích hoạt</span></div>
+      <div class="lt-row" style="--h:212"><span class="lt-con">├─</span><span class="lt-ico"><i data-lucide="folder" class="lt-folder"></i><i data-lucide="square-terminal" class="lt-inner"></i></span> <b>commands/</b><span class="lt-note">lệnh tắt <code>/tên</code></span></div>
+      <div class="lt-row" style="--h:162"><span class="lt-con">├─</span><span class="lt-ico"><i data-lucide="folder" class="lt-folder"></i><i data-lucide="users-round" class="lt-inner"></i></span> <b>agents/</b><span class="lt-note">vai chuyên môn</span></div>
+      <div class="lt-row" style="--h:32"><span class="lt-con">├─</span><span class="lt-ico"><i data-lucide="folder" class="lt-folder"></i><i data-lucide="ruler" class="lt-inner"></i></span> <b>rules/</b><span class="lt-note">luật luôn bật</span></div>
+      <div class="lt-row" style="--h:190"><span class="lt-con">├─</span><span class="lt-ico"><i data-lucide="folder" class="lt-folder"></i><i data-lucide="library" class="lt-inner"></i></span> <b>references/</b><span class="lt-note">tài liệu tra cứu</span></div>
+      <div class="lt-row" style="--h:330"><span class="lt-con">├─</span><span class="lt-ico"><i data-lucide="folder" class="lt-folder"></i><i data-lucide="bell-ring" class="lt-inner"></i></span> <b>hooks/</b><span class="lt-note">tự động theo sự kiện</span></div>
+      <div class="lt-row" style="--h:285"><span class="lt-con">├─</span><span class="lt-ico"><i data-lucide="folder" class="lt-folder"></i><i data-lucide="mic-vocal" class="lt-inner"></i></span> <b>output-styles/</b><span class="lt-note">cách trình bày trả lời</span></div>
+      <div class="lt-row" style="--h:135"><span class="lt-con">├─</span><span class="lt-ico"><i data-lucide="folder" class="lt-folder"></i><i data-lucide="list-checks" class="lt-inner"></i></span> <b>plans/</b><span class="lt-note">sổ kế hoạch</span></div>
       <div class="lt-row" style="--h:225"><span class="lt-con">└─</span><i data-lucide="file-cog" class="i"></i> <b>settings.json</b><span class="lt-note">cấu hình bộ máy</span></div>
       <div class="lt-row lt-ext"><span class="lt-note" style="margin-left:0;font-style:italic">Ở gốc dự án (ngoài <code>.claude/</code>):</span></div>
       <div class="lt-row" style="--h:4"><i data-lucide="file-text" class="i"></i> <b>CLAUDE.md</b><span class="lt-note">luật + bản đồ dự án, đọc đầu tiên</span></div>
@@ -579,6 +601,20 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   </div>
 
   <p class="l-memo"><i data-lucide="lightbulb" class="i"></i> <b>Nhớ nhanh:</b> CLAUDE.md = luật + bản đồ dự án · skills/commands/agents = việc · rules = ràng buộc luôn bật · references = tra cứu · hooks = tự động · output-styles = cách trình bày.</p>
+  <div class="l-docs">
+    <div class="l-sub"><i data-lucide="book-marked" class="i"></i> Tìm hiểu thêm — tài liệu chính chủ Claude Code</div>
+    <div class="l-docs-links">
+      <a class="l-doc" href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener"><i data-lucide="scroll-text" class="i"></i> <code>CLAUDE.md</code> <i data-lucide="arrow-up-right" class="ext"></i></a>
+      <a class="l-doc" href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener"><i data-lucide="puzzle" class="i"></i> <code>skills</code> <i data-lucide="arrow-up-right" class="ext"></i></a>
+      <a class="l-doc" href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener"><i data-lucide="square-terminal" class="i"></i> <code>commands</code> <i data-lucide="arrow-up-right" class="ext"></i></a>
+      <a class="l-doc" href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener"><i data-lucide="users-round" class="i"></i> <code>agents</code> <i data-lucide="arrow-up-right" class="ext"></i></a>
+      <a class="l-doc" href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener"><i data-lucide="bell-ring" class="i"></i> <code>hooks</code> <i data-lucide="arrow-up-right" class="ext"></i></a>
+      <a class="l-doc" href="https://code.claude.com/docs/en/output-styles" target="_blank" rel="noopener"><i data-lucide="mic-vocal" class="i"></i> <code>output-styles</code> <i data-lucide="arrow-up-right" class="ext"></i></a>
+      <a class="l-doc" href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener"><i data-lucide="sliders-horizontal" class="i"></i> <code>settings.json</code> <i data-lucide="arrow-up-right" class="ext"></i></a>
+      <a class="l-doc" href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener"><i data-lucide="plug" class="i"></i> <code>.mcp.json</code> <i data-lucide="arrow-up-right" class="ext"></i></a>
+      <a class="l-doc l-doc-home" href="https://code.claude.com/docs" target="_blank" rel="noopener"><i data-lucide="book-open" class="i"></i> Toàn bộ tài liệu <i data-lucide="arrow-up-right" class="ext"></i></a>
+    </div>
+  </div>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
@@ -595,9 +631,9 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   const T = {
     intro:   {vi:"Giới thiệu", en:"About"},
     aboutTitle:{vi:"Agent Hub là gì?", en:"What is Agent Hub?"},
-    aboutIntro:{vi:"Nơi tra cứu nhanh {n} agent, skill, command, rule và tài liệu của Code Web Không Khó — gom từ 3 bộ. Bấm một thẻ để xem tóm tắt và mở file gốc trên GitHub.", en:"A quick catalog of {n} agents, skills, commands, rules and docs by Code Web Không Khó — from 3 sets. Click a card to see a summary and open the source on GitHub."},
-    aboutSets:{vi:"3 bộ", en:"3 sets"},
-    aboutTypes:{vi:"5 loại", en:"5 types"},
+    aboutIntro:{vi:"Nơi tra cứu nhanh {n} agent, skill, command, rule và tài liệu của Code Web Không Khó — gom từ {s} bộ. Bấm một thẻ để xem tóm tắt và mở file gốc trên GitHub.", en:"A quick catalog of {n} agents, skills, commands, rules and docs by Code Web Không Khó — from {s} sets. Click a card to see a summary and open the source on GitHub."},
+    aboutSets:{vi:"{s} bộ", en:"{s} sets"},
+    aboutTypes:{vi:"{nt} loại", en:"{nt} types"},
     aboutHow:{vi:"Cách dùng", en:"How to use"},
     aboutSteps:{vi:["Lọc theo bộ, loại hoặc chủ đề; hoặc gõ phím / để tìm.","Bấm một thẻ để xem: dùng để làm gì, cách dùng, danh sách file.","Bấm ‘Mở trên GitHub’ để đọc hoặc tải file gốc.","Đổi VI/EN và sáng/tối ở góc trên phải."], en:["Filter by set, type or topic; or press / to search.","Click a card to see: what it does, how to use, its files.","Click ‘Open on GitHub’ to read or get the source file.","Toggle VI/EN and light/dark at the top right."]},
     footerNote:{vi:"bộ agent, skill & tài liệu dùng lại cho mọi dự án.", en:"reusable agents, skills & docs for any project."},
@@ -1068,14 +1104,18 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   function openAbout(){
     $("#aboutTitle").textContent = tr("aboutTitle");
     const total = items.length;
-    const sets = Object.entries(COLL).map(([k,v])=>{ const n=items.filter(i=>i.source===k).length;
-      return `<li>${ic(v.icon)} <span><b>${v[lang]}</b> — ${n} ${tr("items")}</span></li>`; }).join("");
-    const types = Object.entries(TYPES).filter(([k])=>k!=="all").map(([k,t])=>
+    const setEntries = Object.entries(COLL).map(([k,v])=>[v,items.filter(i=>i.source===k).length]).filter(([,n])=>n>0);
+    const s = setEntries.length;
+    const sets = setEntries.map(([v,n])=>`<li>${ic(v.icon)} <span><b>${v[lang]}</b> — ${n} ${tr("items")}</span></li>`).join("");
+    const typeEntries = Object.entries(TYPES).filter(([k])=>k!=="all");
+    const nt = typeEntries.length;
+    const types = typeEntries.map(([k,t])=>
       `<li>${ic(t.icon)} <span><b>${t[lang]}</b> — ${t["h"+lang[0]]}</span></li>`).join("");
     const steps = (tr("aboutSteps")||[]).map(x=>`<li>${ic("chevron-right")} <span>${x}</span></li>`).join("");
-    $("#aboutBody").innerHTML = `<p>${tr("aboutIntro").replace("{n}",total)}</p>
-      <h4>${tr("aboutSets")}</h4><ul class="ab-list">${sets}</ul>
-      <h4>${tr("aboutTypes")}</h4><ul class="ab-list">${types}</ul>
+    const rep = str => str.replace(/\{n\}/g,total).replace(/\{s\}/g,s).replace(/\{nt\}/g,nt);
+    $("#aboutBody").innerHTML = `<p>${rep(tr("aboutIntro"))}</p>
+      <h4>${rep(tr("aboutSets"))}</h4><ul class="ab-list">${sets}</ul>
+      <h4>${rep(tr("aboutTypes"))}</h4><ul class="ab-list">${types}</ul>
       <h4>${tr("aboutHow")}</h4><ul class="ab-list">${steps}</ul>`;
     $("#aboutClose").innerHTML = ic("x");
     paintIcons();
