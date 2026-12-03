@@ -332,7 +332,7 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .tp-tree .lt-row.shut .lt-chev .i{transform:none}
 .tp-tree .lt-row .lt-f-shut,.tp-tree .lt-row.shut .lt-f-open{display:none}
 .tp-tree .lt-row.shut .lt-f-shut{display:block}
-.lt-grp{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s cubic-bezier(.2,0,0,1),opacity .2s ease}
+.lt-grp{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s ease-out,opacity .18s ease-out}
 .lt-kids{overflow:hidden;min-height:0}
 .tp-tree{position:relative}
 .lt-all{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);cursor:pointer;transition:background .15s,color .15s;z-index:1}
@@ -548,14 +548,18 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .learn.max.open{transform:none}
 .learn.max .l-ai-wrap{padding:12px 100px 0 22px}
 .learn.max .l-hero{border-radius:0}
-.learn.max #learnClaude{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,2fr);grid-template-areas:"hero tree grid" "flow tree grid" "memo tree grid";grid-template-rows:auto auto 1fr;align-items:start}
+.learn.max #learnClaude{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,2.1fr);grid-template-areas:"hero tree grid" "flow tree grid" "memo tree grid";grid-template-rows:auto auto 1fr;align-items:start}
 .learn.max #learnClaude>.l-hero{grid-area:hero;padding:16px 22px 12px}
 .learn.max #learnClaude>.l-flow{grid-area:flow;padding:10px 22px}
 .learn.max #learnClaude>.l-tree-wrap{grid-area:tree;padding:14px 8px 0}
-.learn.max #learnClaude>.l-grid{grid-area:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:14px 22px 14px 8px}
+.learn.max #learnClaude>.l-grid{grid-area:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 22px 14px 8px}
 .learn.max #learnClaude>.l-memo{grid-area:memo;margin:12px 22px 0}
 .learn.max #learnClaude>.l-docs{display:none}
-.learn.max .lcard{padding:10px 12px}
+.learn.max .lcard{padding:9px 11px;gap:9px}
+.learn.max .lc-ic{width:30px;height:30px;border-radius:9px}
+.learn.max .lc-ic .i{width:17px;height:17px}
+.learn.max .lc-top{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-bottom:4px}
+.learn.max .lc-eg{padding-top:5px;font-size:11.5px}
 .learn.max .lcard p{font-size:12.5px;margin-bottom:4px}
 .learn.max #learnOther{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"hero hero" "tree map" "tree cmd" "tree note";grid-template-rows:auto auto auto 1fr;align-items:start}
 .learn.max #learnOther>.tp-hero{grid-area:hero;padding:14px 22px 12px}
@@ -1254,12 +1258,10 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     return html + "</div></div>".repeat(open.length);
   }
   // Bấm thư mục để thu gọn / mở ra như VS Code: chỉ đổi class, CSS lo hiệu ứng trượt.
-  let treeFitT;
   function treeToggle(row){
     const shut = row.classList.toggle("shut");
     row.setAttribute("aria-expanded", String(!shut));
     treeAllSync(row.closest(".tp-tree"));
-    if ($("#learn").classList.contains("max")) { clearTimeout(treeFitT); treeFitT = setTimeout(fitLearn, 260); }
   }
   // Nút góc phải cây: còn folder con nào mở thì thu gọn hết (giữ gốc), không thì mở hết.
   function treeAllSync(tree){
@@ -1271,7 +1273,6 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     const shut = !tree.classList.contains("all-shut");
     tree.querySelectorAll(".lt-row.tog").forEach(x => { const s = shut && x.classList.contains("sub"); x.classList.toggle("shut", s); x.setAttribute("aria-expanded", String(!s)); });
     treeAllSync(tree);
-    if ($("#learn").classList.contains("max")) { clearTimeout(treeFitT); treeFitT = setTimeout(fitLearn, 260); }
   }
   document.addEventListener("click", e => { const b = e.target.closest(".tp-tree .lt-all"); if (b) treeAll(b.closest(".tp-tree")); });
   document.addEventListener("click", e => { const row = e.target.closest(".tp-tree .lt-row.tog"); if (row) treeToggle(row); });
