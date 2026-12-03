@@ -19,6 +19,19 @@ Mở thẳng `agent-hub/index.html` bằng trình duyệt (không cần server).
 - **Không tải file** — mọi nút mở thẳng file gốc trên GitHub (nút ↗ trên thẻ, "Mở trên GitHub"
   trong bảng, và mỗi đường dẫn file đều là link). Chế độ sáng/tối.
 
+## Quy trình theo từng đợt (`#process`)
+Mục "Quy trình làm theo từng đợt": tab Dự án / MCP / RAG → chọn đợt (chặng) → các bước (link thẳng tới
+bước trong file quy trình trên GitHub), bộ skill/command/agent cho đợt đó (bấm mở thẻ), nút copy prompt
+khởi động cả đợt. Link thẳng: `#process-project`, `#process-mcp`, `#process-rag`.
+
+File quy trình đầy đủ nằm trong các bộ: `AI-Agent-Master/processes/` (Dự án, RAG) và
+`MCP-STARTER-KIT/processes/` (MCP). Nguồn là bảng `dev_process` của LMS; sau khi sửa quy trình trên LMS:
+```bash
+python3 build_processes.py <thư-mục-chứa-json-xuất-từ-dev_process>
+```
+Sinh lại `processes.js` (chỉ khung chặng/bước + skill, không nhúng nội dung). Bộ skill từng đợt chọn tay
+trong `CURATED` của `build_processes.py`, cộng thêm skill được nhắc trong nội dung.
+
 ## Cập nhật sau khi sửa nội dung 2 repo
 ```bash
 python3 agent-hub/build.py
@@ -44,6 +57,7 @@ khối có ≥3 dòng nét vẽ (loại bỏ các đoạn liệt kê từng bư�
 | `build.py` | Quét 2 bộ → `data.js` (nhúng nội dung + link GitHub) |
 | `overrides.json` | Mô tả "dùng để làm gì" đơn giản VI/EN cho bộ Master |
 | `data.js` | Dữ liệu sinh tự động — không sửa tay |
+| `build_processes.py` → `processes.js` | Mục Quy trình theo từng đợt (sinh tự động) |
 
 > Đường dẫn 2 bộ ngoài đọc trong `build.py`: `SECOPS = ../AI-Agent-Devops`,
 > `MCP = ~/Documents/LMS/mcp-starter-kit`. Nếu clone ở nơi khác, sửa 2 biến này.
