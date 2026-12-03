@@ -17,10 +17,14 @@ from pathlib import Path
 
 HUB = Path(__file__).resolve().parent
 # agent-hub is now a standalone sibling; point explicitly at the 3 source repos.
-ROOT = HUB.parent / "AI-Agent-Master"      # AI-Agent-Master (sibling)
+def _first(*cands):
+    # Hub có thể nằm ở ~/Documents/LMS hoặc ~/Documents/class: lấy clone nào tồn tại.
+    return next((c for c in cands if c.exists()), cands[0])
+CLASS = Path.home() / "Documents" / "class"
+ROOT = _first(HUB.parent / "AI-Agent-Master", CLASS / "AI-Agent-Master")      # AI-Agent-Master
 DL = HUB / "downloads"
-SECOPS = HUB.parent / "AI-Agent-Devops"    # clone của AI-Agent-Security-DevOps (sibling)
-MCP = Path.home() / "Documents" / "LMS" / "mcp-starter-kit"   # clone của MCP-STARTER-KIT
+SECOPS = _first(HUB.parent / "AI-Agent-Devops", CLASS / "AI-Agent-Devops")    # clone của AI-Agent-Security-DevOps (sibling)
+MCP = _first(HUB.parent / "mcp-starter-kit", Path.home() / "Documents" / "LMS" / "mcp-starter-kit", CLASS / "mcp-starter-kit")   # clone của MCP-STARTER-KIT
 
 # Link GitHub thay cho tải file
 REPO = {
@@ -44,10 +48,12 @@ EXCLUDE_SKILL_SLUGS = {
 KEEP_REFERENCE_SLUGS = {"auth-flow", "docker", "rbac", "domain-ssl-checklist"}
 KEEP_COMMAND_SLUGS = {
     "achitecture-plan", "build", "cicd-ai", "business-flow", "oss-blueprint",
-    "repo-scan", "logging", "logging-observability", "observability",
+    "repo-scan", "logging", "logging-observability", "observability", "rag",
 }
 
 def hub_excluded(it):
+    if it["source"] == "mcp":   # bộ MCP nhỏ, giữ đủ (README, feature, API-key guide, template)
+        return False
     base = it["slug"].split("/")[-1]
     low = base.lower()
     if it["type"] == "reference":
@@ -348,6 +354,42 @@ def collect_mcp():
     return items
 
 
+# Quy trình từng bước (processes/) — thẻ loại "process", nối sang mục #process-<key> của Hub.
+PROCESS_FILES = [
+    ("master", ROOT, "project", "processes/quy-trinh-du-an-voi-ai.md", ["product", "ai"]),
+    ("master", ROOT, "rag",     "processes/quy-trinh-rag.md",          ["ai", "data"]),
+    ("mcp",    MCP,  "mcp",     "processes/quy-trinh-mcp.md",          ["ai", "security"]),
+]
+
+
+PROCESS_DESC = {
+    "project": ("Dựng trọn 1 dự án với AI: ý tưởng → thiết kế → code → kiểm thử → deploy → vận hành, 19 bước có prompt sẵn.",
+                "Build a full project with AI: idea → design → code → test → deploy → operate, 19 steps with ready prompts."),
+    "rag":     ("Dựng trợ lý RAG hỏi đáp tài liệu: dữ liệu → truy xuất → trả lời → bảo mật → đánh giá → vận hành, 16 bước có prompt sẵn.",
+                "Build a RAG Q&A assistant: data → retrieval → answer → security → eval → operations, 16 steps with ready prompts."),
+    "mcp":     ("Dựng MCP server nối AI vào dữ liệu: thiết kế tool → API key/scope → OAuth → kiểm thử → deploy → vận hành, 16 bước có prompt sẵn.",
+                "Build an MCP server connecting AI to your data: tool design → API keys/scopes → OAuth → test → deploy → operate, 16 steps with ready prompts."),
+}
+
+
+def collect_processes():
+    items = []
+    for source, base, key, path, tags in PROCESS_FILES:
+        f = base / path
+        if not f.exists():
+            print(f"  (bỏ qua quy trình {key}: không thấy {f})")
+            continue
+        en = f.with_name(f.stem + "-en.md")
+        it = make_item("process", source, key, f, base, [en] if en.exists() else [],
+                       invoke=f"Làm theo từng đợt trên Hub: #process-{key}", group="Quy trình")
+        it["tags"] = tags
+        it["proc"] = key
+        it["desc"], en_desc = PROCESS_DESC[key]
+        it["simple"] = {"vi": it["desc"], "en": en_desc}
+        items.append(it)
+    return items
+
+
 def collect_secops():
     items = []
     if not SECOPS.exists():
@@ -420,7 +462,7 @@ def build_zips(items):
 
 
 def main():
-    items = [it for it in collect_master() + collect_secops() + collect_mcp() if not hub_excluded(it)]
+    items = [it for it in collect_processes() + collect_master() + collect_secops() + collect_mcp() if not hub_excluded(it)]
     data = {
         "generated": date.today().isoformat(),
         "repos": REPO,

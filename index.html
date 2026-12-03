@@ -30,7 +30,7 @@
   --bg:#f5f6f8; --panel:#fff; --ink:#1d2129; --muted:#5f6878; --faint:#9aa3b2;
   --line:#e6e8ec; --hover:#f0f2f6; --accent:#4f46e5; --accent-soft:#eef0ff;
   --shadow:0 1px 2px rgba(20,24,40,.06),0 6px 20px rgba(20,24,40,.07);
-  --c-start:#e11d48; --c-agent:#7c3aed; --c-command:#2563eb; --c-skill:#059669; --c-rule:#d97706; --c-reference:#0891b2; --c-outputstyle:#9333ea;
+  --c-start:#e11d48; --c-agent:#7c3aed; --c-command:#2563eb; --c-skill:#059669; --c-rule:#d97706; --c-reference:#0891b2; --c-outputstyle:#9333ea; --c-process:#0d9488;
   --code-bg:#f3f4f7;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -712,6 +712,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     toc:     {vi:"Mục lục", en:"Contents"},
     content: {vi:"Nội dung", en:"Content"},
     openGH:  {vi:"Mở trên GitHub", en:"Open on GitHub"},
+    procGo:  {vi:"Làm theo từng đợt", en:"Follow batch by batch"},
     copyL:   {vi:"Copy link", en:"Copy link"},
     openFiles:{vi:"Mở file trên GitHub", en:"Open files on GitHub"},
     openHint:{vi:"Bấm đường dẫn để đọc/tải nội dung đầy đủ trên GitHub.", en:"Click a path to read/get the full content on GitHub."},
@@ -755,7 +756,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     typesTitle:{vi:"Các loại nội dung", en:"Content types"},
     explainBtn:{vi:"Giải thích", en:"Explain"},
     explainAria:{vi:"Giải thích và xem cấu trúc thư mục", en:"Explain and view the folder structure"},
-    typesSub:{vi:"6 loại: Agent · Command · Skill · Rule · Reference · Output Style (+ điểm bắt đầu).", en:"6 types: Agent · Command · Skill · Rule · Reference · Output Style (+ entry point)."},
+    typesSub:{vi:"6 loại: Agent · Command · Skill · Rule · Reference · Output Style (+ điểm bắt đầu, quy trình từng bước).", en:"6 types: Agent · Command · Skill · Rule · Reference · Output Style (+ entry point, step-by-step processes)."},
     codeNote:{vi:"— đoạn code, xem đầy đủ trên GitHub —", en:"— code block, see full source on GitHub —"},
     copyCmd: {vi:"Copy lệnh", en:"Copy command"},
     okOpen:  {vi:"Đang mở GitHub…", en:"Opening GitHub…"},    okL:     {vi:"Đã copy link", en:"Link copied"},
@@ -764,6 +765,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   };
   const TYPES = {
     all:      {icon:"layout-grid", color:"var(--accent)"},
+    process:  {icon:"list-ordered", color:"var(--c-process)", vi:"Quy trình", en:"Process", wv:"Làm từng bước", we:"Step by step", hv:"Hướng dẫn dựng trọn 1 hệ (Dự án / MCP / RAG) theo từng đợt, mỗi bước có prompt sẵn.", he:"Build a whole system (Project / MCP / RAG) batch by batch, each step with a ready prompt."},
     start:    {icon:"rocket", color:"var(--c-start)",  vi:"Bắt đầu", en:"Start", wv:"Điểm vào", we:"Entry point", hv:"CLAUDE.md — Claude đọc đầu tiên, nạp mọi thứ luôn bật.", he:"CLAUDE.md — read first, loads the always-on set."},
     agent:    {icon:"user-round", color:"var(--c-agent)", vi:"Agent", en:"Agent", wv:"Nhân vật vai trò", we:"Role persona", hv:"Một \"chuyên gia ảo\" (PM, Dev, QA…) để Claude đóng vai.", he:"A role persona (PM, Dev, QA…) for Claude to play."},
     command:  {icon:"terminal", color:"var(--c-command)", vi:"Command", en:"Command", wv:"Lệnh gõ /tên", we:"Slash command", hv:"Quy trình chạy khi bạn gõ /tên, ví dụ /harden.", he:"A workflow you run by typing /name, e.g. /harden."},
@@ -788,7 +790,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   };
   const GROUPS = {
     Security:{vi:"Bảo mật",en:"Security"}, DevOps:{vi:"DevOps",en:"DevOps"},
-    Infrastructure:{vi:"Hạ tầng",en:"Infrastructure"}, Compliance:{vi:"Tuân thủ",en:"Compliance"}, MCP:{vi:"MCP",en:"MCP"},
+    Infrastructure:{vi:"Hạ tầng",en:"Infrastructure"}, Compliance:{vi:"Tuân thủ",en:"Compliance"}, MCP:{vi:"MCP",en:"MCP"}, "Quy trình":{vi:"Quy trình",en:"Process"},
   };
   const COLL = {
     master: {vi:"Bộ Master", en:"Master", icon:"box"},
@@ -861,7 +863,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   const tagIcon = k => (TAGS[k]||TAGS.other).icon;
   const typeLabel = t => TYPES[t][lang];
   const groupLabel = g => (GROUPS[g]||{vi:g,en:g})[lang];
-  const iconFor = it => ic(it.type==="start" ? "rocket" : tagIcon(it.tags[0]));
+  const iconFor = it => ic(it.type==="start" ? "rocket" : it.type==="process" ? "list-ordered" : tagIcon(it.tags[0]));
   // bỏ dấu tiếng Việt để tìm không phân biệt dấu
   const fold = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"d").toLowerCase();
   const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
@@ -1050,8 +1052,9 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
       `<div class="fold-b"><div class="guide in">${cards}</div></div>`;
     applyFold($("#gwrap"), "guide", true);
     const g = $("#gwrap .guide");
-    g.onclick = e => { const el = e.target.closest("[data-learn]"); if (el) openLearn(el.dataset.learn); };
-    g.onkeydown = e => { if ((e.key==="Enter"||e.key===" ") && e.target.matches(".g[data-learn]")) { e.preventDefault(); openLearn(e.target.dataset.learn); } };
+    const learnOrProc = k => k==="process" ? goProc() : openLearn(k);   // thẻ Quy trình → mở mục #process
+    g.onclick = e => { const el = e.target.closest("[data-learn]"); if (el) learnOrProc(el.dataset.learn); };
+    g.onkeydown = e => { if ((e.key==="Enter"||e.key===" ") && e.target.matches(".g[data-learn]")) { e.preventDefault(); learnOrProc(e.target.dataset.learn); } };
   }
   function buildColls(){
     const c = items.reduce((a,i)=>(a[i.source]=(a[i.source]||0)+1,a),{});
@@ -1068,7 +1071,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     const c = pool.reduce((a,i)=>(a[i.type]=(a[i.type]||0)+1,a),{});
     $("#tabs").innerHTML =
       `<button class="tab" role="tab" data-type="all" aria-selected="${state.type==='all'}">${ic("layout-grid")} ${tr("allTypes")}<span class="n">${pool.length}</span></button>` +
-      ["start","agent","command","skill","rule","reference","output-style"].filter(k=>c[k]).map(k =>
+      ["process","start","agent","command","skill","rule","reference","output-style"].filter(k=>c[k]).map(k =>
         `<button class="tab" role="tab" data-type="${k}" aria-selected="${state.type===k}">${ic(TYPES[k].icon)} ${typeLabel(k)}<span class="n">${c[k]}</span></button>`).join("");
   }
   function buildAcc(){
@@ -1205,7 +1208,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     const multi = it.files.length>1;
     $("#dBody").innerHTML = `
       <div class="d-actions">
-        <a class="btn primary" href="${it.url}" target="_blank" rel="noopener">${ic("github")} ${tr("openGH")}</a>
+        ${it.proc?`<a class="btn primary" id="aProc" href="#process-${esc(it.proc)}">${ic("list-ordered")} ${tr("procGo")}</a>`:""}
+        <a class="btn ${it.proc?"":"primary"}" href="${it.url}" target="_blank" rel="noopener">${ic("github")} ${tr("openGH")}</a>
         <button class="btn" id="aLink">${ic("link")} ${tr("copyL")}</button>
       </div>
       <div class="box"><h4>${tr("use")}</h4><p>${esc(descOf(it))}</p>${it.motto?`<p class="motto">“${esc(it.motto)}”</p>`:""}</div>
@@ -1230,6 +1234,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     $("#dClose").onclick = close;
     $("#aLink").onclick = () => copy(it.url, tr("okL"));
     const ac=$("#aCmd"); if (ac) ac.onclick = () => copy(it.invoke, tr("okCmd"));
+    const ap=$("#aProc"); if (ap) ap.onclick = e => { e.preventDefault(); close(); goProc(it.proc); };
     $("#dBody").querySelectorAll("[data-rel]").forEach(bn=>bn.onclick=()=>open(bn.dataset.rel));
     $("#dBody").scrollTop = 0;
     $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
@@ -1310,13 +1315,14 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 
   document.documentElement.lang = lang;
   applyLang();
-  const h = location.hash.slice(1);
-  if (/^process(-|$)/.test(h)) {
-    const k = h.split("-")[1];
-    if (k && PROCS.some(p=>p.key===k)) { pstate.key=k; buildProc(); paintIcons(); }
+  function goProc(k){
+    if (k && PROCS.some(p=>p.key===k)) { pstate.key=k; pstate.ph=0; buildProc(); paintIcons(); history.replaceState(null,"","#process-"+k); }
     const sec=$("#process"); sec.classList.remove("folded"); sec.querySelector(".fold-h")?.setAttribute("aria-expanded","true");
-    setTimeout(()=>sec.scrollIntoView({block:"start"}), 50);
-  } else if (h) open(h, false);
+    setTimeout(()=>sec.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}), 50);
+  }
+  const h = location.hash.slice(1);
+  if (/^process(-|$)/.test(h)) goProc(h.split("-")[1]);
+  else if (h) open(h, false);
 })();
 </script>
 </body>
