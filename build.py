@@ -41,9 +41,10 @@ OVERRIDES = json.loads((HUB / "overrides.json").read_text(encoding="utf-8")) if 
 # --- Hub curation: ẩn khỏi trang (user cần thì tự lấy từ repo gốc) ---
 # Skill ẩn (so theo tên cuối của slug) + toàn bộ kafka. Reference: CHỈ giữ danh sách dưới.
 EXCLUDE_SKILL_SLUGS = {
-    "payment", "plans", "progressive-disclosure", "prompt-injection-defense",
-    "rabbitmq", "ha", "logo-design", "obsidian", "jenkins", "ai-code-review",
-    "policies", "prod-incident",
+    # Chỉ loại 2 file POLICY thật (nạp qua CLAUDE.md như rule, không phải skill invocable).
+    # Mọi skill thật — payment, rabbitmq, obsidian, ha, jenkins, prod-incident,
+    # logo-design, ai-code-review, progressive-disclosure, prompt-injection-defense — đều hiển thị.
+    "plans", "policies",
 }
 KEEP_REFERENCE_SLUGS = {"auth-flow", "docker", "rbac", "domain-ssl-checklist"}
 KEEP_COMMAND_SLUGS = {
