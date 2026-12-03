@@ -139,7 +139,7 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 @media (max-width:1180px){ .guide,.sdlc-flow{grid-template-columns:repeat(3,minmax(0,1fr))} .guide{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:760px){ .guide,.sdlc-flow{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:460px){ .guide,.sdlc-flow{grid-template-columns:1fr} }
-.guide{margin-bottom:22px}
+.guide{margin-bottom:0}
 .guide.hidden{display:none}
 .g{position:relative;min-inline-size:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:11px;align-items:stretch;
   opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),border-color .16s,box-shadow .16s;transition-delay:calc(var(--i)*55ms)}
@@ -161,8 +161,17 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .g span{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;min-height:2.9em;margin:3px 0 10px}
 
 /* SDLC section */
-.sdlc{margin:4px 0 26px}
+.sdlc{margin:0}
 .fold{margin-bottom:14px}
+.fold.step{margin:0 0 14px;border:1px solid var(--line);border-radius:18px;padding:12px 16px 16px;background:color-mix(in srgb,var(--panel) 55%,transparent);transition:border-color .2s,box-shadow .2s}
+.fold.step:not(.folded){border-color:color-mix(in srgb,var(--accent) 22%,var(--line));box-shadow:0 6px 24px rgba(15,23,42,.05)}
+.fold.step.folded{padding-bottom:12px}
+.fold.step.folded .fold-h{padding-bottom:0}
+.fold.step:last-of-type{margin-bottom:22px}
+.fold-no{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),#7c3aed);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 30%,transparent)}
+.fold.folded .fold-no{background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--accent);box-shadow:none}
+.fold-eb{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+@media (max-width:560px){.fold.step{padding:10px 12px 12px;border-radius:14px}.fold-no{width:28px;height:28px;font-size:13px}}
 .fold-h{width:100%;display:flex;align-items:center;gap:12px;padding:4px 2px 12px;border:0;background:none;text-align:left;cursor:pointer}
 .fold-htx{flex:1;min-inline-size:0;display:flex;flex-direction:column;gap:2px}
 .fold-htx b{font-size:clamp(16px,1.1vw+13px,20px);font-weight:800;display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
@@ -212,7 +221,7 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 @media (max-width:760px){ .sdlc-loop{display:none} .loop-label{white-space:normal} }
 @media (prefers-reduced-motion:reduce){ .g,.stage,.st-arrow,.loop-line,.loop-arrow,.loop-label{opacity:1 !important;transform:none !important} .sdlc.in .stage.hl,.sdlc.in .st-ic::after,.sdlc-head h2 .ttl{animation:none !important} }
 /* Quy trình theo từng đợt (#process) */
-.proc{margin:4px 0 26px;--pc:var(--accent)}
+.proc{margin:0;--pc:var(--accent)}
 .proc-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px 12px;scroll-snap-type:x mandatory}
 .proc-tabs::-webkit-scrollbar{display:none}
 .proc-tab{scroll-snap-align:start;flex:none;width:17rem;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid color-mix(in srgb,var(--tc) 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 9%,var(--panel)),var(--panel));border-radius:14px;padding:11px 13px;cursor:pointer;color:var(--ink);position:relative;overflow:hidden;transition:border-color .2s,box-shadow .25s,transform .2s}
@@ -260,7 +269,7 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .pn-tech .lg-dot:first-child{margin-left:0}
 .pn-tech .lg-dot svg{width:11px;height:11px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tools{margin:4px 0 22px}
+.tools{margin:0}
 .tl-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 @media (max-width:1180px){.tl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -288,6 +297,27 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .tl-note{margin:10px 2px 0;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:flex-start;line-height:1.5}
 .tl-note .i{width:14px;height:14px;flex:none;margin-top:2px;color:var(--faint)}
 @media (prefers-reduced-motion:reduce){.tl{animation:none}}
+.tl{cursor:pointer}
+.tl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tl-more{margin-top:8px;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:999px;padding:3px 10px}
+.tl-more .i{width:13px;height:13px}
+.tl:hover .tl-more{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.tpop{width:min(760px,94vw)}
+.tp-hero{display:flex;align-items:center;gap:14px}
+.tp-hero h3{margin:0 0 4px}
+.tp-logo{width:52px;height:52px;border-radius:14px}
+.tp-tag{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c2410c;background:color-mix(in srgb,#D97757 16%,transparent);border-radius:99px;padding:2px 8px;vertical-align:middle}
+.tp-tree .lt-row .i{color:var(--accent)}
+.tp-tree .lt-row.dir b{color:var(--accent)}
+.tp-tree .lt-row{flex-wrap:wrap}
+.tp-map{display:flex;flex-direction:column;gap:6px}
+.tp-m{display:grid;grid-template-columns:minmax(0,13.5rem) auto minmax(0,1fr);justify-items:start;align-items:center;gap:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--muted)}
+.tp-m code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code-bg);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.tp-m .i{width:15px;height:15px;color:var(--accent);flex:none}
+@media (max-width:560px){.tp-m{grid-template-columns:1fr}.tp-m .i{transform:rotate(90deg)}}
+.tp-cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tp-note{margin:14px 26px 0}
+@media (max-width:560px){.tp-note{margin-left:18px;margin-right:18px}}
 .sx-wrap{position:relative;min-inline-size:0}
 .sx-wrap::before,.sx-wrap::after{content:"";position:absolute;top:0;bottom:12px;width:56px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
 .sx-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
@@ -456,8 +486,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .learn{position:fixed;z-index:22;top:50%;left:50%;transform:translate(-50%,-44%) scale(.95);opacity:0;pointer-events:none;transition:opacity .26s ease,transform .4s cubic-bezier(.34,1.26,.46,1);width:min(940px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.38);padding:0 0 calc(18px + env(safe-area-inset-bottom))}
 .learn>.ab-close{position:sticky;top:14px;margin:14px 14px -46px auto;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.12);background:var(--panel)}
 .learn.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-#lScrim{background:rgba(10,12,20,.5);transition:opacity .26s ease}
-#lScrim.open{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#lScrim,#tpScrim{background:rgba(10,12,20,.5);transition:opacity .26s ease}
+#tpScrim.open,#lScrim.open{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 @media (prefers-reduced-motion:reduce){.learn{transition:opacity .2s ease}.learn,.learn.open{transform:translate(-50%,-50%)}}
 .l-hero{padding:26px 26px 20px;background:linear-gradient(135deg,var(--accent-soft),transparent 70%);border-radius:20px 20px 0 0}
 .l-badge{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--accent);background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:20px}
@@ -585,10 +615,10 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     </div>
   </header>
 
-  <section class="fold tools" id="tools" aria-label="Dùng được với mọi AI agent"></section>
-  <section class="fold sdlc" id="sdlc" aria-label="Quy trình phát triển phần mềm"></section>
-  <section class="fold proc" id="process" aria-label="Quy trình theo từng đợt"></section>
-  <section class="fold gwrap" id="gwrap" aria-label="Các loại nội dung"></section>
+  <section class="fold step tools" id="tools" aria-label="Dùng được với mọi AI agent"></section>
+  <section class="fold step proc" id="process" aria-label="Quy trình theo từng đợt"></section>
+  <section class="fold step sdlc" id="sdlc" aria-label="Quy trình phát triển phần mềm"></section>
+  <section class="fold step gwrap" id="gwrap" aria-label="Các loại nội dung"></section>
 
   <div class="toolbar">
     <div class="searchbar">
@@ -629,6 +659,11 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   <div id="aboutBody"></div>
 </div>
 <div class="scrim" id="lScrim"></div>
+<div class="scrim" id="tpScrim"></div>
+<div class="learn tpop" id="tpop" role="dialog" aria-modal="true" aria-labelledby="tpTitle" aria-hidden="true">
+  <button class="ab-close" id="tpClose" aria-label="Đóng"><i data-lucide="x" class="i"></i></button>
+  <div id="tpBody"></div>
+</div>
 <div class="learn" id="learn" role="dialog" aria-modal="true" aria-labelledby="learnTitle" aria-hidden="true">
   <button class="ab-close" id="learnClose" aria-label="Đóng"><i data-lucide="x" class="i"></i></button>
   <div class="l-hero">
@@ -828,6 +863,18 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     procStepsH:{vi:"Các bước trong đợt", en:"Steps in this batch"},
     toolsTitle:{vi:"Dùng được với mọi AI agent, không riêng Claude", en:"Works with any AI agent, not just Claude"},
     toolsSub:{vi:"Skill viết theo chuẩn mở SKILL.md (Agent Skills) và markdown thuần: mang sang Codex, Cursor, Copilot, Antigravity, Gemini CLI đều chạy, chỉ khác thư mục đặt file.", en:"Skills follow the open SKILL.md standard (Agent Skills) in plain markdown: they run in Codex, Cursor, Copilot, Antigravity and Gemini CLI too; only the folder differs."},
+    stepWord:{vi:"Bước", en:"Step"},
+    step1:{vi:"Chuẩn bị công cụ", en:"Set up your tool"},
+    step2:{vi:"Bắt tay làm", en:"Start building"},
+    step3:{vi:"Hiểu vòng đời", en:"Understand the lifecycle"},
+    step4:{vi:"Tra cứu", en:"Reference"},
+    toolsTree:{vi:"Xem cấu trúc thư mục", en:"See folder structure"},
+    tpSub:{vi:"Dưới đây là cấu trúc thư mục mẫu và cách chuyển bộ skill của Hub sang công cụ này.", en:"Below is a sample folder structure and how to move the Hub kit into this tool."},
+    tpNativeSub:{vi:"Bộ Hub viết sẵn cho cấu trúc này: tải về, đặt .claude/ và CLAUDE.md vào gốc dự án là dùng được.", en:"The Hub kit is written for this layout: download it and put .claude/ and CLAUDE.md in your project root."},
+    tpTreeH:{vi:"Cấu trúc thư mục mẫu", en:"Sample folder structure"},
+    tpMapH:{vi:"Từ bộ Hub (.claude/) sang công cụ này", en:"From the Hub kit (.claude/) to this tool"},
+    tpCmdH:{vi:"Chạy 1 lần ở thư mục dự án", en:"Run once in your project folder"},
+    tpNote:{vi:"Thư mục và tên file có thể đổi theo phiên bản của công cụ; nếu công cụ không nhận, xem tài liệu chính chủ của nó. Nội dung skill (SKILL.md) giữ nguyên, không cần sửa.", en:"Folder and file names may change between tool versions; if the tool does not pick them up, check its official docs. Skill content (SKILL.md) stays the same."},
     toolsNative:{vi:"Gốc", en:"Native"},
     toolsRule:{vi:"Luật", en:"Rules"},
     toolsQuick:{vi:"Dùng công cụ khác Claude? Chạy 1 lần ở thư mục dự án", en:"Using another tool? Run once in your project folder"},
@@ -927,6 +974,9 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     {k:"google", skill:".agents/skills/", rule:"AGENTS.md", nvi:"IDE agent của Google.", nen:"Google's agent IDE."},
     {k:"gemini", skill:".gemini/skills/", rule:"GEMINI.md", nvi:"Gemini trong terminal.", nen:"Gemini in the terminal."},
   ];
+  const TOOL_TREE = {"claudecode": "my-project/\n├── CLAUDE.md  # luật + bản đồ dự án, đọc đầu tiên mỗi phiên|project rules + map, read first every session\n├── CLAUDE.local.md  # luật riêng máy bạn, không commit|your machine-only rules, not committed\n├── .mcp.json  # kết nối MCP server|MCP server connections\n└── .claude/\n    ├── settings.json  # quyền, hook|permissions, hooks\n    ├── skills/<tên>/SKILL.md  # skill tự bật khi khớp việc|skills that auto-load on matching tasks\n    ├── agents/<tên>.md  # vai chuyên môn (PM, QA...)|specialist roles (PM, QA...)\n    ├── commands/<tên>.md  # lệnh /tên|/name commands\n    ├── rules/*.md  # luật luôn bật|always-on rules\n    └── output-styles/*.md  # cách trả lời|answer styles", "openai": "my-project/\n├── AGENTS.md  # luật chung, Codex đọc đầu tiên|shared rules, read first by Codex\n└── .agents/\n    └── skills/<tên>/SKILL.md  # skill (chép từ .claude/skills)|skills (copied from .claude/skills)\n~/.codex/config.toml  # trên máy bạn: model, MCP server|on your machine: model, MCP servers", "cursor": "my-project/\n├── AGENTS.md  # luật chung|shared rules\n├── .cursor/\n│   ├── rules/*.mdc  # luật theo phạm vi file|file-scoped rules\n│   ├── skills/<tên>/SKILL.md  # skill|skills\n│   ├── commands/<tên>.md  # lệnh /tên|/name commands\n│   └── mcp.json  # MCP server|MCP servers\n└── .claude/skills/  # có sẵn thì Cursor đọc luôn|read as-is if present", "copilot": "my-project/\n├── AGENTS.md  # luật chung|shared rules\n├── .github/\n│   ├── copilot-instructions.md  # luật chung riêng cho Copilot|Copilot-wide instructions\n│   ├── instructions/*.instructions.md  # luật theo loại file|per-file-type rules\n│   ├── prompts/<tên>.prompt.md  # lệnh /tên|/name commands\n│   ├── agents/<tên>.agent.md  # vai chuyên môn|custom agents\n│   └── skills/<tên>/SKILL.md  # skill|skills\n└── .vscode/mcp.json  # MCP server|MCP servers", "google": "my-project/\n├── AGENTS.md  # luật chung|shared rules\n├── .agents/\n│   └── skills/<tên>/SKILL.md  # skill|skills\n└── .agent/\n    ├── rules/*.md  # luật luôn bật|always-on rules\n    └── workflows/<tên>.md  # lệnh /tên (workflow)|/name commands (workflows)", "gemini": "my-project/\n├── GEMINI.md  # luật chung, Gemini đọc đầu tiên|shared rules, read first by Gemini\n└── .gemini/\n    ├── settings.json  # cấu hình, MCP server|settings, MCP servers\n    ├── skills/<tên>/SKILL.md  # skill|skills\n    └── commands/<tên>.toml  # lệnh /tên (định dạng TOML)|/name commands (TOML format)"};
+  const TOOL_MAP = {"claudecode": [], "openai": [[".claude/skills/", ".agents/skills/"], ["CLAUDE.md", "AGENTS.md"], [".claude/commands, agents", "~dán làm prompt hoặc chuyển thành skill|paste as a prompt or turn into a skill"]], "cursor": [[".claude/skills/", "~đọc trực tiếp, hoặc chép sang .cursor/skills/|read directly, or copy to .cursor/skills/"], ["CLAUDE.md", "AGENTS.md"], [".claude/commands/", ".cursor/commands/"], [".claude/agents/", "~dán làm prompt|paste as a prompt"]], "copilot": [[".claude/skills/", ".github/skills/"], ["CLAUDE.md", "AGENTS.md"], [".claude/commands/<tên>.md", ".github/prompts/<tên>.prompt.md"], [".claude/agents/<tên>.md", ".github/agents/<tên>.agent.md"]], "google": [[".claude/skills/", ".agents/skills/"], ["CLAUDE.md", "AGENTS.md"], [".claude/commands/", ".agent/workflows/"], [".claude/rules/", ".agent/rules/"]], "gemini": [[".claude/skills/", ".gemini/skills/"], ["CLAUDE.md", "GEMINI.md"], [".claude/commands/", "~.gemini/commands/ (đổi sang TOML)|.gemini/commands/ (convert to TOML)"]]};
+  const TOOL_CMD = {"claudecode": "", "openai": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md", "cursor": "mkdir -p .cursor && cp -R .claude/commands .cursor/commands\ncp CLAUDE.md AGENTS.md", "copilot": "mkdir -p .github && cp -R .claude/skills .github/skills\ncp CLAUDE.md AGENTS.md", "google": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md", "gemini": "mkdir -p .gemini && cp -R .claude/skills .gemini/skills\ncp CLAUDE.md GEMINI.md"};
   const TOOLS_CMD = "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md";
   const procTechAll = k => [...new Set((PROC_TECH[k]||[]).flat())];
   const logoSvg = (k, sz) => { const t = TECH[k]; return t ? `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="${t[2]}" fill="${t[1]}"/></svg>` : ""; };
@@ -1065,11 +1115,12 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 
   function buildTools(){
     const sec = $("#tools"); if (!sec) return;
-    const tiles = AGENT_TOOLS.map((t,i)=>`<div class="tl${t.native?" native":""}" style="--i:${i}">
+    const tiles = AGENT_TOOLS.map((t,i)=>`<div class="tl${t.native?" native":""}" style="--i:${i}" role="button" tabindex="0" data-tool="${t.k}" aria-label="${TECH[t.k][0]} · ${esc(tr("toolsTree"))}">
         <div class="tl-hd"><span class="tl-logo">${logoSvg(t.k,20)}</span><b>${TECH[t.k][0]}${t.native?`<em>${tr("toolsNative")}</em>`:""}</b></div>
         <div class="tl-tx"><small>${lang==="vi"?t.nvi:t.nen}</small>
-          <dl><dt>Skill</dt><dd><code>${t.skill}</code></dd><dt>${tr("toolsRule")}</dt><dd><code>${t.rule}</code></dd></dl></div></div>`).join("");
-    sec.innerHTML = foldHeader("blocks", tr("toolsTitle"), tr("toolsSub"), true) + `
+          <dl><dt>Skill</dt><dd><code>${t.skill}</code></dd><dt>${tr("toolsRule")}</dt><dd><code>${t.rule}</code></dd></dl>
+          <span class="tl-more">${ic("folder-tree")} ${tr("toolsTree")}</span></div></div>`).join("");
+    sec.innerHTML = foldHeader("blocks", tr("toolsTitle"), tr("toolsSub"), 1) + `
       <div class="fold-b">
         <div class="tl-grid">${tiles}</div>
         <div class="tl-how">
@@ -1080,8 +1131,40 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
         <p class="tl-note">${ic("info")} ${tr("toolsNote")}</p>
       </div>`;
     $("#toolsCopy").onclick = () => copy(TOOLS_CMD, tr("toolsCopied"));
+    sec.querySelectorAll("[data-tool]").forEach(el => {
+      el.onclick = () => openTool(el.dataset.tool);
+      el.onkeydown = e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); openTool(el.dataset.tool); } };
+    });
     applyFold(sec, "tools", true, true);
   }
+  let toolOpen = null;
+  function toolTreeRows(k){
+    const pick = txt => { const [vi, en] = txt.split("|"); return lang==="en" && en ? en : vi; };
+    return TOOL_TREE[k].split("\n").map(line=>{
+      const m = line.match(/^([│├└─\s]*)(.*?)(?:\s+#\s*(.*))?$/);
+      const con = m[1], name = m[2], note = m[3] ? pick(m[3]) : "";
+      const dir = /\/$/.test(name), home = name.startsWith("~");
+      return `<div class="lt-row${dir?" dir":""}">${con?`<span class="lt-con">${esc(con)}</span>`:""}${ic(home?"house":dir?"folder":"file-text")}<b>${esc(name)}</b>${note?`<span class="lt-note">${esc(note)}</span>`:""}</div>`;
+    }).join("");
+  }
+  function openTool(k){
+    const t = AGENT_TOOLS.find(x=>x.k===k); if (!t) return;
+    toolOpen = k;
+    const pick = txt => { const [vi, en] = txt.split("|"); return lang==="en" && en ? en : vi; };
+    const map = TOOL_MAP[k].map(([a,b])=>`<div class="tp-m"><code>${esc(a)}</code>${ic("arrow-right")}${b.startsWith("~")?`<span>${esc(pick(b.slice(1)))}</span>`:`<code>${esc(b)}</code>`}</div>`).join("");
+    const cmd = TOOL_CMD[k];
+    $("#tpBody").innerHTML = `
+      <div class="l-hero tp-hero"><span class="tl-logo tp-logo">${logoSvg(k,28)}</span>
+        <div><h3 id="tpTitle">${TECH[k][0]}${t.native?` <em class="tp-tag">${tr("toolsNative")}</em>`:""}</h3><p>${lang==="vi"?t.nvi:t.nen} ${tr(t.native?"tpNativeSub":"tpSub")}</p></div></div>
+      <div class="l-tree-wrap"><div class="l-sub">${ic("folder-tree")} ${tr("tpTreeH")}</div><div class="l-tree tp-tree">${toolTreeRows(k)}</div></div>
+      ${map?`<div class="l-tree-wrap"><div class="l-sub">${ic("repeat")} ${tr("tpMapH")}</div><div class="tp-map">${map}</div></div>`:""}
+      ${cmd?`<div class="l-tree-wrap"><div class="l-sub">${ic("terminal")} ${tr("tpCmdH")}</div><div class="tp-cmd"><pre class="tl-cmd"><code>${esc(cmd)}</code></pre><button class="btn" id="tpCopy">${ic("copy")} ${tr("copyCmd")}</button></div></div>`:""}
+      <p class="tl-note tp-note">${ic("info")} ${tr("tpNote")}</p>`;
+    const c = $("#tpCopy"); if (c) c.onclick = () => copy(cmd, tr("toolsCopied"));
+    $("#tpop").classList.add("open"); $("#tpScrim").classList.add("open"); $("#tpop").setAttribute("aria-hidden","false"); $("#tpop").scrollTop = 0;
+    paintIcons(); $("#tpClose").focus();
+  }
+  function closeTool(){ if (!toolOpen) return; const k = toolOpen; toolOpen = null; $("#tpop").classList.remove("open"); $("#tpScrim").classList.remove("open"); $("#tpop").setAttribute("aria-hidden","true"); document.querySelector(`#tools [data-tool="${k}"]`)?.focus(); }
   function buildSdlc(){
     const cards = STAGES.map((st,idx)=>{
       const arrow = idx < STAGES.length-1 ? `<span class="st-arrow" aria-hidden="true">${ic("chevron-right")}</span>` : "";
@@ -1091,7 +1174,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
         <span class="st-art">${esc(st.art)}</span>
         <span class="st-desc">${lang==="vi"?st.dvi:st.den}</span>${logoDots(STAGE_TECH[idx]||[],"st-tech")}${arrow}</button>`;
     }).join("");
-    $("#sdlc").innerHTML = foldHeader("git-branch-plus", tr("sdlcTitle"), tr("sdlcSub"), true) + `
+    $("#sdlc").innerHTML = foldHeader("git-branch-plus", tr("sdlcTitle"), tr("sdlcSub"), 3) + `
       <div class="fold-b">
       <div class="sdlc-flow">${cards}</div>
       <div class="sdlc-loop"><span class="loop-track"></span><span class="loop-arrow">${ic("arrow-up")}</span><span class="loop-label">${ic("refresh-cw")} ${tr("sdlcLoop")}</span></div>
@@ -1101,7 +1184,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
         <span><span class="lg-c"></span> ${tr("sdlcLeg3")}</span>
       </div></div>`;
     $("#sdlc").querySelectorAll("[data-agent]").forEach(b=>b.onclick=()=>open(b.dataset.agent));
-    applyFold($("#sdlc"), "sdlc", false);
+    applyFold($("#sdlc"), "sdlc2", false);
     if (sdlcSeen) $("#sdlc").classList.add("in");
   }
   // ===== Quy trình theo từng đợt: tab quy trình → đợt (chặng) → bước + bộ skill + prompt khởi động =====
@@ -1200,7 +1283,7 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
       return `<button class="kit" data-item="${esc(it.id)}" style="--tc:${t.color}" title="${esc((it.simple&&L(it.simple))||it.desc||"")}">${ic(t.icon)}<span>${esc(itemName(it))}</span><small>${esc(typeLabel(it.type))}</small></button>`;
     }).join("");
     const last = pstate.ph >= pr.phases.length-1;
-    sec.innerHTML = foldHeader("list-checks", tr("procTitle"), tr("procSub"), false) + `
+    sec.innerHTML = foldHeader("list-checks", tr("procTitle"), tr("procSub"), 2) + `
       <div class="fold-b">
         <div class="sx-wrap" data-more="procMoreTab"><div class="proc-tabs" role="tablist" aria-label="${esc(tr("procTitle"))}">${tabs}</div><button type="button" class="sx-more l" hidden></button><button type="button" class="sx-more r" hidden></button></div>
         <div class="proc-head${burst?" fx-in":""}"><div><h3>${esc(L(pr.title))}</h3><p>${esc(L(pr.subtitle))}</p></div>
@@ -1256,8 +1339,9 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
   }
   let sdlcSeen=false;
   const mobileNow = () => matchMedia("(max-width:760px)").matches;
-  function foldHeader(icon, title, sub, shine){
-    return `<button class="fold-h" aria-expanded="true"><span class="fold-htx"><b>${ic(icon)} <span class="${shine?"ttl":""}">${title}</span></b><small>${sub}</small></span><i class="fold-chev" data-lucide="chevron-down" aria-hidden="true"></i></button>`;
+  function foldHeader(icon, title, sub, step){
+    const eb = step ? `<em class="fold-eb">${tr("stepWord")} ${step} · ${tr("step"+step)}</em>` : "";
+    return `<button class="fold-h" aria-expanded="true">${step?`<span class="fold-no" aria-hidden="true">${step}</span>`:""}<span class="fold-htx">${eb}<b>${ic(icon)} <span>${title}</span></b><small>${sub}</small></span><i class="fold-chev" data-lucide="chevron-down" aria-hidden="true"></i></button>`;
   }
   function applyFold(sec, key, desktopOpen, mobileOpen=false){
     let open;
@@ -1273,9 +1357,9 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
       `<div class="g" style="--i:${idx}" data-learn="${k}" role="button" tabindex="0" aria-label="${t[lang]} · ${tr("explainAria")}"><div class="ic" style="background:color-mix(in srgb,${t.color} 15%,transparent);color:${t.color}">${ic(t.icon)}</div>
        <div class="g-tx"><b>${t[lang]} · ${t["w"+lang[0]]}</b><span>${t["h"+lang[0]]}</span>
        <button type="button" class="g-more" data-learn="${k}" tabindex="-1">${ic("folder-tree")} ${tr("explainBtn")}</button></div></div>`).join("");
-    $("#gwrap").innerHTML = foldHeader("layout-grid", tr("typesTitle"), tr("typesSub")) +
+    $("#gwrap").innerHTML = foldHeader("layout-grid", tr("typesTitle"), tr("typesSub"), 4) +
       `<div class="fold-b"><div class="guide in">${cards}</div></div>`;
-    applyFold($("#gwrap"), "guide", true);
+    applyFold($("#gwrap"), "guide2", false);
     const g = $("#gwrap .guide");
     const learnOrProc = k => k==="process" ? goProc() : openLearn(k);   // thẻ Quy trình → mở mục #process
     g.onclick = e => { const el = e.target.closest("[data-learn]"); if (el) learnOrProc(el.dataset.learn); };
@@ -1517,10 +1601,13 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
   $("#learnBtn").onclick = () => openLearn();
   $("#learnClose").onclick = closeLearn;
   $("#lScrim").onclick = closeLearn;
+  $("#tpClose").onclick = closeTool;
+  $("#tpScrim").onclick = closeTool;
 
   $("#scrim").onclick = close;
   document.addEventListener("keydown", e => {
-    if (e.key==="Escape" && $("#learn").classList.contains("open")) closeLearn();
+    if (e.key==="Escape" && toolOpen) closeTool();
+    else if (e.key==="Escape" && $("#learn").classList.contains("open")) closeLearn();
     else if (e.key==="Escape" && $("#about").classList.contains("open")) closeAbout();
     else if (e.key==="Escape" && cur) close();
     else if (e.key==="/" && !cur && document.activeElement!==$("#q")) { e.preventDefault(); $("#q").focus(); }
