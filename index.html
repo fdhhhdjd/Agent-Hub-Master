@@ -1303,8 +1303,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     $("#learn").setAttribute("aria-labelledby", claude ? "learnTitle" : "learnToolTitle");
     if (!claude) { other.innerHTML = toolPanelHtml(k); const c = $("#tpCopy"); if (c) c.onclick = () => copy(TOOL_CMD[k], tr("toolsCopied")); }
     $("#learnAi").querySelectorAll(".l-ai-b").forEach((b,i,all)=>{
-      b.onclick = () => { setLearnAi(b.dataset.ai, true); $("#learn").scrollTop = 0; };
-      b.onkeydown = e => { const d = e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d) return; e.preventDefault(); setLearnAi(all[(i+d+all.length)%all.length].dataset.ai, true); };
+      b.onclick = () => { setLearnAi(b.dataset.ai, true); learnHash(); $("#learn").scrollTop = 0; };
+      b.onkeydown = e => { const d = e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d) return; e.preventDefault(); setLearnAi(all[(i+d+all.length)%all.length].dataset.ai, true); learnHash(); };
     });
     paintIcons(); requestAnimationFrame(() => typeof fitLearn === "function" && fitLearn());
     if (focusTab) { const b = $(`#learnAi [data-ai="${k}"]`); b?.focus(); b?.scrollIntoView?.({block:"nearest",inline:"nearest"}); }
@@ -1752,13 +1752,18 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
     clearTimeout(learnHlTimer);
     learnHlTimer = setTimeout(() => [row, card].forEach(x => x && x.classList.remove("hl")), 4000);
   }
+  // Mỗi AI trong popup có link riêng (#ai-codex...), tải lại trang vẫn mở đúng AI đó.
+  const AI_SLUG = {claudecode:"claude-code", openai:"codex", cursor:"cursor", copilot:"copilot", google:"antigravity", gemini:"gemini-cli", multi:"nhieu-ai"};
+  const aiFromSlug = sl => Object.keys(AI_SLUG).find(k => AI_SLUG[k] === sl);
+  const learnHash = () => history.replaceState(null, "", "#ai-" + AI_SLUG[learnAi]);
   function openLearn(k, ai){
     const typeKey = typeof k === "string" ? k : null;
     setLearnAi(ai || (typeKey ? "claudecode" : learnAi));   // giải thích theo loại nội dung là cấu trúc .claude/
     $("#learn").classList.add("open"); $("#lScrim").classList.add("open"); $("#learn").setAttribute("aria-hidden","false");
     paintIcons(); if (learnAi==="claudecode") focusLearn(typeKey); else $("#learn").scrollTop = 0;
+    learnHash();
   }
-  function closeLearn(){ [$("#learnClaude"), $("#learnOther")].forEach(x => { x.style.zoom = ""; x.style.width = ""; }); $("#learn").classList.remove("open","max"); $("#learnMax").setAttribute("aria-pressed","false"); $("#learnMax").innerHTML = ic("maximize-2"); paintIcons(); $("#lScrim").classList.remove("open"); $("#learn").setAttribute("aria-hidden","true"); }
+  function closeLearn(){ [$("#learnClaude"), $("#learnOther")].forEach(x => { x.style.zoom = ""; x.style.width = ""; }); $("#learn").classList.remove("open","max"); $("#learnMax").setAttribute("aria-pressed","false"); $("#learnMax").innerHTML = ic("maximize-2"); paintIcons(); $("#lScrim").classList.remove("open"); $("#learn").setAttribute("aria-hidden","true"); if (location.hash.startsWith("#ai-")) history.replaceState(null,"",location.pathname+location.search); }
   $("#learnBtn").onclick = () => openLearn();
   $("#learnClose").onclick = closeLearn;
   const setLearnMax = on => { const b=$("#learnMax"); $("#learn").classList.toggle("max", on); b.setAttribute("aria-pressed", String(on));
@@ -1810,6 +1815,7 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
   }
   const h = location.hash.slice(1);
   if (/^process(-|$)/.test(h)) goProc(h.split("-")[1]);
+  else if (/^ai-/.test(h)) { const k = aiFromSlug(h.slice(3)); if (k) openLearn(null, k); }
   else if (h) open(h, false);
 })();
 </script>
