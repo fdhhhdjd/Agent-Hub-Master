@@ -46,7 +46,7 @@ EXCLUDE_SKILL_SLUGS = {
     # logo-design, ai-code-review, progressive-disclosure, prompt-injection-defense — đều hiển thị.
     "plans", "policies",
 }
-KEEP_REFERENCE_SLUGS = {"auth-flow", "docker", "rbac", "domain-ssl-checklist"}
+KEEP_REFERENCE_SLUGS = {"auth-flow", "docker", "rbac", "domain-ssl-checklist", "sepay-integration-playbook"}
 KEEP_COMMAND_SLUGS = {
     "achitecture-plan", "build", "cicd-ai", "business-flow", "oss-blueprint",
     "repo-scan", "logging", "logging-observability", "observability", "rag",
