@@ -747,7 +747,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     procNext:{vi:"Đợt tiếp", en:"Next batch"},
     procFile:{vi:"File đầy đủ trên GitHub", en:"Full file on GitHub"},
     procLms:{vi:"Bản có giao diện trên LMS", en:"Interactive version on the LMS"},
-    procHint:{vi:"Dán prompt vào Claude Code ở thư mục dự án; skill nào chưa có trong .claude/ thì bấm vào thẻ skill để tải.", en:"Paste the prompt into Claude Code in your project folder; if a skill is missing from .claude/, click its card to get it."},
+    procHint:{vi:"Dán prompt vào Claude Code ở thư mục dự án. Cuối đợt AI luôn in khối BÁO CÁO ĐỢT: Trạng thái ĐẠT và dòng TIẾP THEO ghi đợt nào thì mới copy đợt đó; CHƯA ĐẠT thì làm lại bước còn thiếu. Tiến độ lưu ở docs/99-ghi-chu/tien-do-{key}.md nên mở phiên mới vẫn làm tiếp được. Skill chưa có trong .claude/ thì bấm thẻ skill để tải.", en:"Paste the prompt into Claude Code in your project folder. At the end of each batch the AI always prints a BATCH REPORT block: only copy the batch named on its NEXT line when the status is PASSED; if NOT PASSED, redo the missing step. Progress is saved in docs/99-ghi-chu/tien-do-{key}.md so a new session can pick up where you left off. If a skill is missing from .claude/, click its card to get it."},
     sdlcSub:{vi:"Vòng lặp SDLC AI-native · 6 giai đoạn — mỗi giai đoạn ứng với một agent trong bộ (bấm để xem).", en:"AI-native SDLC loop · 6 stages — each maps to an agent (click to view)."},
     sdlcLoop:{vi:"Sự cố → intent.md mới → khởi động lại vòng lặp", en:"Incident → new intent.md → restart the loop"},
     sdlcLeg1:{vi:"bàn giao artifact cho giai đoạn kế", en:"hand the artifact to the next stage"},
@@ -969,12 +969,72 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   const L = o => (o && (o[lang] || o.vi)) || "";
   const itemName = it => it.type==="command" ? "/"+it.slug.split("/").pop().replace(/\.md$/,"") : it.slug.split("/").pop().replace(/\.md$/,"");
   function batchPrompt(pr, ph, n){
-    const steps = ph.steps.map(s=>`${L(s.badge)} ${L(s.title)}`).join("; ");
+    // Prompt 1 đợt: checklist bước + file tiến độ + khối báo cáo cố định cuối đợt để học viên biết
+    // đợt đã ĐẠT chưa và đợt nào copy tiếp (không bỏ sót bước).
+    const total = pr.phases.length, next = pr.phases[n], en = lang==="en";
+    const progress = `docs/99-ghi-chu/tien-do-${pr.key}.md`;
+    const list = ph.steps.map(s=>`- [ ] ${L(s.badge)}: ${L(s.title)}`).join("\n");
     const kit = ph.items.map(id=>items.find(i=>i.id===id)).filter(Boolean).map(it=>`${it.type} ${itemName(it)}`).join(", ");
     const priv = pr.access==="private";
-    return lang==="en"
-      ? `Do BATCH ${n} (${L(ph.eyebrow)} · ${L(ph.title)}, ${L(ph.hint)}) of the process "${L(pr.title)}".\nGuide: ${L(pr.file)}${priv?" (Private repo, needs access)":""}. Open the ${L(ph.eyebrow)} section and work through these steps in order: ${steps}.\nFor each step: read the detailed guide, run that step's "Practice prompt" with my project's details, report real results, then ask me before moving to the next step.\nUse what is already in .claude/: ${kit||"(none needed)"}. If something is missing from .claude/, tell me to get it from Agent Hub; do not invent it.\nDo not assume results; ask me when information is missing.`
-      : `Làm ĐỢT ${n} (${L(ph.eyebrow)} · ${L(ph.title)}, ${L(ph.hint)}) của quy trình "${L(pr.title)}".\nHướng dẫn: ${L(pr.file)}${priv?" (repo Private, cần quyền)":""}. Mở đúng phần ${L(ph.eyebrow)}, làm lần lượt các bước: ${steps}.\nMỗi bước: đọc hướng dẫn chi tiết, chạy "Prompt thực hành" của bước đó với thông tin dự án của tôi, báo kết quả thật rồi hỏi tôi trước khi sang bước kế.\nDùng các mục có sẵn trong .claude/: ${kit||"(không cần)"}. Mục nào chưa có trong .claude/ thì nhắc tôi tải từ Agent Hub, không tự bịa.\nKhông giả định kết quả; thiếu thông tin thì hỏi lại.`;
+    const nextLine = next
+      ? (en ? `NEXT: copy BATCH ${n+1}/${total} (${L(next.title)}) on Agent Hub` : `TIẾP THEO: copy ĐỢT ${n+1}/${total} (${L(next.title)}) trên Agent Hub`)
+      : (en ? `NEXT: process complete, run a final review of every step in ${progress}` : `TIẾP THEO: xong quy trình, rà lại toàn bộ bước trong ${progress}`);
+    const redo = en
+      ? `NEXT: redo <unfinished step> (${next ? `do NOT copy batch ${n+1} yet` : "the process is not complete yet"})`
+      : `TIẾP THEO: làm lại <bước chưa đạt> (${next ? `CHƯA copy đợt ${n+1}` : "chưa coi là xong quy trình"})`;
+    return en
+      ? `Do BATCH ${n}/${total} (${L(ph.eyebrow)} · ${L(ph.title)}, ${L(ph.hint)}) of the process "${L(pr.title)}".
+Guide: ${L(pr.file)}${priv?" (Private repo, needs access)":""}. Open the ${L(ph.eyebrow)} section. If you cannot open the link, ask me to paste that section; do not guess its content.
+
+BEFORE YOU START
+1. Read ${progress} if it exists. If an earlier batch is not PASSED, stop and tell me which step to finish first. If the file does not exist, create it with the batch list of this process.
+2. Copy this batch's checklist into that file:
+${list}
+
+FOR EACH STEP (strictly in the order above, never skip or merge steps)
+- Read the step's detailed guide, run its "Practice prompt" with my project's details.
+- Check the result against the step's "Expected result" (if missing, against the step's goal) with real evidence: file paths, commands that were run and their output, test results, URLs.
+- Only tick [x] in ${progress} when there is evidence. Unfinished, or waiting on me (account, key, decision) → keep [ ] and write what is missing.
+- Report briefly, then ask me before moving to the next step.
+
+Use what is already in .claude/: ${kit||"(none needed)"}. If something is missing from .claude/, tell me to get it from Agent Hub; do not invent it. Do not assume results; ask me when information is missing.
+
+WHEN THE BATCH ENDS (or when I ask "where are we?"), always end with exactly this block:
+=== BATCH ${n}/${total} REPORT ===
+Status: PASSED | NOT PASSED
+- [x] Step NN: <title> | evidence: <file / command / result>
+- [ ] Step NN: <title> | missing: <what is missing>
+Open items for me: <account, key, decision; or "none">
+${nextLine}
+(if NOT PASSED, the last line must be: ${redo})
+===
+Only report PASSED when every step of this batch is [x].`
+      : `Làm ĐỢT ${n}/${total} (${L(ph.eyebrow)} · ${L(ph.title)}, ${L(ph.hint)}) của quy trình "${L(pr.title)}".
+Hướng dẫn: ${L(pr.file)}${priv?" (repo Private, cần quyền)":""}. Mở đúng phần ${L(ph.eyebrow)}. Không mở được link thì nhờ tôi dán nội dung phần đó, không tự đoán.
+
+TRƯỚC KHI LÀM
+1. Đọc ${progress} nếu đã có. Đợt trước chưa ĐẠT thì dừng lại, báo tôi bước nào cần làm xong trước. Chưa có file thì tạo mới, ghi danh sách các đợt của quy trình.
+2. Chép checklist đợt này vào file đó:
+${list}
+
+MỖI BƯỚC (đúng thứ tự trên, không bỏ, không gộp bước)
+- Đọc hướng dẫn chi tiết của bước, chạy "Prompt thực hành" của bước với thông tin dự án của tôi.
+- Đối chiếu kết quả với mục "Kết quả cần có" của bước (không có thì với mục tiêu của bước) bằng bằng chứng thật: đường dẫn file, lệnh đã chạy và output, kết quả test, URL.
+- Chỉ đánh [x] trong ${progress} khi có bằng chứng. Chưa xong hoặc đang chờ tôi (tài khoản, key, quyết định) thì giữ [ ] và ghi rõ thiếu gì.
+- Báo kết quả ngắn gọn rồi hỏi tôi trước khi sang bước kế.
+
+Dùng các mục có sẵn trong .claude/: ${kit||"(không cần)"}. Mục nào chưa có trong .claude/ thì nhắc tôi tải từ Agent Hub, không tự bịa. Không giả định kết quả; thiếu thông tin thì hỏi lại.
+
+KHI HẾT ĐỢT (hoặc khi tôi hỏi "đang tới đâu?"), luôn kết thúc bằng đúng khối này:
+=== BÁO CÁO ĐỢT ${n}/${total} ===
+Trạng thái: ĐẠT | CHƯA ĐẠT
+- [x] Bước NN: <tên bước> | bằng chứng: <file / lệnh / kết quả>
+- [ ] Bước NN: <tên bước> | còn thiếu: <thiếu gì>
+Việc chờ tôi: <tài khoản, key, quyết định; hoặc "không có">
+${nextLine}
+(nếu CHƯA ĐẠT thì dòng cuối phải là: ${redo})
+===
+Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
   }
   function buildProc(){
     const sec = $("#process"); if (!sec) return;
@@ -1013,7 +1073,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
             <div class="pp-sec"><h4>${ic("puzzle")} ${tr("procKitH")}</h4>${kit?`<div class="pp-kit">${kit}</div>`:`<p class="pp-h">${tr("procKitNone")}</p>`}</div>
             <div class="pp-go"><button class="btn primary" id="procCopy">${ic("copy")} ${tr("procCopy")}</button>
               ${last?"":`<button class="btn" id="procNext">${tr("procNext")} ${ic("arrow-right")}</button>`}
-              <small>${tr("procHint")}</small></div>
+              <small>${esc(tr("procHint").replace("{key}", pr.key))}</small></div>
           </div>
         </div>
       </div>`;
