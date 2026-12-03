@@ -316,6 +316,13 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .tp-hero{display:flex;align-items:center;gap:14px}
 .tp-hero h3{margin:0 0 4px}
 .tp-logo{width:52px;height:52px;border-radius:14px}
+.ml-stack{display:inline-flex;align-items:center;flex:none}
+.ml-i{width:var(--s);height:var(--s);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg),0 1px 4px rgba(15,23,42,.18);margin-left:calc(var(--s) * -.3)}
+.ml-i:first-child{margin-left:0}
+.tp-logo-multi{display:grid;grid-template-columns:repeat(3,auto);gap:6px;padding:8px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.08);flex:none}
+.tp-logo-multi .ml-i{margin:0;box-shadow:0 0 0 1px rgba(15,23,42,.08)}
+.l-ai-b .l-ai-lg.ml-wrap{width:auto;height:auto;background:none;box-shadow:none;border-radius:0}
+.tf-logo.ml-wrap{width:auto;padding:0 6px}
 .tp-tag{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c2410c;background:color-mix(in srgb,#D97757 16%,transparent);border-radius:99px;padding:2px 8px;vertical-align:middle}
 .tp-tree .lt-row .i{color:var(--accent)}
 .tp-tree .lt-row.dir b{color:var(--accent)}
@@ -1126,6 +1133,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   const TOOL_CMD = {"multi": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md\ncp CLAUDE.md GEMINI.md", "claudecode": "", "openai": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md", "cursor": "cp CLAUDE.md AGENTS.md\nmkdir -p .cursor && cp .mcp.json .cursor/mcp.json", "copilot": "cp CLAUDE.md AGENTS.md", "google": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md", "gemini": "mkdir -p .gemini && cp -R .claude/skills .gemini/skills\ncp CLAUDE.md GEMINI.md"};
   const TOOLS_CMD = "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md";
   const procTechAll = k => [...new Set((PROC_TECH[k]||[]).flat())];
+  const multiLogos = (sz, cls="ml-stack") => `<span class="${cls}" style="--s:${sz}px">${AGENT_TOOLS.map(t=>`<span class="ml-i">${logoSvg(t.k, Math.round(sz*.6))}</span>`).join("")}</span>`;
   const logoSvg = (k, sz) => { const t = TECH[k]; return t ? `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="${t[2]}" fill="${t[1]}"/></svg>` : ""; };
   const logoDots = (keys, cls, more=0) => `<span class="${cls}">${keys.filter(k=>TECH[k]).map((k,i)=>`<span class="lg-dot" style="--d:${i}" title="${TECH[k][0]}">${logoSvg(k,13)}</span>`).join("")}${more>0?`<span class="lg-more">+${more}</span>`:""}<span class="sr">${keys.filter(k=>TECH[k]).map(k=>TECH[k][0]).join(", ")}</span></span>`;
   const logoChips = keys => keys.filter(k=>TECH[k]).map(k=>`<span class="lg-chip"><span class="lg-dot">${logoSvg(k,12)}</span>${TECH[k][0]}</span>`).join("");
@@ -1328,7 +1336,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     const map = (TOOL_MAP[k]||[]).map(([a,b])=>`<div class="tp-m"><code>${esc(a)}</code>${ic("arrow-right")}${b.startsWith("~")?`<span>${esc(pick(b.slice(1)))}</span>`:`<code>${esc(b)}</code>`}</div>`).join("");
     const cmd = TOOL_CMD[k];
     return `
-      <div class="l-hero tp-hero"><span class="tl-logo tp-logo">${multi?ic("layers"):logoSvg(k,28)}</span>
+      <div class="l-hero tp-hero">${multi?multiLogos(30,"tp-logo-multi"):`<span class="tl-logo tp-logo">${logoSvg(k,28)}</span>`}
         <div><h3 id="learnToolTitle">${multi?tr("multiTitle"):TECH[k][0]}</h3><p>${multi?tr("multiSub"):`${lang==="vi"?t.nvi:t.nen} ${tr("tpSub")}`}</p></div></div>
       <div class="l-tree-wrap tp-tree-w"><div class="l-sub">${ic("folder-tree")} ${tr("tpTreeH")}</div><div class="l-tree tp-tree">${toolTreeRows(k)}</div></div>
       ${map?`<div class="l-tree-wrap tp-map-w"><div class="l-sub">${ic("repeat")} ${tr("tpMapH")}</div><div class="tp-map">${map}</div></div>`:""}
@@ -1342,7 +1350,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     if (DW) { if (DW.on) setDraw(false); drawReset(); }
     $("#learnAiH").textContent = tr("learnAiH");
     $("#learnAi").innerHTML = AGENT_TOOLS.map(t=>`<button class="l-ai-b" role="tab" data-ai="${t.k}" aria-selected="${t.k===k}" tabindex="${t.k===k?0:-1}"><span class="l-ai-lg">${logoSvg(t.k,16)}</span>${TECH[t.k][0]}</button>`).join("")
-      + `<button class="l-ai-b" role="tab" data-ai="multi" aria-selected="${k==="multi"}" tabindex="${k==="multi"?0:-1}"><span class="l-ai-lg">${ic("layers")}</span>${tr("multiTab")}</button>`;
+      + `<button class="l-ai-b" role="tab" data-ai="multi" aria-selected="${k==="multi"}" tabindex="${k==="multi"?0:-1}"><span class="l-ai-lg ml-wrap">${multiLogos(20)}</span>${tr("multiTab")}</button>`;
     const claude = k==="claudecode", other = $("#learnOther");
     const ct = $("#learnClaude .l-tree"); if (ct && !ct.dataset.full) { ct.dataset.full = "1"; ct.classList.add("tp-tree"); ct.setAttribute("aria-label", ".claude"); }
     if (ct) ct.innerHTML = toolTreeRows("claudecode");
@@ -1896,7 +1904,7 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
     if (DW.on) setDraw(false); drawReset();
     tfHome = { tree, parent: tree.parentNode, next: tree.nextSibling };
     const multi = learnAi === "multi", aiName = multi ? tr("multiTab") : TECH[learnAi][0];
-    $("#tfTitle").innerHTML = `<span class="tf-ai"><span class="tf-logo">${multi ? ic("layers") : logoSvg(learnAi, 26)}</span><b>${aiName}</b></span><span class="tf-what">${tree.parentNode.querySelector(".l-sub")?.innerHTML || ""}</span>`;
+    $("#tfTitle").innerHTML = `<span class="tf-ai">${multi ? `<span class="tf-logo ml-wrap">${multiLogos(30)}</span>` : `<span class="tf-logo">${logoSvg(learnAi, 26)}</span>`}<b>${aiName}</b></span><span class="tf-what">${tree.parentNode.querySelector(".l-sub")?.innerHTML || ""}</span>`;
     const x = $("#tfClose"); x.title = tr("treeFullX"); x.setAttribute("aria-label", tr("treeFullX"));
     $("#tfBody").appendChild(tree); $("#treeFull").hidden = false; $("#treeFull").scrollTop = 0; paintIcons(); x.focus();
   }
