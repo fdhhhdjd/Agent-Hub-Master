@@ -561,7 +561,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .lt-full .i{width:16px;height:16px;color:inherit}
 .tree-full{position:fixed;inset:0;z-index:29;background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:0 clamp(14px,3vw,48px) 40px}
 .tree-full[hidden]{display:none}
-.tf-hd{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;background:var(--bg)}
+.tf-hd{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;background:var(--bg)}
 .tf-hd .l-sub{margin:0;font-size:14px;flex-wrap:wrap;gap:6px 14px}
 .tf-ai{display:inline-flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:clamp(18px,1.6vw,24px);color:var(--ink)}
 .tf-ai b{font-weight:800}
@@ -569,15 +569,16 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .tf-logo svg,.tf-logo .i{width:24px;height:24px}
 .tf-what{display:inline-flex;align-items:center;gap:7px}
 .tf-tools{display:flex;gap:6px;flex-shrink:0}
-.tf-switch{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin-left:auto;min-width:0;padding:2px}
+.tf-switch{order:3;flex:1 1 100%;display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
 .tf-switch::-webkit-scrollbar{display:none}
 .tf-sw-h{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;margin-right:2px}
 .tf-sw{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;height:34px;padding:0 11px 0 4px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer;white-space:nowrap;transition:border-color .15s,transform .15s,box-shadow .15s}
-.tf-sw:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.1);transform:translateY(-1px)}
+.tf-sw:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.tf-sw[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;color:var(--accent);cursor:default}
 .tf-sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tf-sw .tf-sw-lg{width:26px;height:26px;border-radius:999px;display:grid;place-items:center;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .tf-sw .tf-sw-lg.ml-wrap{width:auto;padding:0 4px;background:transparent;box-shadow:none}
-@media (max-width:720px){.tf-sw-h{display:none}.tf-sw{padding:0 6px}.tf-sw span.tf-sw-n{display:none}}
+@media (max-width:720px){.tf-sw-h{display:none}.tf-sw{padding:0 6px}.tf-sw:not([aria-selected="true"]) span.tf-sw-n{display:none}}
 .tf-tools .ab-close{position:static;border:0;cursor:pointer;background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .tf-tools .ab-close:hover{color:var(--accent)}
 .tf-tools .ab-close[aria-pressed="true"]{background:var(--accent);color:#fff}
@@ -798,7 +799,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   <div id="aboutBody"></div>
 </div>
 <div class="scrim" id="lScrim"></div>
-<div class="tree-full" id="treeFull" role="dialog" aria-modal="true" aria-labelledby="tfTitle" hidden><div class="tf-hd"><div class="l-sub" id="tfTitle"></div><div class="tf-switch" id="tfSwitch" role="group"></div><div class="tf-tools"><button class="ab-close" id="tfPen" aria-pressed="false"><i data-lucide="pen-line" class="i"></i></button><button class="ab-close" id="tfClose"><i data-lucide="minimize-2" class="i"></i></button></div></div><div class="tf-body" id="tfBody"></div></div>
+<div class="tree-full" id="treeFull" role="dialog" aria-modal="true" aria-labelledby="tfTitle" hidden><div class="tf-hd"><div class="l-sub" id="tfTitle"></div><div class="tf-switch" id="tfSwitch" role="tablist"></div><div class="tf-tools"><button class="ab-close" id="tfPen" aria-pressed="false"><i data-lucide="pen-line" class="i"></i></button><button class="ab-close" id="tfClose"><i data-lucide="minimize-2" class="i"></i></button></div></div><div class="tf-body" id="tfBody"></div></div>
 <div class="draw-bar" id="drawBar" role="toolbar" hidden></div>
 <div class="learn" id="learn" role="dialog" aria-modal="true" aria-labelledby="learnTitle" aria-hidden="true">
   <canvas class="draw-cv" id="drawCv" aria-hidden="true"></canvas>
@@ -1020,7 +1021,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     drawThin:{vi:"Nét mảnh", en:"Thin"}, drawThick:{vi:"Nét đậm", en:"Thick"},
     drawUndo:{vi:"Hoàn tác (Ctrl+Z)", en:"Undo (Ctrl+Z)"}, drawClear:{vi:"Xoá hết nét vẽ", en:"Clear all"},
     drawDone:{vi:"Xong", en:"Done"}, drawColor:{vi:"Màu", en:"Color"},
-    treeFull:{vi:"Phóng to cây thư mục (thuyết trình)", en:"Enlarge the folder tree (present)"}, treeFullX:{vi:"Thu nhỏ cây", en:"Shrink the tree"}, tfOther:{vi:"Xem AI khác", en:"Other AIs"}, tfOtherGo:{vi:"Xem cây của", en:"See the tree for"},
+    treeFull:{vi:"Phóng to cây thư mục (thuyết trình)", en:"Enlarge the folder tree (present)"}, treeFullX:{vi:"Thu nhỏ cây", en:"Shrink the tree"}, tfOther:{vi:"Chọn AI", en:"Pick an AI"}, tfOtherGo:{vi:"Xem cây của", en:"See the tree for"},
     multiTab:{vi:"Dùng nhiều AI", en:"Several AIs"},
     multiTitle:{vi:"1 dự án, dùng nhiều AI cùng lúc", en:"One project, several AIs at once"},
     multiSub:{vi:"Mỗi AI đọc thư mục riêng nên để chung được trong 1 dự án. Sửa skill ở .claude/skills (bản gốc): Cursor, Copilot đọc thẳng; chép 1 bản sang .agents/skills là Codex, Antigravity, Gemini CLI cùng dùng.", en:"Each AI reads its own folder, so they can share one project. Edit skills in .claude/skills (the source): Cursor and Copilot read it directly; one copy in .agents/skills serves Codex, Antigravity and Gemini CLI."},
@@ -1910,19 +1911,34 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
   }
   // Phóng to cây: chuyển nguyên khối cây (giữ trạng thái đóng/mở) sang lớp toàn màn hình, đóng thì trả về chỗ cũ.
   let tfHome = null;
+  // Đầu khung phóng to: logo + tên AI + hàng chọn AI CỐ ĐỊNH (đủ 7, AI đang xem tô sáng) → bấm không làm nút nhảy chỗ.
+  function tfHead(tree){
+    const multi = learnAi === "multi", aiName = multi ? tr("multiTab") : TECH[learnAi][0];
+    $("#tfTitle").innerHTML = `<span class="tf-ai">${multi ? `<span class="tf-logo ml-wrap">${multiLogos(30)}</span>` : `<span class="tf-logo">${logoSvg(learnAi, 26)}</span>`}<b>${aiName}</b></span><span class="tf-what">${tree.parentNode.querySelector(".l-sub")?.innerHTML || ""}</span>`;
+    const sw = $("#tfSwitch"); sw.setAttribute("aria-label", tr("tfOther"));
+    sw.innerHTML = `<span class="tf-sw-h">${tr("tfOther")}</span>` + [...AGENT_TOOLS.map(t => t.k), "multi"].map(k => {
+      const nm = k === "multi" ? tr("multiTab") : TECH[k][0], on = k === learnAi;
+      return `<button class="tf-sw" role="tab" data-ai="${k}" aria-selected="${on}" tabindex="${on ? 0 : -1}" title="${esc(nm)}">${k === "multi" ? `<span class="tf-sw-lg ml-wrap">${multiLogos(18)}</span>` : `<span class="tf-sw-lg">${logoSvg(k, 16)}</span>`}<span class="tf-sw-n">${esc(nm)}</span></button>`;
+    }).join("");
+  }
   function treeFullOpen(tree){
     if (DW.on) setDraw(false); drawReset();
     tfHome = { tree, parent: tree.parentNode, next: tree.nextSibling };
-    const multi = learnAi === "multi", aiName = multi ? tr("multiTab") : TECH[learnAi][0];
-    $("#tfTitle").innerHTML = `<span class="tf-ai">${multi ? `<span class="tf-logo ml-wrap">${multiLogos(30)}</span>` : `<span class="tf-logo">${logoSvg(learnAi, 26)}</span>`}<b>${aiName}</b></span><span class="tf-what">${tree.parentNode.querySelector(".l-sub")?.innerHTML || ""}</span>`;
-    const others = [...AGENT_TOOLS.map(t => t.k), "multi"].filter(k => k !== learnAi);
-    const sw = $("#tfSwitch"); sw.setAttribute("aria-label", tr("tfOther"));
-    sw.innerHTML = `<span class="tf-sw-h">${tr("tfOther")}</span>` + others.map(k => {
-      const nm = k === "multi" ? tr("multiTab") : TECH[k][0];
-      return `<button class="tf-sw" data-ai="${k}" title="${tr("tfOtherGo")} ${esc(nm)}" aria-label="${tr("tfOtherGo")} ${esc(nm)}">${k === "multi" ? `<span class="tf-sw-lg ml-wrap">${multiLogos(18)}</span>` : `<span class="tf-sw-lg">${logoSvg(k, 16)}</span>`}<span class="tf-sw-n">${esc(nm)}</span></button>`;
-    }).join("");
+    tfHead(tree);
     const x = $("#tfClose"); x.title = tr("treeFullX"); x.setAttribute("aria-label", tr("treeFullX"));
     $("#tfBody").appendChild(tree); $("#treeFull").hidden = false; $("#treeFull").scrollTop = 0; paintIcons(); x.focus();
+  }
+  // Đổi AI tại chỗ: lớp phóng to giữ nguyên (không đóng mở lại), chỉ thay cây + đầu khung.
+  function tfSwap(k){
+    if (!tfHome || k === learnAi) return;
+    if (DW.on) setDraw(false); drawReset();
+    tfHome.parent.insertBefore(tfHome.tree, tfHome.next);
+    setLearnAi(k); learnHash();
+    const tree = (k === "claudecode" ? $("#learnClaude") : $("#learnOther")).querySelector(".tp-tree");
+    if (!tree) return treeFullClose();
+    tfHome = { tree, parent: tree.parentNode, next: tree.nextSibling };
+    tfHead(tree); $("#tfBody").appendChild(tree); $("#treeFull").scrollTop = 0; paintIcons();
+    $(`#tfSwitch [data-ai="${k}"]`)?.focus({ preventScroll: true });
   }
   function treeFullClose(){
     if (!tfHome) return; if (DW.on) setDraw(false); drawReset();
@@ -1931,12 +1947,11 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
   }
   document.addEventListener("click", e => { const b = e.target.closest(".tp-tree .lt-full"); if (b) treeFullOpen(b.closest(".tp-tree")); });
   $("#tfClose").onclick = treeFullClose;
-  // Đổi AI ngay trong chế độ phóng to: trả cây cũ về popup, chuyển AI, rồi phóng to cây mới (giữ link #ai-...-full).
-  $("#tfSwitch").onclick = e => {
-    const b = e.target.closest(".tf-sw"); if (!b) return;
-    treeFullClose(); setLearnAi(b.dataset.ai); learnHash();
-    const tree = (b.dataset.ai === "claudecode" ? $("#learnClaude") : $("#learnOther")).querySelector(".tp-tree");
-    if (tree) treeFullOpen(tree);
+  $("#tfSwitch").onclick = e => { const b = e.target.closest(".tf-sw"); if (b) tfSwap(b.dataset.ai); };
+  $("#tfSwitch").onkeydown = e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+    const all = [...$("#tfSwitch").querySelectorAll(".tf-sw")], i = all.findIndex(b => b.dataset.ai === learnAi);
+    e.preventDefault(); tfSwap(all[(i + d + all.length) % all.length].dataset.ai);
   };
   $("#tfPen").onclick = () => setDraw(!DW.on);
   $("#learnPen").onclick = () => setDraw(!DW.on);
