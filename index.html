@@ -240,6 +240,19 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .pn-tech .lg-dot:first-child{margin-left:0}
 .pn-tech .lg-dot svg{width:11px;height:11px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sx-wrap{position:relative;min-inline-size:0}
+.sx-wrap::before,.sx-wrap::after{content:"";position:absolute;top:0;bottom:12px;width:56px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.sx-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.sx-wrap::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.sx-wrap.more-l::before,.sx-wrap.more-r::after{opacity:1}
+.sx-more{position:absolute;top:calc(50% - 6px);transform:translateY(-50%);z-index:2;display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 9px;border-radius:99px;border:1px solid color-mix(in srgb,var(--pc) 45%,var(--line));background:var(--panel);color:var(--pc);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.16)}
+.sx-more .i{width:15px;height:15px}
+.sx-more.r{right:2px}.sx-more.l{left:2px}
+.sx-more:hover{background:color-mix(in srgb,var(--pc) 10%,var(--panel))}
+.sx-more[hidden]{display:none}
+.sx-wrap[data-more="procMoreBatch"]::before,.sx-wrap[data-more="procMoreBatch"]::after{bottom:0}
+.sx-wrap[data-more="procMoreBatch"] .sx-more{top:50%}
+.proc .fold-b{max-height:6000px}
 .pp-tech{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .pp-tech>span:first-child{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .lg-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:2px 10px 2px 2px}
@@ -764,6 +777,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     procSub:{vi:"Chọn quy trình → làm từng đợt (chặng). Mỗi đợt có các bước, bộ skill cần dùng và prompt khởi động.", en:"Pick a process → work one batch (stage) at a time. Each batch lists its steps, the skills to use and a kick-off prompt."},
     procSteps:{vi:"bước", en:"steps"}, procBatch:{vi:"Đợt", en:"Batch"},
     procStepsH:{vi:"Các bước trong đợt", en:"Steps in this batch"},
+    procMoreTab:{vi:"Còn {n} quy trình nữa, bấm để xem", en:"{n} more processes, click to see"},
+    procMoreBatch:{vi:"Còn {n} đợt nữa, bấm để xem", en:"{n} more batches, click to see"},
     procViewing:{vi:"Đang xem", en:"Viewing"},
     procTechH:{vi:"Công nghệ", en:"Tech"},
     procKitH:{vi:"Bộ skill cho đợt này", en:"Skills for this batch"},
@@ -1098,14 +1113,14 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
     const last = pstate.ph >= pr.phases.length-1;
     sec.innerHTML = foldHeader("list-checks", tr("procTitle"), tr("procSub"), false) + `
       <div class="fold-b">
-        <div class="proc-tabs" role="tablist" aria-label="${esc(tr("procTitle"))}">${tabs}</div>
+        <div class="sx-wrap" data-more="procMoreTab"><div class="proc-tabs" role="tablist" aria-label="${esc(tr("procTitle"))}">${tabs}</div><button type="button" class="sx-more l" hidden></button><button type="button" class="sx-more r" hidden></button></div>
         <div class="proc-head"><div><h3>${esc(L(pr.title))}</h3><p>${esc(L(pr.subtitle))}</p></div>
           <div class="proc-links">
             <a class="btn" href="${esc(L(pr.file))}" target="_blank" rel="noopener">${ic("github")} ${tr("procFile")} <span class="acc-tag ${ACC[pr.access].cls}">${ic(ACC[pr.access].icon)} ${accWord(pr.access)}</span></a>
             <a class="btn" href="${esc(pr.lms)}" target="_blank" rel="noopener">${ic("graduation-cap")} ${tr("procLms")}</a>
           </div></div>
         <div class="proc-body">
-          <div class="proc-nav" role="tablist" aria-label="${esc(tr("procBatch"))}">${nav}</div>
+          <div class="sx-wrap" data-more="procMoreBatch"><div class="proc-nav" role="tablist" aria-label="${esc(tr("procBatch"))}">${nav}</div><button type="button" class="sx-more l" hidden></button><button type="button" class="sx-more r" hidden></button></div>
           <div class="proc-panel" role="tabpanel">
             <div class="pp-eb">${tr("procBatch")} ${pstate.ph+1}/${pr.phases.length} · ${esc(L(ph.eyebrow))}</div>
             <h3 class="pp-t">${esc(L(ph.title))}</h3><div class="pp-h">${esc(L(ph.hint))}</div>
@@ -1128,16 +1143,34 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
     $("#procCopy").onclick = () => copy(batchPrompt(pr, ph, pstate.ph+1), tr("procCopied"));
     const nx=$("#procNext"); if (nx) nx.onclick = () => { pstate.ph++; buildProc(); paintIcons(); sec.querySelector(".proc-panel")?.scrollIntoView({block:"nearest",behavior:"smooth"}); };
     sec.querySelector(".proc-tab[aria-selected=true]")?.scrollIntoView?.({block:"nearest",inline:"nearest"});
-    applyFold(sec, "process", true);
+    applyFold(sec, "process2", true, true);
+    sec.querySelectorAll(".sx-wrap").forEach(moreHint);
+  }
+  // Hàng cuộn ngang: hiện "… +N" ở mép để biết còn mục bị khuất; bấm để cuộn tới.
+  function moreHint(wrap){
+    const row = wrap.firstElementChild, [bl, br] = wrap.querySelectorAll(".sx-more");
+    const upd = () => {
+      const r = row.getBoundingClientRect(), kids = [...row.children];
+      const hidR = kids.filter(k=>k.getBoundingClientRect().right > r.right+4), hidL = kids.filter(k=>k.getBoundingClientRect().left < r.left-4);
+      const set = (b, list, dir) => { b.hidden = !list.length; wrap.classList.toggle("more-"+dir, !!list.length); if (!list.length) return;
+        const label = tr(wrap.dataset.more).replace("{n}", list.length);
+        b.innerHTML = dir==="r" ? `<span>… +${list.length}</span>${ic("chevron-right")}` : `${ic("chevron-left")}<span>+${list.length} …</span>`;
+        b.title = label; b.setAttribute("aria-label", label);
+        b.onclick = () => (dir==="r" ? list[0] : list[list.length-1]).scrollIntoView({block:"nearest", inline: dir==="r"?"start":"end", behavior:"smooth"}); };
+      set(br, hidR, "r"); set(bl, hidL, "l"); paintIcons();
+    };
+    row.addEventListener("scroll", () => { cancelAnimationFrame(row._raf); row._raf = requestAnimationFrame(upd); }, {passive:true});
+    if (!window._sxResize) { window._sxResize = true; addEventListener("resize", () => document.querySelectorAll(".sx-wrap").forEach(w=>w._upd&&w._upd()), {passive:true}); }
+    wrap._upd = upd; requestAnimationFrame(upd);
   }
   let sdlcSeen=false;
   const mobileNow = () => matchMedia("(max-width:760px)").matches;
   function foldHeader(icon, title, sub, shine){
     return `<button class="fold-h" aria-expanded="true"><span class="fold-htx"><b>${ic(icon)} <span class="${shine?"ttl":""}">${title}</span></b><small>${sub}</small></span><i class="fold-chev" data-lucide="chevron-down" aria-hidden="true"></i></button>`;
   }
-  function applyFold(sec, key, desktopOpen){
+  function applyFold(sec, key, desktopOpen, mobileOpen=false){
     let open;
-    const def = mobileNow() ? false : desktopOpen;   // mobile: đóng; desktop: theo desktopOpen
+    const def = mobileNow() ? mobileOpen : desktopOpen;   // mobile: đóng; desktop: theo desktopOpen
     try { const v=localStorage.getItem("hub.fold."+key); open = v===null ? def : v==="1"; } catch { open=def; }
     sec.classList.toggle("folded", !open);
     const h=sec.querySelector(".fold-h"); h.setAttribute("aria-expanded", String(open));
