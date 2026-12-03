@@ -302,7 +302,17 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .tl-more{margin-top:8px;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:999px;padding:3px 10px}
 .tl-more .i{width:13px;height:13px}
 .tl:hover .tl-more{background:color-mix(in srgb,var(--accent) 16%,transparent)}
-.tpop{width:min(760px,94vw)}
+.l-ai-wrap{padding:18px 64px 4px 26px}
+.l-ai-h{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.l-ai{display:flex;flex-wrap:wrap;gap:6px;padding:2px}
+.l-ai::-webkit-scrollbar{display:none}
+.l-ai-b{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 4px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.l-ai-b:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.l-ai-b[aria-selected="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.l-ai-lg .i{width:15px;height:15px;color:var(--accent)}
+.tp-logo .i{width:26px;height:26px;color:var(--accent)}
+.l-ai-lg{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(15,23,42,.08)}
+@media (max-width:560px){.l-ai-wrap{padding:16px 56px 4px 18px}}
 .tp-hero{display:flex;align-items:center;gap:14px}
 .tp-hero h3{margin:0 0 4px}
 .tp-logo{width:52px;height:52px;border-radius:14px}
@@ -477,6 +487,25 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .about h3{margin:0 0 4px;font-size:20px;padding-right:34px}
 .about h4{margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
 .about p{margin:0;color:var(--muted);font-size:14px}
+.ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.ab-stats>div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.ab-stats b{font-size:22px;font-weight:800;color:var(--accent);line-height:1.1}
+.ab-stats small{font-size:11.5px;color:var(--muted)}
+.ab-ais{display:flex;flex-wrap:wrap;gap:6px}
+.ab-ai{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:3px 10px 3px 3px}
+.ab-ai .l-ai-lg{width:22px;height:22px}
+.ab-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.ab-steps{grid-template-columns:1fr}}
+.ab-step{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 11px;cursor:pointer;transition:border-color .15s,transform .15s}
+.ab-step:hover{border-color:var(--accent);transform:translateY(-1px)}
+.ab-step .fold-no{width:28px;height:28px;font-size:13px;border-radius:9px}
+.ab-step>span:nth-child(2){flex:1;min-inline-size:0;display:flex;flex-direction:column;gap:1px}
+.ab-step b{display:flex;align-items:center;gap:6px;font-size:13px}
+.ab-step b .i{width:14px;height:14px;color:var(--accent)}
+.ab-step small{font-size:11.5px;color:var(--muted)}
+.ab-step>.i{width:15px;height:15px;color:var(--faint);flex:none}
+.ab-types{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.ab-types{grid-template-columns:1fr}}
 .ab-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ab-list li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .ab-list li .i{width:16px;height:16px;color:var(--accent);margin-top:2px;flex:none}
@@ -659,13 +688,11 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   <div id="aboutBody"></div>
 </div>
 <div class="scrim" id="lScrim"></div>
-<div class="scrim" id="tpScrim"></div>
-<div class="learn tpop" id="tpop" role="dialog" aria-modal="true" aria-labelledby="tpTitle" aria-hidden="true">
-  <button class="ab-close" id="tpClose" aria-label="Đóng"><i data-lucide="x" class="i"></i></button>
-  <div id="tpBody"></div>
-</div>
 <div class="learn" id="learn" role="dialog" aria-modal="true" aria-labelledby="learnTitle" aria-hidden="true">
   <button class="ab-close" id="learnClose" aria-label="Đóng"><i data-lucide="x" class="i"></i></button>
+  <div class="l-ai-wrap"><div class="l-ai-h" id="learnAiH">Bạn dùng AI nào?</div><div class="l-ai" id="learnAi" role="tablist" aria-label="Chọn AI"></div></div>
+  <div id="learnOther" hidden></div>
+  <div id="learnClaude">
   <div class="l-hero">
     <span class="l-badge"><svg class="cl-logo" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#D97757" stroke-width="2.6" stroke-linecap="round"><line x1="19" y1="16" x2="27.5" y2="16"/><line x1="18.6" y1="17.5" x2="25.96" y2="21.75"/><line x1="17.5" y1="18.6" x2="21.75" y2="25.96"/><line x1="16" y1="19" x2="16" y2="27.5"/><line x1="13.4" y1="18.6" x2="10.25" y2="25.96"/><line x1="13.4" y1="17.5" x2="6.04" y2="21.75"/><line x1="13" y1="16" x2="4.5" y2="16"/><line x1="13.4" y1="14.5" x2="6.04" y2="10.25"/><line x1="14.5" y1="13.4" x2="10.25" y2="6.04"/><line x1="16" y1="13" x2="16" y2="4.5"/><line x1="17.5" y1="13.4" x2="21.75" y2="6.04"/><line x1="18.6" y1="14.5" x2="25.96" y2="10.25"/></g></svg> .claude/</span>
     <h3 id="learnTitle">Claude làm việc theo dự án của bạn nhờ thư mục này</h3>
@@ -793,6 +820,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
       <a class="l-doc l-doc-home" href="https://code.claude.com/docs" target="_blank" rel="noopener"><i data-lucide="book-open" class="i"></i> Toàn bộ tài liệu <i data-lucide="arrow-up-right" class="ext"></i></a>
     </div>
   </div>
+  </div>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
@@ -809,7 +837,16 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   const T = {
     intro:   {vi:"Giới thiệu", en:"About"},
     aboutTitle:{vi:"Agent Hub là gì?", en:"What is Agent Hub?"},
-    aboutIntro:{vi:"Nơi tra cứu nhanh {n} agent, skill, command, rule và tài liệu của Code Web Không Khó — gom từ {s} bộ. Bấm một thẻ để xem tóm tắt và mở file gốc trên GitHub.", en:"A quick catalog of {n} agents, skills, commands, rules and docs by Code Web Không Khó — from {s} sets. Click a card to see a summary and open the source on GitHub."},
+    aboutIntro:{vi:"Kho {n} agent, skill, command, rule và tài liệu của Code Web Không Khó, gom từ {s} bộ, kèm quy trình làm dự án theo từng đợt. Viết bằng markdown theo chuẩn mở nên dùng được với Claude Code, Codex, Cursor, Copilot, Antigravity, Gemini CLI.", en:"A library of {n} agents, skills, commands, rules and docs by Code Web Không Khó, from {s} sets, plus step-by-step project processes. Written in markdown on an open standard, so it works with Claude Code, Codex, Cursor, Copilot, Antigravity and Gemini CLI."},
+    aboutStatItems:{vi:"mục trong kho", en:"items"},
+    aboutStatSets:{vi:"bộ", en:"sets"},
+    aboutStatAi:{vi:"AI agent dùng được", en:"supported AI agents"},
+    aboutAi:{vi:"Dùng được với", en:"Works with"},
+    aboutPath:{vi:"Bắt đầu theo 4 bước", en:"Get started in 4 steps"},
+    aboutGo1:{vi:"Chọn AI bạn dùng, xem thư mục đặt skill", en:"Pick your AI, see where skills go"},
+    aboutGo2:{vi:"Copy prompt từng đợt, làm dự án thật", en:"Copy each batch prompt, build a real project"},
+    aboutGo3:{vi:"6 giai đoạn từ ý tưởng tới vận hành", en:"6 stages from idea to operations"},
+    aboutGo4:{vi:"Agent, skill, rule... là gì, đặt ở đâu", en:"What agents, skills, rules are and where they live"},
     aboutSets:{vi:"{s} bộ", en:"{s} sets"},
     aboutTypes:{vi:"{nt} loại", en:"{nt} types"},
     aboutHow:{vi:"Cách dùng", en:"How to use"},
@@ -863,6 +900,10 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     procStepsH:{vi:"Các bước trong đợt", en:"Steps in this batch"},
     toolsTitle:{vi:"Dùng được với mọi AI agent, không riêng Claude", en:"Works with any AI agent, not just Claude"},
     toolsSub:{vi:"Skill viết theo chuẩn mở SKILL.md (Agent Skills) và markdown thuần: mang sang Codex, Cursor, Copilot, Antigravity, Gemini CLI đều chạy, chỉ khác thư mục đặt file.", en:"Skills follow the open SKILL.md standard (Agent Skills) in plain markdown: they run in Codex, Cursor, Copilot, Antigravity and Gemini CLI too; only the folder differs."},
+    multiTab:{vi:"Dùng nhiều AI", en:"Several AIs"},
+    multiTitle:{vi:"1 dự án, dùng nhiều AI cùng lúc", en:"One project, several AIs at once"},
+    multiSub:{vi:"Mỗi AI đọc thư mục riêng của nó nên để chung được trong 1 dự án. Sửa skill ở .claude/skills (bản gốc) rồi chép sang các thư mục còn lại.", en:"Each AI reads its own folder, so they can live in one project. Edit skills in .claude/skills (the source) and copy them to the other folders."},
+    learnAiH:{vi:"Bạn dùng AI nào? Chọn để xem cấu trúc thư mục của AI đó", en:"Which AI do you use? Pick one to see its folder structure"},
     stepWord:{vi:"Bước", en:"Step"},
     step1:{vi:"Chuẩn bị công cụ", en:"Set up your tool"},
     step2:{vi:"Bắt tay làm", en:"Start building"},
@@ -974,9 +1015,9 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     {k:"google", skill:".agents/skills/", rule:"AGENTS.md", nvi:"IDE agent của Google.", nen:"Google's agent IDE."},
     {k:"gemini", skill:".gemini/skills/", rule:"GEMINI.md", nvi:"Gemini trong terminal.", nen:"Gemini in the terminal."},
   ];
-  const TOOL_TREE = {"claudecode": "my-project/\n├── CLAUDE.md  # luật + bản đồ dự án, đọc đầu tiên mỗi phiên|project rules + map, read first every session\n├── CLAUDE.local.md  # luật riêng máy bạn, không commit|your machine-only rules, not committed\n├── .mcp.json  # kết nối MCP server|MCP server connections\n└── .claude/\n    ├── settings.json  # quyền, hook|permissions, hooks\n    ├── skills/<tên>/SKILL.md  # skill tự bật khi khớp việc|skills that auto-load on matching tasks\n    ├── agents/<tên>.md  # vai chuyên môn (PM, QA...)|specialist roles (PM, QA...)\n    ├── commands/<tên>.md  # lệnh /tên|/name commands\n    ├── rules/*.md  # luật luôn bật|always-on rules\n    └── output-styles/*.md  # cách trả lời|answer styles", "openai": "my-project/\n├── AGENTS.md  # luật chung, Codex đọc đầu tiên|shared rules, read first by Codex\n└── .agents/\n    └── skills/<tên>/SKILL.md  # skill (chép từ .claude/skills)|skills (copied from .claude/skills)\n~/.codex/config.toml  # trên máy bạn: model, MCP server|on your machine: model, MCP servers", "cursor": "my-project/\n├── AGENTS.md  # luật chung|shared rules\n├── .cursor/\n│   ├── rules/*.mdc  # luật theo phạm vi file|file-scoped rules\n│   ├── skills/<tên>/SKILL.md  # skill|skills\n│   ├── commands/<tên>.md  # lệnh /tên|/name commands\n│   └── mcp.json  # MCP server|MCP servers\n└── .claude/skills/  # có sẵn thì Cursor đọc luôn|read as-is if present", "copilot": "my-project/\n├── AGENTS.md  # luật chung|shared rules\n├── .github/\n│   ├── copilot-instructions.md  # luật chung riêng cho Copilot|Copilot-wide instructions\n│   ├── instructions/*.instructions.md  # luật theo loại file|per-file-type rules\n│   ├── prompts/<tên>.prompt.md  # lệnh /tên|/name commands\n│   ├── agents/<tên>.agent.md  # vai chuyên môn|custom agents\n│   └── skills/<tên>/SKILL.md  # skill|skills\n└── .vscode/mcp.json  # MCP server|MCP servers", "google": "my-project/\n├── AGENTS.md  # luật chung|shared rules\n├── .agents/\n│   └── skills/<tên>/SKILL.md  # skill|skills\n└── .agent/\n    ├── rules/*.md  # luật luôn bật|always-on rules\n    └── workflows/<tên>.md  # lệnh /tên (workflow)|/name commands (workflows)", "gemini": "my-project/\n├── GEMINI.md  # luật chung, Gemini đọc đầu tiên|shared rules, read first by Gemini\n└── .gemini/\n    ├── settings.json  # cấu hình, MCP server|settings, MCP servers\n    ├── skills/<tên>/SKILL.md  # skill|skills\n    └── commands/<tên>.toml  # lệnh /tên (định dạng TOML)|/name commands (TOML format)"};
+  const TOOL_TREE = {"claudecode": "my-project/\n├── CLAUDE.md  # luật + bản đồ dự án, đọc đầu tiên mỗi phiên|project rules + map, read first\n├── CLAUDE.local.md  # luật riêng máy bạn, không commit|machine-only rules, not committed\n├── .mcp.json  # kết nối MCP server|MCP server connections\n└── .claude/\n    ├── settings.json  # quyền, hook|permissions, hooks\n    ├── skills/  # skill tự bật khi khớp việc|skills, auto-loaded\n    │   ├── mcp/  # skill dựng MCP server|MCP server skill\n    │   │   ├── SKILL.md  # mô tả + cách làm, AI đọc khi khớp việc|instructions, loaded when relevant\n    │   │   ├── references/  # tài liệu sâu đọc khi cần|deep docs loaded on demand\n    │   │   └── templates/  # code mẫu|code templates\n    │   ├── qa-testing/  # skill viết và chạy test|testing skill\n    │   │   └── SKILL.md\n    │   └── trufflehog/  # skill quét secret bị lộ|secret scanning skill\n    │       └── SKILL.md\n    ├── agents/  # vai chuyên môn|specialist roles\n    │   ├── project-manager.md\n    │   ├── qa-test-engineer.md\n    │   └── devops-engineer.md\n    ├── commands/  # lệnh /tên|/name commands\n    │   ├── build.md  # gõ /build|type /build\n    │   └── harden.md  # gõ /harden|type /harden\n    ├── rules/  # luật luôn bật|always-on rules\n    │   ├── docs-placement.md\n    │   └── folder-structure.md\n    ├── references/  # tài liệu tra cứu|reference docs\n    │   ├── auth-flow.md\n    │   └── docker.md\n    ├── hooks/  # script tự chạy theo sự kiện|event scripts\n    │   └── docs-placement-reminder.sh\n    └── output-styles/  # cách trả lời|answer styles\n        ├── de-hieu.md\n        └── kien-truc-su.md", "openai": "my-project/\n├── AGENTS.md  # luật chung, Codex đọc đầu tiên (chép từ CLAUDE.md)|shared rules, read first (from CLAUDE.md)\n├── .agents/\n│   └── skills/  # skill (chép từ .claude/skills)|skills (from .claude/skills)\n│       ├── mcp/  # skill dựng MCP server|MCP server skill\n│       │   ├── SKILL.md  # mô tả + cách làm, AI đọc khi khớp việc|instructions, loaded when relevant\n│       │   ├── references/  # tài liệu sâu đọc khi cần|deep docs loaded on demand\n│       │   └── templates/  # code mẫu|code templates\n│       ├── qa-testing/  # skill viết và chạy test|testing skill\n│       │   └── SKILL.md\n│       └── trufflehog/  # skill quét secret bị lộ|secret scanning skill\n│           └── SKILL.md\n├── docs/\n│   └── references/  # tài liệu tra cứu, ghi đường dẫn trong AGENTS.md|reference docs, linked from AGENTS.md\n│       ├── auth-flow.md\n│       └── docker.md\n└── ~/.codex/  # trên máy bạn, không nằm trong dự án|on your machine, outside the project\n    ├── config.toml  # model, MCP server|model, MCP servers\n    └── AGENTS.md  # luật chung cho mọi dự án|global rules", "cursor": "my-project/\n├── AGENTS.md  # luật chung (chép từ CLAUDE.md)|shared rules (from CLAUDE.md)\n├── .cursor/\n│   ├── rules/  # luật, có thể giới hạn theo file|rules, can be file-scoped\n│   │   ├── docs-placement.mdc\n│   │   └── folder-structure.mdc\n│   ├── skills/  # skill|skills\n│   │   ├── mcp/  # skill dựng MCP server|MCP server skill\n│   │   │   ├── SKILL.md  # mô tả + cách làm, AI đọc khi khớp việc|instructions, loaded when relevant\n│   │   │   ├── references/  # tài liệu sâu đọc khi cần|deep docs loaded on demand\n│   │   │   └── templates/  # code mẫu|code templates\n│   │   ├── qa-testing/  # skill viết và chạy test|testing skill\n│   │   │   └── SKILL.md\n│   │   └── trufflehog/  # skill quét secret bị lộ|secret scanning skill\n│   │       └── SKILL.md\n│   ├── commands/  # lệnh /tên|/name commands\n│   │   ├── build.md  # gõ /build|type /build\n│   │   └── harden.md  # gõ /harden|type /harden\n│   └── mcp.json  # MCP server|MCP servers\n└── .claude/\n    └── skills/  # có sẵn thì Cursor đọc luôn|read as-is if present", "copilot": "my-project/\n├── AGENTS.md  # luật chung (chép từ CLAUDE.md)|shared rules (from CLAUDE.md)\n├── .github/\n│   ├── copilot-instructions.md  # luật chung riêng cho Copilot|Copilot-wide instructions\n│   ├── instructions/  # luật theo loại file|per-file-type rules\n│   │   ├── docs-placement.instructions.md\n│   │   └── folder-structure.instructions.md\n│   ├── prompts/  # lệnh /tên|/name commands\n│   │   ├── build.prompt.md  # gõ /build|type /build\n│   │   └── harden.prompt.md  # gõ /harden|type /harden\n│   ├── agents/  # vai chuyên môn|custom agents\n│   │   ├── project-manager.agent.md\n│   │   └── qa-test-engineer.agent.md\n│   └── skills/  # skill|skills\n│       ├── mcp/  # skill dựng MCP server|MCP server skill\n│       │   ├── SKILL.md  # mô tả + cách làm, AI đọc khi khớp việc|instructions, loaded when relevant\n│       │   ├── references/  # tài liệu sâu đọc khi cần|deep docs loaded on demand\n│       │   └── templates/  # code mẫu|code templates\n│       ├── qa-testing/  # skill viết và chạy test|testing skill\n│       │   └── SKILL.md\n│       └── trufflehog/  # skill quét secret bị lộ|secret scanning skill\n│           └── SKILL.md\n└── .vscode/\n    └── mcp.json  # MCP server|MCP servers", "google": "my-project/\n├── AGENTS.md  # luật chung (chép từ CLAUDE.md)|shared rules (from CLAUDE.md)\n├── .agents/\n│   └── skills/  # skill|skills\n│       ├── mcp/  # skill dựng MCP server|MCP server skill\n│       │   ├── SKILL.md  # mô tả + cách làm, AI đọc khi khớp việc|instructions, loaded when relevant\n│       │   ├── references/  # tài liệu sâu đọc khi cần|deep docs loaded on demand\n│       │   └── templates/  # code mẫu|code templates\n│       ├── qa-testing/  # skill viết và chạy test|testing skill\n│       │   └── SKILL.md\n│       └── trufflehog/  # skill quét secret bị lộ|secret scanning skill\n│           └── SKILL.md\n└── .agent/\n    ├── rules/  # luật luôn bật|always-on rules\n    │   ├── docs-placement.md\n    │   └── folder-structure.md\n    └── workflows/  # lệnh /tên|/name commands\n        ├── build.md  # gõ /build|type /build\n        └── harden.md  # gõ /harden|type /harden", "gemini": "my-project/\n├── GEMINI.md  # luật chung, Gemini đọc đầu tiên (chép từ CLAUDE.md)|shared rules, read first (from CLAUDE.md)\n└── .gemini/\n    ├── settings.json  # cấu hình, MCP server|settings, MCP servers\n    ├── skills/  # skill|skills\n    │   ├── mcp/  # skill dựng MCP server|MCP server skill\n    │   │   ├── SKILL.md  # mô tả + cách làm, AI đọc khi khớp việc|instructions, loaded when relevant\n    │   │   ├── references/  # tài liệu sâu đọc khi cần|deep docs loaded on demand\n    │   │   └── templates/  # code mẫu|code templates\n    │   ├── qa-testing/  # skill viết và chạy test|testing skill\n    │   │   └── SKILL.md\n    │   └── trufflehog/  # skill quét secret bị lộ|secret scanning skill\n    │       └── SKILL.md\n    └── commands/  # lệnh /tên, định dạng TOML|/name commands, TOML format\n        ├── build.toml  # gõ /build|type /build\n        └── harden.toml  # gõ /harden|type /harden", "multi": "my-project/\n├── CLAUDE.md  # Claude Code\n├── AGENTS.md  # Codex, Cursor, Copilot, Antigravity\n├── GEMINI.md  # Gemini CLI\n├── .claude/  # Claude Code: skills, agents, commands, rules...\n│   └── skills/  # bản gốc, sửa ở đây|the source, edit here\n├── .agents/  # Codex, Antigravity\n│   └── skills/  # bản chép từ .claude/skills|copy of .claude/skills\n├── .cursor/  # Cursor\n│   ├── rules/\n│   └── commands/\n├── .github/  # GitHub Copilot\n│   ├── copilot-instructions.md\n│   ├── prompts/\n│   ├── agents/\n│   └── skills/\n├── .agent/  # Antigravity\n│   ├── rules/\n│   └── workflows/\n└── .gemini/  # Gemini CLI\n    ├── settings.json\n    ├── commands/\n    └── skills/"};
   const TOOL_MAP = {"claudecode": [], "openai": [[".claude/skills/", ".agents/skills/"], ["CLAUDE.md", "AGENTS.md"], [".claude/commands, agents", "~dán làm prompt hoặc chuyển thành skill|paste as a prompt or turn into a skill"]], "cursor": [[".claude/skills/", "~đọc trực tiếp, hoặc chép sang .cursor/skills/|read directly, or copy to .cursor/skills/"], ["CLAUDE.md", "AGENTS.md"], [".claude/commands/", ".cursor/commands/"], [".claude/agents/", "~dán làm prompt|paste as a prompt"]], "copilot": [[".claude/skills/", ".github/skills/"], ["CLAUDE.md", "AGENTS.md"], [".claude/commands/<tên>.md", ".github/prompts/<tên>.prompt.md"], [".claude/agents/<tên>.md", ".github/agents/<tên>.agent.md"]], "google": [[".claude/skills/", ".agents/skills/"], ["CLAUDE.md", "AGENTS.md"], [".claude/commands/", ".agent/workflows/"], [".claude/rules/", ".agent/rules/"]], "gemini": [[".claude/skills/", ".gemini/skills/"], ["CLAUDE.md", "GEMINI.md"], [".claude/commands/", "~.gemini/commands/ (đổi sang TOML)|.gemini/commands/ (convert to TOML)"]]};
-  const TOOL_CMD = {"claudecode": "", "openai": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md", "cursor": "mkdir -p .cursor && cp -R .claude/commands .cursor/commands\ncp CLAUDE.md AGENTS.md", "copilot": "mkdir -p .github && cp -R .claude/skills .github/skills\ncp CLAUDE.md AGENTS.md", "google": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md", "gemini": "mkdir -p .gemini && cp -R .claude/skills .gemini/skills\ncp CLAUDE.md GEMINI.md"};
+  const TOOL_CMD = {"multi": "mkdir -p .agents .github .gemini\ncp -R .claude/skills .agents/skills\ncp -R .claude/skills .github/skills\ncp -R .claude/skills .gemini/skills\ncp CLAUDE.md AGENTS.md && cp CLAUDE.md GEMINI.md", "claudecode": "", "openai": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md", "cursor": "mkdir -p .cursor && cp -R .claude/commands .cursor/commands\ncp CLAUDE.md AGENTS.md", "copilot": "mkdir -p .github && cp -R .claude/skills .github/skills\ncp CLAUDE.md AGENTS.md", "google": "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md", "gemini": "mkdir -p .gemini && cp -R .claude/skills .gemini/skills\ncp CLAUDE.md GEMINI.md"};
   const TOOLS_CMD = "mkdir -p .agents && cp -R .claude/skills .agents/skills\ncp CLAUDE.md AGENTS.md";
   const procTechAll = k => [...new Set((PROC_TECH[k]||[]).flat())];
   const logoSvg = (k, sz) => { const t = TECH[k]; return t ? `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="${t[2]}" fill="${t[1]}"/></svg>` : ""; };
@@ -1137,7 +1178,6 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     });
     applyFold(sec, "tools", true, true);
   }
-  let toolOpen = null;
   function toolTreeRows(k){
     const pick = txt => { const [vi, en] = txt.split("|"); return lang==="en" && en ? en : vi; };
     return TOOL_TREE[k].split("\n").map(line=>{
@@ -1147,24 +1187,38 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
       return `<div class="lt-row${dir?" dir":""}">${con?`<span class="lt-con">${esc(con)}</span>`:""}${ic(home?"house":dir?"folder":"file-text")}<b>${esc(name)}</b>${note?`<span class="lt-note">${esc(note)}</span>`:""}</div>`;
     }).join("");
   }
-  function openTool(k){
-    const t = AGENT_TOOLS.find(x=>x.k===k); if (!t) return;
-    toolOpen = k;
+  function toolPanelHtml(k){
+    const multi = k==="multi", t = AGENT_TOOLS.find(x=>x.k===k);
     const pick = txt => { const [vi, en] = txt.split("|"); return lang==="en" && en ? en : vi; };
-    const map = TOOL_MAP[k].map(([a,b])=>`<div class="tp-m"><code>${esc(a)}</code>${ic("arrow-right")}${b.startsWith("~")?`<span>${esc(pick(b.slice(1)))}</span>`:`<code>${esc(b)}</code>`}</div>`).join("");
+    const map = (TOOL_MAP[k]||[]).map(([a,b])=>`<div class="tp-m"><code>${esc(a)}</code>${ic("arrow-right")}${b.startsWith("~")?`<span>${esc(pick(b.slice(1)))}</span>`:`<code>${esc(b)}</code>`}</div>`).join("");
     const cmd = TOOL_CMD[k];
-    $("#tpBody").innerHTML = `
-      <div class="l-hero tp-hero"><span class="tl-logo tp-logo">${logoSvg(k,28)}</span>
-        <div><h3 id="tpTitle">${TECH[k][0]}${t.native?` <em class="tp-tag">${tr("toolsNative")}</em>`:""}</h3><p>${lang==="vi"?t.nvi:t.nen} ${tr(t.native?"tpNativeSub":"tpSub")}</p></div></div>
+    return `
+      <div class="l-hero tp-hero"><span class="tl-logo tp-logo">${multi?ic("layers"):logoSvg(k,28)}</span>
+        <div><h3 id="learnToolTitle">${multi?tr("multiTitle"):TECH[k][0]}</h3><p>${multi?tr("multiSub"):`${lang==="vi"?t.nvi:t.nen} ${tr("tpSub")}`}</p></div></div>
       <div class="l-tree-wrap"><div class="l-sub">${ic("folder-tree")} ${tr("tpTreeH")}</div><div class="l-tree tp-tree">${toolTreeRows(k)}</div></div>
       ${map?`<div class="l-tree-wrap"><div class="l-sub">${ic("repeat")} ${tr("tpMapH")}</div><div class="tp-map">${map}</div></div>`:""}
       ${cmd?`<div class="l-tree-wrap"><div class="l-sub">${ic("terminal")} ${tr("tpCmdH")}</div><div class="tp-cmd"><pre class="tl-cmd"><code>${esc(cmd)}</code></pre><button class="btn" id="tpCopy">${ic("copy")} ${tr("copyCmd")}</button></div></div>`:""}
       <p class="tl-note tp-note">${ic("info")} ${tr("tpNote")}</p>`;
-    const c = $("#tpCopy"); if (c) c.onclick = () => copy(cmd, tr("toolsCopied"));
-    $("#tpop").classList.add("open"); $("#tpScrim").classList.add("open"); $("#tpop").setAttribute("aria-hidden","false"); $("#tpop").scrollTop = 0;
-    paintIcons(); $("#tpClose").focus();
   }
-  function closeTool(){ if (!toolOpen) return; const k = toolOpen; toolOpen = null; $("#tpop").classList.remove("open"); $("#tpScrim").classList.remove("open"); $("#tpop").setAttribute("aria-hidden","true"); document.querySelector(`#tools [data-tool="${k}"]`)?.focus(); }
+  let learnAi = (() => { try { return localStorage.getItem("hub.ai") || "claudecode"; } catch { return "claudecode"; } })();
+  function setLearnAi(k, focusTab){
+    if (k!=="multi" && !AGENT_TOOLS.some(t=>t.k===k)) k = "claudecode";
+    learnAi = k; try { localStorage.setItem("hub.ai", k); } catch {}
+    $("#learnAiH").textContent = tr("learnAiH");
+    $("#learnAi").innerHTML = AGENT_TOOLS.map(t=>`<button class="l-ai-b" role="tab" data-ai="${t.k}" aria-selected="${t.k===k}" tabindex="${t.k===k?0:-1}"><span class="l-ai-lg">${logoSvg(t.k,16)}</span>${TECH[t.k][0]}</button>`).join("")
+      + `<button class="l-ai-b" role="tab" data-ai="multi" aria-selected="${k==="multi"}" tabindex="${k==="multi"?0:-1}"><span class="l-ai-lg">${ic("layers")}</span>${tr("multiTab")}</button>`;
+    const claude = k==="claudecode", other = $("#learnOther");
+    $("#learnClaude").hidden = !claude; other.hidden = claude;
+    $("#learn").setAttribute("aria-labelledby", claude ? "learnTitle" : "learnToolTitle");
+    if (!claude) { other.innerHTML = toolPanelHtml(k); const c = $("#tpCopy"); if (c) c.onclick = () => copy(TOOL_CMD[k], tr("toolsCopied")); }
+    $("#learnAi").querySelectorAll(".l-ai-b").forEach((b,i,all)=>{
+      b.onclick = () => { setLearnAi(b.dataset.ai, true); $("#learn").scrollTop = 0; };
+      b.onkeydown = e => { const d = e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!d) return; e.preventDefault(); setLearnAi(all[(i+d+all.length)%all.length].dataset.ai, true); };
+    });
+    paintIcons();
+    if (focusTab) { const b = $(`#learnAi [data-ai="${k}"]`); b?.focus(); b?.scrollIntoView?.({block:"nearest",inline:"nearest"}); }
+  }
+  function openTool(k){ openLearn(null, k); }
   function buildSdlc(){
     const cards = STAGES.map((st,idx)=>{
       const arrow = idx < STAGES.length-1 ? `<span class="st-arrow" aria-hidden="true">${ic("chevron-right")}</span>` : "";
@@ -1569,10 +1623,21 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
       `<li>${ic(t.icon)} <span><b>${t[lang]}</b> — ${t["h"+lang[0]]}</span></li>`).join("");
     const steps = (tr("aboutSteps")||[]).map(x=>`<li>${ic("chevron-right")} <span>${x}</span></li>`).join("");
     const rep = str => str.replace(/\{n\}/g,total).replace(/\{s\}/g,s).replace(/\{nt\}/g,nt);
+    const tools = AGENT_TOOLS.map(t=>`<span class="ab-ai" title="${TECH[t.k][0]}"><span class="l-ai-lg">${logoSvg(t.k,15)}</span>${TECH[t.k][0]}</span>`).join("");
+    const go = [["tools","blocks"],["process","list-checks"],["sdlc","git-branch-plus"],["gwrap","layout-grid"]].map(([id,icn],i)=>
+      `<button class="ab-step" data-go="${id}"><span class="fold-no">${i+1}</span><span><b>${ic(icn)} ${tr("step"+(i+1))}</b><small>${tr("aboutGo"+(i+1))}</small></span>${ic("arrow-right")}</button>`).join("");
     $("#aboutBody").innerHTML = `<p>${rep(tr("aboutIntro"))}</p>
+      <div class="ab-stats"><div><b>${total}</b><small>${tr("aboutStatItems")}</small></div><div><b>${s}</b><small>${tr("aboutStatSets")}</small></div><div><b>${AGENT_TOOLS.length}</b><small>${tr("aboutStatAi")}</small></div></div>
+      <h4>${tr("aboutAi")}</h4><div class="ab-ais">${tools}</div>
+      <h4>${tr("aboutPath")}</h4><div class="ab-steps">${go}</div>
       <h4>${rep(tr("aboutSets"))}</h4><ul class="ab-list">${sets}</ul>
-      <h4>${rep(tr("aboutTypes"))}</h4><ul class="ab-list">${types}</ul>
+      <h4>${rep(tr("aboutTypes"))}</h4><ul class="ab-list ab-types">${types}</ul>
       <h4>${tr("aboutHow")}</h4><ul class="ab-list">${steps}</ul>`;
+    $("#aboutBody").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+      closeAbout(); const sec = document.getElementById(b.dataset.go); if (!sec) return;
+      if (sec.classList.contains("folded")) sec.querySelector(".fold-h")?.click();
+      sec.scrollIntoView({behavior:"smooth", block:"start"});
+    });
     $("#aboutClose").innerHTML = ic("x");
     paintIcons();
     $("#about").classList.add("open"); $("#aScrim").classList.add("open"); $("#about").setAttribute("aria-hidden","false");
@@ -1596,18 +1661,20 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
     clearTimeout(learnHlTimer);
     learnHlTimer = setTimeout(() => [row, card].forEach(x => x && x.classList.remove("hl")), 4000);
   }
-  function openLearn(k){ $("#learn").classList.add("open"); $("#lScrim").classList.add("open"); $("#learn").setAttribute("aria-hidden","false"); paintIcons(); focusLearn(typeof k === "string" ? k : null); }
+  function openLearn(k, ai){
+    const typeKey = typeof k === "string" ? k : null;
+    setLearnAi(ai || (typeKey ? "claudecode" : learnAi));   // giải thích theo loại nội dung là cấu trúc .claude/
+    $("#learn").classList.add("open"); $("#lScrim").classList.add("open"); $("#learn").setAttribute("aria-hidden","false");
+    paintIcons(); if (learnAi==="claudecode") focusLearn(typeKey); else $("#learn").scrollTop = 0;
+  }
   function closeLearn(){ $("#learn").classList.remove("open"); $("#lScrim").classList.remove("open"); $("#learn").setAttribute("aria-hidden","true"); }
   $("#learnBtn").onclick = () => openLearn();
   $("#learnClose").onclick = closeLearn;
   $("#lScrim").onclick = closeLearn;
-  $("#tpClose").onclick = closeTool;
-  $("#tpScrim").onclick = closeTool;
 
   $("#scrim").onclick = close;
   document.addEventListener("keydown", e => {
-    if (e.key==="Escape" && toolOpen) closeTool();
-    else if (e.key==="Escape" && $("#learn").classList.contains("open")) closeLearn();
+    if (e.key==="Escape" && $("#learn").classList.contains("open")) closeLearn();
     else if (e.key==="Escape" && $("#about").classList.contains("open")) closeAbout();
     else if (e.key==="Escape" && cur) close();
     else if (e.key==="/" && !cur && document.activeElement!==$("#q")) { e.preventDefault(); $("#q").focus(); }
