@@ -56,11 +56,11 @@ CURATED = {
         ["agent:devops-engineer", "agent:sre-ops-engineer", "command:cicd-ai", "command:observability", "command:logging-observability", "skill:monitoring", "reference:docker", "reference:domain-ssl-checklist"],
     ],
     "mcp": [
-        ["agent:systems-architect", "agent:security-engineer", "command:business-flow", "skill:mcp-server-security", "skill:threat-modeling"],
-        ["agent:software-engineer", "command:build", "reference:auth-flow", "reference:RBAC"],
-        ["agent:software-engineer", "skill:mcp-server-security", "skill:git-github-workflow"],
-        ["agent:security-engineer", "agent:qa-test-engineer", "skill:qa-testing", "skill:pentest-ai-redteam", "skill:trufflehog", "skill:mcp-server-security"],
-        ["agent:devops-engineer", "agent:sre-ops-engineer", "command:cicd-ai", "command:logging-observability", "skill:monitoring", "reference:docker", "reference:domain-ssl-checklist"],
+        ["agent:systems-architect", "agent:security-engineer", "skill:mcp", "command:business-flow", "skill:mcp-server-security", "skill:threat-modeling"],
+        ["agent:software-engineer", "skill:mcp", "command:build", "reference:auth-flow", "reference:RBAC"],
+        ["agent:software-engineer", "skill:mcp", "skill:mcp-server-security", "skill:git-github-workflow"],
+        ["agent:security-engineer", "agent:qa-test-engineer", "skill:mcp", "skill:qa-testing", "skill:pentest-ai-redteam", "skill:trufflehog", "skill:mcp-server-security"],
+        ["agent:devops-engineer", "agent:sre-ops-engineer", "skill:mcp", "command:cicd-ai", "command:logging-observability", "skill:monitoring", "reference:docker", "reference:domain-ssl-checklist"],
     ],
     "rag": [
         ["agent:project-manager", "command:business-flow", "skill:postgresql", "rule:docs-placement"],
