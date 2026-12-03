@@ -322,13 +322,30 @@ input[type=search].on{border-color:var(--accent);box-shadow:0 0 0 3px var(--acce
 .tp-tree .lt-row{flex-wrap:nowrap;min-inline-size:0}
 .tp-tree .lt-row b,.tp-tree .lt-row .i,.tp-tree .lt-con{flex:none}
 .tp-tree .lt-note{min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tp-tree .lt-row[hidden]{display:none}
-.tp-tree .lt-row.dir{cursor:pointer;border-radius:6px;transition:background .15s}
-.tp-tree .lt-row.dir:hover{background:var(--code-bg)}
-.tp-tree .lt-row.dir:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.tp-tree .lt-row.dir.shut b{text-decoration:underline dotted;text-underline-offset:3px}
-.lt-more{flex:none;font-size:11px;font-weight:600;color:var(--accent);background:var(--code-bg);border-radius:999px;padding:0 7px;line-height:17px}
-.lt-more:empty{display:none}
+.tp-tree .lt-row{border-radius:6px;padding-left:4px;padding-right:4px}
+.tp-tree .lt-row.tog{cursor:pointer;user-select:none;transition:background .15s}
+.tp-tree .lt-row.tog:hover{background:var(--code-bg)}
+.tp-tree .lt-row.tog:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+.lt-chev{flex:none;display:inline-grid;place-items:center;width:14px;height:16px;margin-right:-3px}
+.tp-tree .lt-chev .i{width:14px;height:14px;color:var(--faint);transform:rotate(90deg);transition:transform .2s cubic-bezier(.2,0,0,1)}
+.tp-tree .lt-row.tog:hover .lt-chev .i{color:var(--ink)}
+.tp-tree .lt-row.shut .lt-chev .i{transform:none}
+.tp-tree .lt-row .lt-f-shut,.tp-tree .lt-row.shut .lt-f-open{display:none}
+.tp-tree .lt-row.shut .lt-f-shut{display:block}
+.lt-grp{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s cubic-bezier(.2,0,0,1),opacity .2s ease}
+.lt-kids{overflow:hidden;min-height:0}
+.tp-tree{position:relative}
+.lt-all{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);cursor:pointer;transition:background .15s,color .15s;z-index:1}
+.lt-all:hover{background:var(--code-bg);color:var(--ink)}
+.lt-all:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lt-all .i{width:16px;height:16px}
+.tp-tree .lt-all .i{color:inherit}
+.lt-all .lt-all-e,.tp-tree.all-shut .lt-all .lt-all-c{display:none}
+.tp-tree.all-shut .lt-all .lt-all-e{display:block}
+.lt-row.shut+.lt-grp{grid-template-rows:0fr;opacity:0}
+.lt-more{display:none;flex:none;font-size:11px;font-weight:600;color:var(--accent);background:var(--code-bg);border-radius:999px;padding:0 7px;line-height:17px}
+.lt-row.shut .lt-more{display:inline-block}
+@media (prefers-reduced-motion:reduce){.lt-grp,.tp-tree .lt-chev .i{transition:none}}
 .tp-map{display:flex;flex-direction:column;gap:6px}
 .tp-m{display:grid;grid-template-columns:minmax(0,13.5rem) auto minmax(0,1fr);justify-items:start;align-items:center;gap:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--muted)}
 .tp-m code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code-bg);border-radius:5px;padding:1px 6px;color:var(--ink)}
@@ -953,6 +970,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     tpTreeH:{vi:"Cấu trúc thư mục mẫu", en:"Sample folder structure"},
     tpMapH:{vi:"Từ bộ Hub (.claude/) sang công cụ này", en:"From the Hub kit (.claude/) to this tool"},
     tpCmdH:{vi:"Chạy 1 lần ở thư mục dự án", en:"Run once in your project folder"},
+    treeCollapse:{vi:"Thu gọn tất cả", en:"Collapse all"},
+    treeExpand:{vi:"Mở tất cả", en:"Expand all"},
     tpNote:{vi:"Đối chiếu tài liệu chính chủ tháng 12/2026. Nội dung skill (SKILL.md) giữ nguyên; agent và rule mỗi công cụ có frontmatter riêng, sửa vài dòng đầu. Bấm vào thư mục để thu gọn hoặc mở ra.", en:"Checked against official docs, December 2026. Skill content (SKILL.md) stays the same; agents and rules use each tool's own frontmatter, so edit the first lines. Click a folder to collapse or expand it."},
     toolsNative:{vi:"Gốc", en:"Native"},
     toolsRule:{vi:"Luật", en:"Rules"},
@@ -1218,37 +1237,45 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   }
   function toolTreeRows(k){
     const pick = txt => { const [vi, en] = txt.split("|"); return lang==="en" && en ? en : vi; };
-    return TOOL_TREE[k].split("\n").map(line=>{
+    const rows = TOOL_TREE[k].split("\n").map(line => {
       const m = line.match(/^([│├└─\s]*)(.*?)(?:\s+#\s*(.*))?$/);
-      const con = m[1], name = m[2], note = m[3] ? pick(m[3]) : "";
-      const dir = /\/$/.test(name), home = name.startsWith("~"), d = con.length / 4;
-      return `<div class="lt-row${dir?" dir":""}" data-d="${d}"${dir?` role="button" tabindex="0" aria-expanded="true"`:""}>${con?`<span class="lt-con">${esc(con)}</span>`:""}${ic(home?"house":dir?"folder-open":"file-text")}<b>${esc(name)}</b>${dir?`<span class="lt-more"></span>`:""}${note?`<span class="lt-note">${esc(note)}</span>`:""}</div>`;
-    }).join("");
-  }
-  // Bấm thư mục trong cây để thu gọn / mở ra; thư mục con giữ trạng thái riêng.
-  function treeRelayout(tree){
-    let cut = Infinity;
-    tree.querySelectorAll(".lt-row[data-d]").forEach(row => {
-      const d = +row.dataset.d; if (d <= cut) cut = Infinity;
-      row.hidden = d > cut;
-      if (!row.hidden && row.classList.contains("shut")) cut = d;
+      return {con:m[1], name:m[2], note:m[3] ? pick(m[3]) : "", d:m[1].length/4};
     });
-    tree.querySelectorAll(".lt-row.dir").forEach(row => {
-      const d = +row.dataset.d; let n = 0, x = row.nextElementSibling;
-      while (x && +x.dataset.d > d) { n++; x = x.nextElementSibling; }
-      const more = row.querySelector(".lt-more"); if (more) more.textContent = row.classList.contains("shut") && n ? `+${n}` : "";
+    let html = `<button type="button" class="lt-all" title="${tr("treeCollapse")}" aria-label="${tr("treeCollapse")}">${ic("copy-minus","i lt-all-c")}${ic("copy-plus","i lt-all-e")}</button>`, open = [];
+    rows.forEach((r, i) => {
+      while (open.length && open[open.length-1] >= r.d) { html += "</div></div>"; open.pop(); }
+      const dir = /\/$/.test(r.name), home = r.name.startsWith("~");
+      let n = 0; if (dir) for (let j = i+1; j < rows.length && rows[j].d > r.d; j++) n++;
+      const kids = n > 0;
+      const icon = home ? ic("house") : dir ? (kids ? ic("folder","i lt-f-shut")+ic("folder-open","i lt-f-open") : ic("folder")) : ic("file-text");
+      html += `<div class="lt-row${dir?" dir":""}${kids?" tog":""}${kids&&r.d?" sub":""}"${kids?` role="button" tabindex="0" aria-expanded="true"`:""}>${r.con?`<span class="lt-con">${esc(r.con)}</span>`:""}<span class="lt-chev">${kids?ic("chevron-right"):""}</span>${icon}<b>${esc(r.name)}</b>${kids?`<span class="lt-more">+${n}</span>`:""}${r.note?`<span class="lt-note">${esc(r.note)}</span>`:""}</div>`;
+      if (kids) { html += `<div class="lt-grp"><div class="lt-kids">`; open.push(r.d); }
     });
+    return html + "</div></div>".repeat(open.length);
   }
+  // Bấm thư mục để thu gọn / mở ra như VS Code: chỉ đổi class, CSS lo hiệu ứng trượt.
+  let treeFitT;
   function treeToggle(row){
     const shut = row.classList.toggle("shut");
     row.setAttribute("aria-expanded", String(!shut));
-    const i = row.querySelector("svg.lucide, i[data-lucide]");
-    if (i && !row.querySelector(".lucide-house, [data-lucide=house]")) { const n = document.createElement("i"); n.dataset.lucide = shut ? "folder" : "folder-open"; n.className = "i"; i.replaceWith(n); paintIcons(); }
-    treeRelayout(row.parentElement);
-    if ($("#learn").classList.contains("max")) fitLearn();
+    treeAllSync(row.closest(".tp-tree"));
+    if ($("#learn").classList.contains("max")) { clearTimeout(treeFitT); treeFitT = setTimeout(fitLearn, 260); }
   }
-  document.addEventListener("click", e => { const row = e.target.closest(".tp-tree .lt-row.dir"); if (row) treeToggle(row); });
-  document.addEventListener("keydown", e => { if (e.key!=="Enter"&&e.key!==" ") return; const row = e.target.closest && e.target.closest(".tp-tree .lt-row.dir"); if (row) { e.preventDefault(); treeToggle(row); } });
+  // Nút góc phải cây: còn folder con nào mở thì thu gọn hết (giữ gốc), không thì mở hết.
+  function treeAllSync(tree){
+    const subs = [...tree.querySelectorAll(".lt-row.sub")], allShut = subs.length && subs.every(x => x.classList.contains("shut"));
+    tree.classList.toggle("all-shut", !!allShut);
+    const b = tree.querySelector(".lt-all"); if (b) { const t = tr(allShut ? "treeExpand" : "treeCollapse"); b.title = t; b.setAttribute("aria-label", t); }
+  }
+  function treeAll(tree){
+    const shut = !tree.classList.contains("all-shut");
+    tree.querySelectorAll(".lt-row.tog").forEach(x => { const s = shut && x.classList.contains("sub"); x.classList.toggle("shut", s); x.setAttribute("aria-expanded", String(!s)); });
+    treeAllSync(tree);
+    if ($("#learn").classList.contains("max")) { clearTimeout(treeFitT); treeFitT = setTimeout(fitLearn, 260); }
+  }
+  document.addEventListener("click", e => { const b = e.target.closest(".tp-tree .lt-all"); if (b) treeAll(b.closest(".tp-tree")); });
+  document.addEventListener("click", e => { const row = e.target.closest(".tp-tree .lt-row.tog"); if (row) treeToggle(row); });
+  document.addEventListener("keydown", e => { if (e.key!=="Enter"&&e.key!==" ") return; const row = e.target.closest && e.target.closest(".tp-tree .lt-row.tog"); if (row) { e.preventDefault(); treeToggle(row); } });
   function toolPanelHtml(k){
     const multi = k==="multi", t = AGENT_TOOLS.find(x=>x.k===k);
     const pick = txt => { const [vi, en] = txt.split("|"); return lang==="en" && en ? en : vi; };
