@@ -548,7 +548,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .learn.max.open{transform:none}
 .learn.max .l-ai-wrap{padding:12px 100px 0 22px}
 .learn.max .l-hero{border-radius:0}
-.learn.max #learnClaude{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,2.1fr);grid-template-areas:"hero tree grid" "flow tree grid" "memo tree grid";grid-template-rows:auto auto 1fr;align-items:start}
+.learn.max #learnClaude{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.9fr) minmax(0,1.75fr);grid-template-areas:"hero tree grid" "flow tree grid" "memo tree grid";grid-template-rows:auto auto 1fr;align-items:start}
 .learn.max #learnClaude>.l-hero{grid-area:hero;padding:16px 22px 12px}
 .learn.max #learnClaude>.l-flow{grid-area:flow;padding:10px 22px}
 .learn.max #learnClaude>.l-tree-wrap{grid-area:tree;padding:14px 8px 0}
@@ -1783,8 +1783,12 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
     let lo = .5, hi = 1;
     for (let i = 0; i < 7; i++) { const z = (lo + hi) / 2; el.style.zoom = z; if (el.getBoundingClientRect().height <= avail) lo = z; else hi = z; }
     el.style.zoom = lo;
+    while (box.scrollHeight > box.clientHeight + 1 && lo > .5) { lo -= .02; el.style.zoom = lo; }
   }
   addEventListener("resize", () => { if ($("#learn").classList.contains("max")) fitLearn(); }, {passive:true});
+  // Mở thẳng chế độ phóng to từ link: đo lại khi font/ảnh tải xong (đo sớm sẽ sai, cây bị tràn).
+  const refitMax = () => { if ($("#learn").classList.contains("max")) fitLearn(); };
+  addEventListener("load", () => { refitMax(); setTimeout(refitMax, 400); }); document.fonts?.ready.then(refitMax);
   $("#lScrim").onclick = closeLearn;
 
   $("#scrim").onclick = close;
