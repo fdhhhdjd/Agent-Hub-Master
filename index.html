@@ -589,6 +589,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .l-max[aria-pressed="true"]{color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .learn.max{width:auto;right:0;bottom:0;max-height:none;height:auto;border-radius:0;top:0;left:0;transform:none;border:0}
 .learn.max.open{transform:none}
+.learn.boot{opacity:0!important;transition:none!important}
 .learn.max .l-ai-wrap{padding:12px 100px 0 22px}
 .learn.max .l-hero{border-radius:0}
 .learn.max #learnClaude{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.9fr) minmax(0,1.75fr);grid-template-areas:"hero tree grid" "flow tree grid" "memo tree grid";grid-template-rows:auto auto 1fr;align-items:start}
@@ -1973,7 +1974,16 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
   }
   const h = location.hash.slice(1);
   if (/^process(-|$)/.test(h)) goProc(h.split("-")[1]);
-  else if (/^ai-/.test(h)) { const full = h.endsWith("-full"), k = aiFromSlug(h.slice(3, full ? -5 : undefined)); if (k) { openLearn(null, k); if (full) setLearnMax(true); } }
+  else if (/^ai-/.test(h)) { const full = h.endsWith("-full"), k = aiFromSlug(h.slice(3, full ? -5 : undefined)); if (k) {
+      // Mở thẳng từ link: ẩn popup tới khi font + trang tải xong và đo zoom lần cuối, rồi hiện 1 lần (không giật).
+      if (full) { $("#learn").classList.add("boot", "max"); }
+      openLearn(null, k); if (full) setLearnMax(true);
+      if (full) {
+        const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise(r => addEventListener("load", r, {once:true}));
+        Promise.all([loaded, document.fonts ? document.fonts.ready : null]).then(() => new Promise(r => setTimeout(r, 450)))
+          .then(() => { fitLearn(); requestAnimationFrame(() => { fitLearn(); $("#learn").classList.remove("boot"); }); });
+      }
+    } }
   else if (h) open(h, false);
 })();
 </script>
