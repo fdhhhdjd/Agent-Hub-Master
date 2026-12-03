@@ -543,6 +543,37 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .l-tools .ab-close{position:static;box-shadow:0 2px 8px rgba(0,0,0,.12);background:var(--panel);border:0;cursor:pointer}
 .l-tools .ab-close:hover{color:var(--accent)}
 .l-tools .ab-close .i{width:16px;height:16px}
+.l-tools{z-index:6}
+.l-tools .ab-close[aria-pressed="true"]{background:var(--accent);color:#fff}
+.draw-cv{position:absolute;top:0;left:0;z-index:5;pointer-events:none}
+.drawing>.draw-cv{pointer-events:auto;cursor:crosshair;touch-action:none}
+.drawing.erasing>.draw-cv{cursor:cell}
+.lt-full{position:absolute;top:8px;right:42px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);cursor:pointer;transition:background .15s,color .15s;z-index:1}
+.lt-full:hover{background:var(--code-bg);color:var(--ink)}
+.lt-full:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lt-full .i{width:16px;height:16px;color:inherit}
+.tree-full{position:fixed;inset:0;z-index:29;background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:0 clamp(14px,3vw,48px) 40px}
+.tree-full[hidden]{display:none}
+.tf-hd{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;background:var(--bg)}
+.tf-hd .l-sub{margin:0;font-size:14px}
+.tf-tools{display:flex;gap:6px}
+.tf-tools .ab-close{position:static;border:0;cursor:pointer;background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.tf-tools .ab-close:hover{color:var(--accent)}
+.tf-tools .ab-close[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tf-tools .ab-close .i{width:16px;height:16px}
+.tree-full .l-tree{font-size:clamp(14px,1.1vw,19px);padding:14px 20px}
+.tree-full .lt-full{display:none}
+.draw-bar{position:fixed;z-index:30;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.3);max-width:calc(100vw - 20px);overflow-x:auto}
+.draw-bar[hidden]{display:none}
+.draw-bar button{flex:none;border:0;background:transparent;color:inherit;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;cursor:pointer}
+.draw-bar button:hover{background:var(--hover)}
+.draw-bar button[aria-pressed="true"]{background:var(--hover);box-shadow:inset 0 0 0 2px var(--accent)}
+.draw-bar button .i{width:17px;height:17px}
+.draw-bar .dw-sw{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.draw-bar .dw-dot{border-radius:50%;background:currentColor}
+.draw-bar .dw-sep{flex:none;width:1px;height:22px;background:var(--line);margin:0 3px}
+.draw-bar .dw-done{width:auto;padding:0 12px;font-weight:700;background:var(--accent);color:#fff}
+.draw-bar .dw-done:hover{background:var(--accent);filter:brightness(1.08)}
 .l-max[aria-pressed="true"]{color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .learn.max{width:auto;right:0;bottom:0;max-height:none;height:auto;border-radius:0;top:0;left:0;transform:none;border:0}
 .learn.max.open{transform:none}
@@ -745,8 +776,11 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   <div id="aboutBody"></div>
 </div>
 <div class="scrim" id="lScrim"></div>
+<div class="tree-full" id="treeFull" role="dialog" aria-modal="true" aria-labelledby="tfTitle" hidden><div class="tf-hd"><div class="l-sub" id="tfTitle"></div><div class="tf-tools"><button class="ab-close" id="tfPen" aria-pressed="false"><i data-lucide="pen-line" class="i"></i></button><button class="ab-close" id="tfClose"><i data-lucide="minimize-2" class="i"></i></button></div></div><div class="tf-body" id="tfBody"></div></div>
+<div class="draw-bar" id="drawBar" role="toolbar" hidden></div>
 <div class="learn" id="learn" role="dialog" aria-modal="true" aria-labelledby="learnTitle" aria-hidden="true">
-  <div class="l-tools"><button class="ab-close l-max" id="learnMax" aria-label="Phóng to" title="Phóng to toàn màn hình (để chụp 1 lần)" aria-pressed="false"><i data-lucide="maximize-2" class="i"></i></button><button class="ab-close" id="learnClose" aria-label="Đóng"><i data-lucide="x" class="i"></i></button></div>
+  <canvas class="draw-cv" id="drawCv" aria-hidden="true"></canvas>
+  <div class="l-tools"><button class="ab-close l-pen" id="learnPen" aria-pressed="false"><i data-lucide="pen-line" class="i"></i></button><button class="ab-close l-max" id="learnMax" aria-label="Phóng to" title="Phóng to toàn màn hình (để chụp 1 lần)" aria-pressed="false"><i data-lucide="maximize-2" class="i"></i></button><button class="ab-close" id="learnClose" aria-label="Đóng"><i data-lucide="x" class="i"></i></button></div>
   <div class="l-ai-wrap"><div class="l-ai-h" id="learnAiH">Bạn dùng AI nào?</div><div class="l-ai" id="learnAi" role="tablist" aria-label="Chọn AI"></div></div>
   <div id="learnOther" hidden></div>
   <div id="learnClaude">
@@ -959,6 +993,12 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     toolsSub:{vi:"Skill viết theo chuẩn mở SKILL.md (Agent Skills) và markdown thuần: mang sang Codex, Cursor, Copilot, Antigravity, Gemini CLI đều chạy, chỉ khác thư mục đặt file.", en:"Skills follow the open SKILL.md standard (Agent Skills) in plain markdown: they run in Codex, Cursor, Copilot, Antigravity and Gemini CLI too; only the folder differs."},
     learnMaxT:{vi:"Phóng to toàn màn hình (chụp 1 lần là đủ)", en:"Full screen (fits one screenshot)"},
     learnMin:{vi:"Thu nhỏ lại", en:"Exit full screen"},
+    drawPen:{vi:"Bút vẽ (vẽ, đánh dấu lên trang)", en:"Pen (draw and mark up the page)"},
+    drawPenT:{vi:"Bút", en:"Pen"}, drawEraser:{vi:"Tẩy", en:"Eraser"},
+    drawThin:{vi:"Nét mảnh", en:"Thin"}, drawThick:{vi:"Nét đậm", en:"Thick"},
+    drawUndo:{vi:"Hoàn tác (Ctrl+Z)", en:"Undo (Ctrl+Z)"}, drawClear:{vi:"Xoá hết nét vẽ", en:"Clear all"},
+    drawDone:{vi:"Xong", en:"Done"}, drawColor:{vi:"Màu", en:"Color"},
+    treeFull:{vi:"Phóng to cây thư mục (thuyết trình)", en:"Enlarge the folder tree (present)"}, treeFullX:{vi:"Thu nhỏ cây", en:"Shrink the tree"},
     multiTab:{vi:"Dùng nhiều AI", en:"Several AIs"},
     multiTitle:{vi:"1 dự án, dùng nhiều AI cùng lúc", en:"One project, several AIs at once"},
     multiSub:{vi:"Mỗi AI đọc thư mục riêng nên để chung được trong 1 dự án. Sửa skill ở .claude/skills (bản gốc): Cursor, Copilot đọc thẳng; chép 1 bản sang .agents/skills là Codex, Antigravity, Gemini CLI cùng dùng.", en:"Each AI reads its own folder, so they can share one project. Edit skills in .claude/skills (the source): Cursor and Copilot read it directly; one copy in .agents/skills serves Codex, Antigravity and Gemini CLI."},
@@ -1245,7 +1285,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
       const m = line.match(/^([│├└─\s]*)(.*?)(?:\s+#\s*(.*))?$/);
       return {con:m[1], name:m[2], note:m[3] ? pick(m[3]) : "", d:m[1].length/4};
     });
-    let html = `<button type="button" class="lt-all" title="${tr("treeCollapse")}" aria-label="${tr("treeCollapse")}">${ic("copy-minus","i lt-all-c")}${ic("copy-plus","i lt-all-e")}</button>`, open = [];
+    let html = `<button type="button" class="lt-full" title="${tr("treeFull")}" aria-label="${tr("treeFull")}">${ic("maximize-2")}</button><button type="button" class="lt-all" title="${tr("treeCollapse")}" aria-label="${tr("treeCollapse")}">${ic("copy-minus","i lt-all-c")}${ic("copy-plus","i lt-all-e")}</button>`, open = [];
     rows.forEach((r, i) => {
       while (open.length && open[open.length-1] >= r.d) { html += "</div></div>"; open.pop(); }
       const dir = /\/$/.test(r.name), home = r.name.startsWith("~");
@@ -1294,6 +1334,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
   function setLearnAi(k, focusTab){
     if (k!=="multi" && !AGENT_TOOLS.some(t=>t.k===k)) k = "claudecode";
     learnAi = k; try { localStorage.setItem("hub.ai", k); } catch {}
+    if (DW) { if (DW.on) setDraw(false); drawReset(); }
     $("#learnAiH").textContent = tr("learnAiH");
     $("#learnAi").innerHTML = AGENT_TOOLS.map(t=>`<button class="l-ai-b" role="tab" data-ai="${t.k}" aria-selected="${t.k===k}" tabindex="${t.k===k?0:-1}"><span class="l-ai-lg">${logoSvg(t.k,16)}</span>${TECH[t.k][0]}</button>`).join("")
       + `<button class="l-ai-b" role="tab" data-ai="multi" aria-selected="${k==="multi"}" tabindex="${k==="multi"?0:-1}"><span class="l-ai-lg">${ic("layers")}</span>${tr("multiTab")}</button>`;
@@ -1764,7 +1805,7 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
     paintIcons(); if (learnAi==="claudecode") focusLearn(typeKey); else $("#learn").scrollTop = 0;
     learnHash();
   }
-  function closeLearn(){ [$("#learnClaude"), $("#learnOther")].forEach(x => { x.style.zoom = ""; x.style.width = ""; }); $("#learn").classList.remove("open","max"); $("#learnMax").setAttribute("aria-pressed","false"); $("#learnMax").innerHTML = ic("maximize-2"); paintIcons(); $("#lScrim").classList.remove("open"); $("#learn").setAttribute("aria-hidden","true"); if (location.hash.startsWith("#ai-")) history.replaceState(null,"",location.pathname+location.search); }
+  function closeLearn(){ treeFullClose(); if (DW.on) setDraw(false); drawReset(); [$("#learnClaude"), $("#learnOther")].forEach(x => { x.style.zoom = ""; x.style.width = ""; }); $("#learn").classList.remove("open","max"); $("#learnMax").setAttribute("aria-pressed","false"); $("#learnMax").innerHTML = ic("maximize-2"); paintIcons(); $("#lScrim").classList.remove("open"); $("#learn").setAttribute("aria-hidden","true"); if (location.hash.startsWith("#ai-")) history.replaceState(null,"",location.pathname+location.search); }
   $("#learnBtn").onclick = () => openLearn();
   $("#learnClose").onclick = closeLearn;
   const setLearnMax = on => { const b=$("#learnMax"); $("#learn").classList.toggle("max", on); b.setAttribute("aria-pressed", String(on));
@@ -1791,9 +1832,107 @@ Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
   addEventListener("load", () => { refitMax(); setTimeout(refitMax, 400); }); document.fonts?.ready.then(refitMax);
   $("#lScrim").onclick = closeLearn;
 
+  // Bút vẽ trên popup: vẽ/tẩy/hoàn tác, nét bám theo nội dung khi cuộn. Đổi AI hoặc đóng popup thì xoá nét.
+  var DW = { on:false, er:false, c:"#ef4444", w:3, strokes:[], cur:null };
+  const DW_COLORS = ["#ef4444","#f59e0b","#22c55e","#3b82f6","#a855f7"];
+  const dwCv = $("#drawCv"), dwCx = dwCv.getContext("2d");
+  const dwHost = () => $("#treeFull").hidden ? $("#learn") : $("#treeFull");
+  function dwSize(){
+    const b = dwHost(), d = devicePixelRatio || 1;
+    if (dwCv.parentNode !== b) b.prepend(dwCv);
+    dwCv.style.width = dwCv.style.height = "0px";
+    const w = b.scrollWidth, h = b.scrollHeight;
+    dwCv.style.width = w + "px"; dwCv.style.height = h + "px";
+    if (dwCv.width !== Math.round(w*d) || dwCv.height !== Math.round(h*d)) { dwCv.width = Math.round(w*d); dwCv.height = Math.round(h*d); dwRedraw(); }
+  }
+  function dwStroke(s, from){
+    dwCx.globalCompositeOperation = s.er ? "destination-out" : "source-over";
+    dwCx.strokeStyle = s.c; dwCx.lineWidth = s.w; dwCx.lineCap = dwCx.lineJoin = "round";
+    const p = s.p, i0 = Math.max(0, (from||0) - 1);
+    dwCx.beginPath(); dwCx.moveTo(p[i0][0], p[i0][1]);
+    for (let i = i0 + 1; i < p.length; i++) dwCx.lineTo(p[i][0], p[i][1]);
+    if (p.length === 1) dwCx.lineTo(p[0][0] + .01, p[0][1]);
+    dwCx.stroke();
+  }
+  function dwRedraw(){
+    const d = devicePixelRatio || 1;
+    dwCx.setTransform(d,0,0,d,0,0); dwCx.clearRect(0,0,dwCv.width,dwCv.height);
+    DW.strokes.forEach(s => dwStroke(s));
+  }
+  function dwBar(){
+    const pr = v => `aria-pressed="${v}"`;
+    $("#drawBar").setAttribute("aria-label", tr("drawPenT"));
+    $("#drawBar").innerHTML =
+      `<button data-dw="pen" title="${tr("drawPenT")}" aria-label="${tr("drawPenT")}" ${pr(!DW.er)}>${ic("pen-line")}</button>`
+      + `<button data-dw="er" title="${tr("drawEraser")}" aria-label="${tr("drawEraser")}" ${pr(DW.er)}>${ic("eraser")}</button><span class="dw-sep"></span>`
+      + DW_COLORS.map(c => `<button data-dw="c" data-v="${c}" title="${tr("drawColor")}" aria-label="${tr("drawColor")} ${c}" ${pr(!DW.er && DW.c===c)}><span class="dw-sw" style="background:${c}"></span></button>`).join("")
+      + `<span class="dw-sep"></span><button data-dw="w" data-v="3" title="${tr("drawThin")}" aria-label="${tr("drawThin")}" ${pr(DW.w===3)}><span class="dw-dot" style="width:5px;height:5px"></span></button>`
+      + `<button data-dw="w" data-v="7" title="${tr("drawThick")}" aria-label="${tr("drawThick")}" ${pr(DW.w===7)}><span class="dw-dot" style="width:10px;height:10px"></span></button><span class="dw-sep"></span>`
+      + `<button data-dw="undo" title="${tr("drawUndo")}" aria-label="${tr("drawUndo")}">${ic("undo-2")}</button>`
+      + `<button data-dw="clear" title="${tr("drawClear")}" aria-label="${tr("drawClear")}">${ic("trash-2")}</button>`
+      + `<button data-dw="done" class="dw-done">${tr("drawDone")}</button>`;
+    paintIcons();
+  }
+  function dwUndo(){ DW.strokes.pop(); dwRedraw(); }
+  function setDraw(on){
+    DW.on = on; const L = dwHost();
+    [$("#learn"), $("#treeFull")].forEach(x => x.classList.remove("drawing","erasing"));
+    L.classList.toggle("drawing", on); L.classList.toggle("erasing", on && DW.er);
+    ["#learnPen","#tfPen"].forEach(id => $(id).setAttribute("aria-pressed", String(on))); $("#drawBar").hidden = !on;
+    if (on) { dwSize(); dwBar(); }
+  }
+  function drawReset(){
+    DW.strokes = []; DW.cur = null; dwRedraw();
+    ["#learnPen","#tfPen"].forEach(id => { const b = $(id); b.title = tr("drawPen"); b.setAttribute("aria-label", tr("drawPen")); });
+  }
+  // Phóng to cây: chuyển nguyên khối cây (giữ trạng thái đóng/mở) sang lớp toàn màn hình, đóng thì trả về chỗ cũ.
+  let tfHome = null;
+  function treeFullOpen(tree){
+    if (DW.on) setDraw(false); drawReset();
+    tfHome = { tree, parent: tree.parentNode, next: tree.nextSibling };
+    $("#tfTitle").innerHTML = tree.parentNode.querySelector(".l-sub")?.innerHTML || "";
+    const x = $("#tfClose"); x.title = tr("treeFullX"); x.setAttribute("aria-label", tr("treeFullX"));
+    $("#tfBody").appendChild(tree); $("#treeFull").hidden = false; $("#treeFull").scrollTop = 0; paintIcons(); x.focus();
+  }
+  function treeFullClose(){
+    if (!tfHome) return; if (DW.on) setDraw(false); drawReset();
+    $("#treeFull").hidden = true; tfHome.parent.insertBefore(tfHome.tree, tfHome.next);
+    tfHome.tree.querySelector(".lt-full")?.focus(); tfHome = null;
+  }
+  document.addEventListener("click", e => { const b = e.target.closest(".tp-tree .lt-full"); if (b) treeFullOpen(b.closest(".tp-tree")); });
+  $("#tfClose").onclick = treeFullClose;
+  $("#tfPen").onclick = () => setDraw(!DW.on);
+  $("#learnPen").onclick = () => setDraw(!DW.on);
+  $("#drawBar").onclick = e => {
+    const t = e.target.closest("[data-dw]"); if (!t) return; const a = t.dataset.dw;
+    if (a==="pen") DW.er = false; else if (a==="er") DW.er = true;
+    else if (a==="c") { DW.c = t.dataset.v; DW.er = false; } else if (a==="w") DW.w = +t.dataset.v;
+    else if (a==="undo") return dwUndo(); else if (a==="clear") { DW.strokes = []; return dwRedraw(); }
+    else if (a==="done") return setDraw(false);
+    $("#learn").classList.toggle("erasing", DW.er); dwBar();
+  };
+  const dwPt = e => { const r = dwCv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  dwCv.addEventListener("pointerdown", e => {
+    if (!DW.on || e.button > 0) return; e.preventDefault(); dwSize();
+    dwCv.setPointerCapture(e.pointerId);
+    DW.cur = { c:DW.c, w: DW.er ? 26 : DW.w, er:DW.er, p:[dwPt(e)] }; dwStroke(DW.cur);
+  });
+  dwCv.addEventListener("pointermove", e => {
+    if (!DW.cur) return;
+    const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e], n = DW.cur.p.length;
+    (ev.length ? ev : [e]).forEach(x => DW.cur.p.push(dwPt(x))); dwStroke(DW.cur, n);
+  });
+  const dwEnd = () => { if (DW.cur) { DW.strokes.push(DW.cur); DW.cur = null; } };
+  dwCv.addEventListener("pointerup", dwEnd); dwCv.addEventListener("pointercancel", dwEnd);
+  addEventListener("resize", () => { if (DW.on || DW.strokes.length) dwSize(); }, {passive:true});
+  drawReset();
+
   $("#scrim").onclick = close;
   document.addEventListener("keydown", e => {
-    if (e.key==="Escape" && $("#learn").classList.contains("open")) closeLearn();
+    if (DW.on && e.key==="Escape") { e.preventDefault(); setDraw(false); }
+    else if (tfHome && e.key==="Escape") { e.preventDefault(); treeFullClose(); }
+    else if (DW.on && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z") { e.preventDefault(); dwUndo(); }
+    else if (e.key==="Escape" && $("#learn").classList.contains("open")) closeLearn();
     else if (e.key==="Escape" && $("#about").classList.contains("open")) closeAbout();
     else if (e.key==="Escape" && cur) close();
     else if (e.key==="/" && !cur && document.activeElement!==$("#q")) { e.preventDefault(); $("#q").focus(); }
