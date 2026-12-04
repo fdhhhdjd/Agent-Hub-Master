@@ -61,7 +61,7 @@ def hub_excluded(it):
     if it["type"] == "reference":
         return low not in KEEP_REFERENCE_SLUGS
     if it["type"] == "command":
-        return low not in KEEP_COMMAND_SLUGS
+        return False   # hiển thị TẤT CẢ command top-level (ssh-vps, harden, seo...); child files đã bundle vào cha
     if it["type"] == "skill":
         return base in EXCLUDE_SKILL_SLUGS or low.startswith("kafka-")
     return False
