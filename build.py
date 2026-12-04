@@ -50,6 +50,7 @@ KEEP_REFERENCE_SLUGS = {"auth-flow", "docker", "rbac", "domain-ssl-checklist", "
 KEEP_COMMAND_SLUGS = {
     "achitecture-plan", "build", "cicd-ai", "business-flow", "oss-blueprint",
     "repo-scan", "logging", "logging-observability", "observability", "rag",
+    "pentest-suite", "attack-sim-cron",
 }
 
 def hub_excluded(it):
