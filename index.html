@@ -843,7 +843,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
       <div class="lt-row lt-ext"><span class="lt-note" style="margin-left:0;font-style:italic">Ở gốc dự án (ngoài <code>.claude/</code>):</span></div>
       <div class="lt-row" style="--h:4"><i data-lucide="file-text" class="i"></i> <b>CLAUDE.md</b><span class="lt-note">luật + bản đồ dự án, đọc đầu tiên</span></div>
       <div class="lt-row" style="--h:14"><i data-lucide="file-lock-2" class="i"></i> <b>CLAUDE.local.md</b><span class="lt-note">luật riêng máy bạn (không commit)</span></div>
-      <div class="lt-row" style="--h:200"><i data-lucide="plug" class="i"></i> <b>.mcp.json</b><span class="lt-note">kết nối công cụ ngoài</span></div>
+      <div class="lt-row" style="--h:200"><i data-lucide="plug" class="i"></i> <b>.mcp.json</b><span class="lt-note">MCP theo dự án (cả nhóm dùng chung)</span></div>
     </div>
   </div>
 
@@ -917,8 +917,8 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     <div class="lcard" style="--h:200">
       <span class="lc-ic"><i data-lucide="plug" class="i"></i></span>
       <div class="lc-body"><div class="lc-top"><code>.mcp.json</code><span class="lc-tag">Kết nối công cụ ngoài</span></div>
-      <p>Khai báo MCP server để Claude dùng thêm công cụ bên ngoài. <i>(tùy chọn)</i></p>
-      <span class="lc-eg">VD: nối database, API nội bộ, hay trình duyệt.</span></div>
+      <p>Khai báo MCP để Claude dùng thêm công cụ bên ngoài. <b>Online</b>: nối server qua URL (<code>claude mcp add --transport http &lt;tên&gt; &lt;URL&gt;</code>, đăng nhập bằng <code>/mcp</code>). <b>Offline</b>: chạy ngay trên máy; cài <b>global</b> (<code>--scope user</code>) cho công cụ dùng ở mọi dự án, cài <b>theo dự án</b> (<code>--scope project</code>) để ghi vào <code>.mcp.json</code> cho cả nhóm dùng chung. <i>(tùy chọn)</i></p>
+      <span class="lc-eg">VD: global: Playwright, chrome-devtools-mcp · theo dự án: database dev đọc <code>${DB_URL}</code> từ biến môi trường, không ghi mật khẩu vào file.</span></div>
     </div>
   </div>
 
