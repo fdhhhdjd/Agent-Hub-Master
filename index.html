@@ -917,7 +917,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     <div class="lcard" style="--h:200">
       <span class="lc-ic"><i data-lucide="plug" class="i"></i></span>
       <div class="lc-body"><div class="lc-top"><code>.mcp.json</code><span class="lc-tag">Kết nối công cụ ngoài</span></div>
-      <p>Khai báo MCP để Claude dùng thêm công cụ bên ngoài. <b>Online</b>: nối server qua URL (<code>claude mcp add --transport http &lt;tên&gt; &lt;URL&gt;</code>, đăng nhập bằng <code>/mcp</code>). <b>Offline</b>: chạy ngay trên máy; cài <b>global</b> (<code>--scope user</code>) cho công cụ dùng ở mọi dự án, cài <b>theo dự án</b> (<code>--scope project</code>) để ghi vào <code>.mcp.json</code> cho cả nhóm dùng chung. <i>(tùy chọn)</i></p>
+      <p>Khai báo MCP để Claude dùng thêm công cụ bên ngoài. <b>Online</b>: nối server qua URL (<code>claude mcp add --transport http &lt;tên&gt; &lt;URL&gt;</code>, đăng nhập bằng <code>/mcp</code>). <b>Offline</b>: chạy ngay trên máy; cài <b>global</b> (<code>--scope user</code>) cho công cụ dùng ở mọi dự án, cài <b>theo dự án</b> (<code>--scope project</code>) để ghi vào <code>.mcp.json</code> cho cả nhóm dùng chung. MCP mới còn <b>gửi kèm Skills</b> (chuẩn SEP-2640): tool cho AI biết làm được gì, skill dạy AI dùng tool thế nào; Claude Code hiện dạng <code>server:skill</code>, em duyệt trước khi dùng. <i>(tùy chọn)</i></p>
       <span class="lc-eg">VD: global: Playwright, chrome-devtools-mcp · theo dự án: database dev đọc <code>${DB_URL}</code> từ biến môi trường, không ghi mật khẩu vào file.</span></div>
     </div>
   </div>
