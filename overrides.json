@@ -28,8 +28,8 @@
     "en": "Plays an SRE: watches the system, and when it breaks, diagnoses and recovers it."
   },
   "master-command-build": {
-    "vi": "Gõ /build để Claude hỏi vài câu rồi tự viết ra bản kế hoạch, thiết kế và hướng dẫn để bắt tay làm tính năng.",
-    "en": "Type /build; Claude asks a few questions then produces the plan, design and build guide for a feature."
+    "vi": "Gõ /build @docs/<sản-phẩm>: AI tự đọc spec, rules và code có sẵn, giữ nguyên stack đã chọn, chỉ hỏi tối đa 5 chỗ thật sự thiếu, rồi viết PRD, kế hoạch kỹ thuật, danh sách việc có lệnh kiểm tra và prompt bàn giao.",
+    "en": "Type /build @docs/<product>: the AI reads your existing spec, rules and code, keeps the stack you chose, asks at most 5 real gaps, then writes the PRD, technical plan, a task list with verify commands and a handoff prompt."
   },
   "master-command-spec": {
     "vi": "Gõ /spec để viết bản mô tả chi tiết (yêu cầu, sơ đồ, dữ liệu, API) TRƯỚC khi code.",
