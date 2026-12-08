@@ -323,6 +323,10 @@
     "vi": "Luật bắt buộc: hễ code xong tính năng (đã chạy thử) hoặc thêm ý tưởng mới thì Claude tự cập nhật roadmap.md + changelog ngay trong lượt. Đây là KHUÔN đồng bộ; dùng chung với prompt mẫu roadmap để khởi tạo.",
     "en": "Mandatory rule: whenever a feature is done (and verified) or a new idea is added, Claude updates roadmap.md + changelog in the same turn. The SYNC framework; used with the roadmap prompt template that creates it."
   },
+  "master-rule-progress-tracking": {
+    "vi": "Luật bắt buộc khi làm theo quy trình nhiều bước: tiến độ nằm trong một file docs/99-ghi-chu/tien-do-<key>.md (bảng Bước, Tên, Trạng thái, Bằng chứng). AI đọc file đầu phiên, chỉ đánh ✅ khi có bằng chứng, mở đầu câu trả lời bằng \"Đang ở: Bước NN\" và kết thúc bằng khối TIẾN ĐỘ ghi bước tiếp theo. Dùng được cho mọi AI agent.",
+    "en": "Mandatory rule for multi-step processes: progress lives in one file, docs/99-ghi-chu/tien-do-<key>.md (table of Step, Name, Status, Evidence). The AI reads it at session start, ticks ✅ only with evidence, opens each reply with the current step and ends it with a progress block naming the next step. Works with any AI agent."
+  },
   "master-skill-e2e-testing": {
     "vi": "Viết và chạy test end-to-end bằng AI cho web và mobile với framework e2e (TesterArmy): mô tả mục tiêu bằng lời để agent tự thao tác app, rồi chốt kết quả bằng assertion chính xác. Có replay cache để chạy lại không tốn tiền model, đăng nhập an toàn bằng secrets, CI GitHub Actions, săn bug (explore, bug bash) và chuyển từ Playwright.",
     "en": "Write and run AI-driven end-to-end tests for web and mobile with the e2e framework (TesterArmy): describe a goal in plain language, let an agent drive the app, then pin the result with exact assertions. Covers the replay cache (re-runs with no model cost), safe sign-in via secrets, GitHub Actions CI, bug hunting (explore, bug bash) and migrating from Playwright."

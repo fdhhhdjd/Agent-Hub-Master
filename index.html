@@ -1420,6 +1420,14 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
     const list = ph.steps.map(s=>`- [ ] ${L(s.badge)}: ${L(s.title)}`).join("\n");
     const kit = ph.items.map(id=>items.find(i=>i.id===id)).filter(Boolean).map(it=>`${it.type} ${itemName(it)}`).join(", ");
     const priv = pr.access==="private";
+    const steps = pr.phases.reduce((a,p)=>a+p.steps.length,0);
+    const tpl = `# Tiến độ dự án — <tên dự án>
+Cập nhật: YYYY-MM-DD
+ĐANG Ở: Bước NN — <tên bước> (đợt n/m nếu đang ở Bước 10)
+TIẾP THEO: <việc cụ thể> → copy prompt Bước NN trên trang Quy trình
+
+| Bước | Tên | Trạng thái | Bằng chứng |
+| --- | --- | --- | --- |`;
     const nextLine = next
       ? (en ? `NEXT: copy BATCH ${n+1}/${total} (${L(next.title)}) on Agent Hub` : `TIẾP THEO: copy ĐỢT ${n+1}/${total} (${L(next.title)}) trên Agent Hub`)
       : (en ? `NEXT: process complete, run a final review of every step in ${progress}` : `TIẾP THEO: xong quy trình, rà lại toàn bộ bước trong ${progress}`);
@@ -1431,14 +1439,16 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 Guide: ${L(pr.file)}${priv?" (Private repo, needs access)":""}. Open the ${L(ph.eyebrow)} section. If you cannot open the link, ask me to paste that section; do not guess its content.
 
 BEFORE YOU START
-1. Read ${progress} if it exists. If an earlier batch is not PASSED, stop and tell me which step to finish first. If the file does not exist, create it with the batch list of this process.
-2. Copy this batch's checklist into that file:
+1. Read ${progress} if it exists. If an earlier batch is not PASSED, stop and tell me which step to finish first. If the file does not exist, scan the project for evidence and create it with one row per step (all ${steps} steps), using exactly this template (keep the Vietnamese labels, other tools read them):
+${tpl}
+Status: ⬜ not started · 🟡 in progress · ✅ done · ⏭ deferred.
+2. This batch's steps (set their rows to 🟡 when you start):
 ${list}
 
 FOR EACH STEP (strictly in the order above, never skip or merge steps)
 - Read the step's detailed guide, run its "Practice prompt" with my project's details.
 - Check the result against the step's "Expected result" (if missing, against the step's goal) with real evidence: file paths, commands that were run and their output, test results, URLs.
-- Only tick [x] in ${progress} when there is evidence. Unfinished, or waiting on me (account, key, decision) → keep [ ] and write what is missing.
+- Only set a row to ✅ in ${progress} when there is evidence (file path / command / URL in the Bằng chứng column), then update the Cập nhật, ĐANG Ở and TIẾP THEO lines. Unfinished, or waiting on me (account, key, decision) → keep 🟡 and write what is missing; deferred → ⏭ with the reason.
 - Report briefly, then ask me before moving to the next step.
 
 Use what is already in .claude/ (or the skills folder of the tool you use, e.g. .agents/skills/): ${kit||"(none needed)"}. If something is missing, tell me to get it from Agent Hub; do not invent it. Do not assume results; ask me when information is missing.
@@ -1449,22 +1459,25 @@ Status: PASSED | NOT PASSED
 - [x] Step NN: <title> | evidence: <file / command / result>
 - [ ] Step NN: <title> | missing: <what is missing>
 Open items for me: <account, key, decision; or "none">
+ĐANG Ở: Step NN/${steps} — <title>
 ${nextLine}
 (if NOT PASSED, the last line must be: ${redo})
 ===
-Only report PASSED when every step of this batch is [x].`
+Only report PASSED when every step of this batch is ✅ in ${progress} (⏭ only with a reason I agreed to).`
       : `Làm ĐỢT ${n}/${total} (${L(ph.eyebrow)} · ${L(ph.title)}, ${L(ph.hint)}) của quy trình "${L(pr.title)}".
 Hướng dẫn: ${L(pr.file)}${priv?" (repo Private, cần quyền)":""}. Mở đúng phần ${L(ph.eyebrow)}. Không mở được link thì nhờ tôi dán nội dung phần đó, không tự đoán.
 
 TRƯỚC KHI LÀM
-1. Đọc ${progress} nếu đã có. Đợt trước chưa ĐẠT thì dừng lại, báo tôi bước nào cần làm xong trước. Chưa có file thì tạo mới, ghi danh sách các đợt của quy trình.
-2. Chép checklist đợt này vào file đó:
+1. Đọc ${progress} nếu đã có. Đợt trước chưa ĐẠT thì dừng lại, báo tôi bước nào cần làm xong trước. Chưa có file thì quét dự án tìm bằng chứng rồi tạo mới, mỗi bước của quy trình 1 dòng (đủ ${steps} bước), đúng khung này:
+${tpl}
+Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong · ⏭ để sau.
+2. Các bước của đợt này (bắt đầu làm thì chuyển dòng tương ứng sang 🟡):
 ${list}
 
 MỖI BƯỚC (đúng thứ tự trên, không bỏ, không gộp bước)
 - Đọc hướng dẫn chi tiết của bước, chạy "Prompt thực hành" của bước với thông tin dự án của tôi.
 - Đối chiếu kết quả với mục "Kết quả cần có" của bước (không có thì với mục tiêu của bước) bằng bằng chứng thật: đường dẫn file, lệnh đã chạy và output, kết quả test, URL.
-- Chỉ đánh [x] trong ${progress} khi có bằng chứng. Chưa xong hoặc đang chờ tôi (tài khoản, key, quyết định) thì giữ [ ] và ghi rõ thiếu gì.
+- Chỉ ghi ✅ cho dòng của bước trong ${progress} khi có bằng chứng (cột Bằng chứng ghi file / lệnh / URL), rồi cập nhật dòng Cập nhật, ĐANG Ở, TIẾP THEO. Chưa xong hoặc đang chờ tôi (tài khoản, key, quyết định) thì để 🟡 và ghi rõ thiếu gì; để sau thì ⏭ kèm lý do.
 - Báo kết quả ngắn gọn rồi hỏi tôi trước khi sang bước kế.
 
 Dùng các mục có sẵn trong .claude/ (hoặc thư mục skill của công cụ bạn dùng, vd .agents/skills/): ${kit||"(không cần)"}. Mục nào chưa có thì nhắc tôi tải từ Agent Hub, không tự bịa. Không giả định kết quả; thiếu thông tin thì hỏi lại.
@@ -1475,10 +1488,11 @@ Trạng thái: ĐẠT | CHƯA ĐẠT
 - [x] Bước NN: <tên bước> | bằng chứng: <file / lệnh / kết quả>
 - [ ] Bước NN: <tên bước> | còn thiếu: <thiếu gì>
 Việc chờ tôi: <tài khoản, key, quyết định; hoặc "không có">
+ĐANG Ở: Bước NN/${steps} — <tên bước>
 ${nextLine}
 (nếu CHƯA ĐẠT thì dòng cuối phải là: ${redo})
 ===
-Chỉ báo ĐẠT khi mọi bước của đợt đều [x].`;
+Chỉ báo ĐẠT khi mọi bước của đợt đều ✅ trong ${progress} (⏭ chỉ khi có lý do và tôi đã đồng ý).`;
   }
   function buildProc(){
     const sec = $("#process"); if (!sec) return;
