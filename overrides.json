@@ -394,5 +394,9 @@
   "master-skill-kafka-shadowtraffic-java": {
     "vi": "Dựng test Java Kafka bằng Testcontainers và ShadowTraffic, kiểm tra consumer thật trong môi trường riêng.",
     "en": "Builds isolated Java Kafka tests with Testcontainers, ShadowTraffic and real consumer assertions."
+  },
+  "master-rule-decide-for-user": {
+    "vi": "Luật bắt buộc cho người dùng không rành kỹ thuật: AI tự chọn phương án tối ưu (công nghệ, thư viện, cấu trúc, cấu hình) và ghi \"Đã chọn X vì Y\", không bắt người dùng tích chọn theo cảm tính. Chỉ hỏi khi cần API key, tài khoản, tiền, thao tác không đảo ngược, quy tắc nghiệp vụ hoặc pháp lý; hỏi ít, lời thường, phương án khuyên dùng đứng đầu. Dùng được cho mọi AI agent.",
+    "en": "Mandatory rule for non-technical users: the AI picks the best option itself (technology, libraries, structure, config) and notes \"Chosen X because Y\" instead of making users guess in multiple-choice questions. It only asks for API keys, accounts, money, irreversible actions, business or legal rules; few questions, plain words, recommended option first. Works with any AI agent."
   }
 }

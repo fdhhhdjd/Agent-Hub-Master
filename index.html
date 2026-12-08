@@ -1447,6 +1447,7 @@ ${list}
 
 FOR EACH STEP (strictly in the order above, never skip or merge steps)
 - Read the step's detailed guide, run its "Practice prompt" with my project's details.
+- Decide for me: pick the best option yourself (technology, libraries, structure, config, anything a non-technical person would only guess at) and write one line "Chosen: X because Y (can change later)". Only ask when you need something only I have or only I may decide: API keys, passwords, accounts, money, irreversible actions (deleting real data, deploying for real, changing domains), business or legal rules the docs do not cover. Ask few questions at once, in plain words, recommended option first.
 - Check the result against the step's "Expected result" (if missing, against the step's goal) with real evidence: file paths, commands that were run and their output, test results, URLs.
 - Only set a row to ✅ in ${progress} when there is evidence (file path / command / URL in the Bằng chứng column), then update the Cập nhật, ĐANG Ở and TIẾP THEO lines. Unfinished, or waiting on me (account, key, decision) → keep 🟡 and write what is missing; deferred → ⏭ with the reason.
 - Report briefly, then ask me before moving to the next step.
@@ -1477,6 +1478,7 @@ ${list}
 MỖI BƯỚC (đúng thứ tự trên, không bỏ, không gộp bước)
 - Đọc hướng dẫn chi tiết của bước, chạy "Prompt thực hành" của bước với thông tin dự án của tôi.
 - Đối chiếu kết quả với mục "Kết quả cần có" của bước (không có thì với mục tiêu của bước) bằng bằng chứng thật: đường dẫn file, lệnh đã chạy và output, kết quả test, URL.
+- Tự quyết giúp tôi: tự chọn phương án tối ưu (công nghệ, thư viện, cấu trúc, cấu hình, những gì người không rành kỹ thuật chỉ chọn theo cảm tính) và ghi 1 dòng "Đã chọn: X vì Y (đổi được sau)". Chỉ hỏi khi cần thứ chỉ tôi có hoặc chỉ tôi được quyết: API key, mật khẩu, tài khoản, chi phí, thao tác không đảo ngược (xoá dữ liệu thật, deploy thật, đổi domain), quy tắc nghiệp vụ hoặc pháp lý tài liệu chưa có. Hỏi ít, gom một lần, lời thường, phương án khuyên dùng đứng đầu.
 - Chỉ ghi ✅ cho dòng của bước trong ${progress} khi có bằng chứng (cột Bằng chứng ghi file / lệnh / URL), rồi cập nhật dòng Cập nhật, ĐANG Ở, TIẾP THEO. Chưa xong hoặc đang chờ tôi (tài khoản, key, quyết định) thì để 🟡 và ghi rõ thiếu gì; để sau thì ⏭ kèm lý do.
 - Báo kết quả ngắn gọn rồi hỏi tôi trước khi sang bước kế.
 
