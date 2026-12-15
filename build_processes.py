@@ -50,8 +50,8 @@ ORDER = {"agent": 0, "command": 1, "skill": 2, "reference": 3, "rule": 4}
 CURATED = {
     "software": [
         ["agent:project-manager", "command:business-flow", "command:oss-blueprint", "rule:docs-placement", "rule:folder-structure", "rule:naming-conventions"],
-        ["agent:ui-ux-designer", "skill:git-github-workflow", "skill:diagram-design", "command:repo-scan"],
-        ["agent:systems-architect", "agent:software-engineer", "command:build", "command:achitecture-plan", "rule:roadmap-sync", "rule:architecture-sync", "reference:auth-flow", "reference:RBAC"],
+        ["agent:ui-ux-designer", "skill:impeccable", "skill:git-github-workflow", "skill:diagram-design", "command:repo-scan"],
+        ["agent:systems-architect", "agent:software-engineer", "command:build", "skill:impeccable", "command:achitecture-plan", "rule:roadmap-sync", "rule:architecture-sync", "reference:auth-flow", "reference:RBAC"],
         ["agent:qa-test-engineer", "agent:security-engineer", "agent:performance-engineer", "skill:qa-testing", "skill:e2e-testing", "skill:pentest-suite", "skill:trufflehog", "skill:breakscale"],
         ["agent:devops-engineer", "agent:sre-ops-engineer", "command:cicd-ai", "command:observability", "command:logging-observability", "skill:monitoring", "reference:docker", "reference:domain-ssl-checklist"],
     ],
