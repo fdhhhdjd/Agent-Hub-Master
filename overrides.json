@@ -398,5 +398,13 @@
   "master-rule-decide-for-user": {
     "vi": "Luật bắt buộc cho người dùng không rành kỹ thuật: AI tự chọn phương án tối ưu (công nghệ, thư viện, cấu trúc, cấu hình) và ghi \"Đã chọn X vì Y\", không bắt người dùng tích chọn theo cảm tính. Chỉ hỏi khi cần API key, tài khoản, tiền, thao tác không đảo ngược, quy tắc nghiệp vụ hoặc pháp lý; hỏi ít, lời thường, phương án khuyên dùng đứng đầu. Dùng được cho mọi AI agent.",
     "en": "Mandatory rule for non-technical users: the AI picks the best option itself (technology, libraries, structure, config) and notes \"Chosen X because Y\" instead of making users guess in multiple-choice questions. It only asks for API keys, accounts, money, irreversible actions, business or legal rules; few questions, plain words, recommended option first. Works with any AI agent."
+  },
+  "master-skill-project-blueprint": {
+    "vi": "Cổng kiểm tra có bằng chứng trước và sau khi ra mắt: Gate 1 trước khi code, Gate 2 trước khi deploy (MFA, tách tài khoản prod và backup, chạy thử khôi phục), Gate 3 sau khi deploy, checklist ra mắt web 20 mục, kiểm tra nhất quán tài liệu, kiểm khớp cuối mỗi đợt, sao lưu 3-2-1-1-0, mẫu runbook và kế hoạch khôi phục thảm hoạ.",
+    "en": "Evidence-based checks around launch: Gate 1 before coding, Gate 2 before deploy (MFA, separate prod and backup access, a restore test), Gate 3 after deploy, a 20-item web launch checklist, document consistency check, end-of-batch convergence, 3-2-1-1-0 backups, runbook and disaster recovery templates."
+  },
+  "master-rule-scope-guard": {
+    "vi": "Luật bắt buộc: AI chỉ làm đúng phạm vi đã chốt. Thấy việc ngoài phạm vi thì dừng, ghi thành mục mới trong roadmap kèm ảnh hưởng và hỏi bạn. Không bao giờ nới test hay tiêu chí nghiệm thu cho qua; đổi yêu cầu thì sửa tài liệu trước rồi mới code.",
+    "en": "Mandatory rule: the AI only works inside the agreed scope. Out-of-scope work is stopped, logged as a new roadmap item with its impact, and brought to you. Tests and acceptance criteria are never weakened to pass; requirements change in the docs before the code."
   }
 }
