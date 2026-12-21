@@ -410,5 +410,9 @@
   "master-rule-design-system-first": {
     "vi": "Luật bắt buộc khi dự án có giao diện: AI không tự bịa màu, cỡ chữ, component hay hiệu ứng (kể cả skeleton, spinner). Cần thứ chưa có thì đề xuất 1 dòng, thêm vào DESIGN.md và trang design system, ghi lịch sử, rồi mới dùng trong màn hình. Đổi màu chính, font, logo phải hỏi bạn. Có logo thì màu lấy từ logo, không có thì theo DESIGN.md bạn đưa vào.",
     "en": "Mandatory rule for projects with a UI: the AI never invents colors, font sizes, components or motion (skeletons and spinners included). Anything new is proposed in one line, added to DESIGN.md and the design system page, logged, and only then used on screens. Changing the main color, font or logo needs your approval. With a logo, colors come from it; without one, they follow the DESIGN.md you provided."
+  },
+  "master-rule-module-boundaries": {
+    "vi": "Luật bắt buộc để dự án scale được: backend là một ứng dụng nhưng chia module theo nghiệp vụ (người dùng, đặt chỗ, thanh toán...), mỗi module giữ bảng riêng và chỉ mở một cửa Public API; frontend chia app riêng (quản trị, người dùng, landing) dùng chung bộ UI. AI tự vẽ bản đồ module, không cho module đọc bảng hay import code của nhau, CI kiểm ranh giới; sau này tách một module thành service chỉ là đổi cách gọi.",
+    "en": "Mandatory rule so the project can scale: the backend is one app split into business modules (users, bookings, payments...), each owning its tables and exposing a single Public API; the frontend is split into separate apps (admin, user, landing) sharing one UI package. The AI draws the module map itself, never lets modules read each other's tables or import each other's code, and CI checks the boundaries; extracting a module into a service later is just a change of how it is called."
   }
 }
