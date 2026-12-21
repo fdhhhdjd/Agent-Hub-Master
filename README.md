@@ -24,6 +24,9 @@ Mục "Quy trình làm theo từng đợt": tab Dự án / MCP / RAG → chọn 
 bước trong file quy trình trên GitHub), bộ skill/command/agent cho đợt đó (bấm mở thẻ), nút copy prompt
 khởi động cả đợt. Link thẳng: `#process-project`, `#process-mcp`, `#process-rag`.
 
+Tab khoá **Khám dự án**, **Lượng tử**, **Dịch ngược**: chỉ hiện tên, 1 câu giới thiệu và nút xem gói học
+(`LOCKED_PROCS` trong `index.html`). Nội dung các quy trình này chỉ có trên LMS, không đưa vào `processes.js`.
+
 File quy trình đầy đủ nằm trong các bộ: `AI-Agent-Master/processes/` (Dự án, RAG) và
 `MCP-STARTER-KIT/processes/` (MCP). Nguồn là bảng `dev_process` của LMS; sau khi sửa quy trình trên LMS:
 ```bash
