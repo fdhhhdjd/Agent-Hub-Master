@@ -406,5 +406,9 @@
   "master-rule-scope-guard": {
     "vi": "Luật bắt buộc: AI chỉ làm đúng phạm vi đã chốt. Thấy việc ngoài phạm vi thì dừng, ghi thành mục mới trong roadmap kèm ảnh hưởng và hỏi bạn. Không bao giờ nới test hay tiêu chí nghiệm thu cho qua; đổi yêu cầu thì sửa tài liệu trước rồi mới code.",
     "en": "Mandatory rule: the AI only works inside the agreed scope. Out-of-scope work is stopped, logged as a new roadmap item with its impact, and brought to you. Tests and acceptance criteria are never weakened to pass; requirements change in the docs before the code."
+  },
+  "master-rule-design-system-first": {
+    "vi": "Luật bắt buộc khi dự án có giao diện: AI không tự bịa màu, cỡ chữ hay component. Cần thứ chưa có thì đề xuất 1 dòng, thêm vào DESIGN.md và trang design system, ghi lịch sử, rồi mới dùng trong màn hình. Đổi màu chính, font, logo phải hỏi bạn. Có logo thì màu lấy từ logo, không có thì theo DESIGN.md bạn đưa vào.",
+    "en": "Mandatory rule for projects with a UI: the AI never invents colors, font sizes or components. Anything new is proposed in one line, added to DESIGN.md and the design system page, logged, and only then used on screens. Changing the main color, font or logo needs your approval. With a logo, colors come from it; without one, they follow the DESIGN.md you provided."
   }
 }

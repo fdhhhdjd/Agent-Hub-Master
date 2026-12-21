@@ -33,7 +33,9 @@ File quy trình đầy đủ nằm trong các bộ: `AI-Agent-Master/processes/`
 python3 build_processes.py <thư-mục-chứa-json-xuất-từ-dev_process>
 ```
 Sinh lại `processes.js` (chỉ khung chặng/bước + skill, không nhúng nội dung). Bộ skill từng đợt chọn tay
-trong `CURATED` của `build_processes.py`, cộng thêm skill được nhắc trong nội dung.
+trong `CURATED` của `build_processes.py`, cộng thêm skill được nhắc trong nội dung. Mỗi đợt hiện tối đa 13 mục.
+Rule chỉ hiện ở đợt khi được ghi trong `CURATED` (vd `rule:design-system-first` ở đợt 2 và 3 của Dự án:
+design system trước, code sau).
 
 ## Cập nhật sau khi sửa nội dung 2 repo
 ```bash
