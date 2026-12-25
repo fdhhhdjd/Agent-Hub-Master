@@ -54,6 +54,7 @@ CURATED = {
         ["agent:systems-architect", "agent:software-engineer", "command:build", "skill:impeccable", "rule:design-system-first", "rule:ui-sat-thuc-te", "rule:module-boundaries", "rule:excalidraw-sync", "skill:ripple-guard", "skill:project-blueprint", "command:achitecture-plan", "rule:scope-guard", "rule:roadmap-sync", "rule:architecture-sync", "reference:auth-flow", "reference:RBAC"],
         ["agent:qa-test-engineer", "agent:security-engineer", "agent:performance-engineer", "skill:qa-testing", "skill:e2e-testing", "skill:pentest-suite", "skill:trufflehog", "skill:osv-scanner", "skill:wstg", "skill:breakscale", "rule:ui-sat-thuc-te"],
         ["agent:devops-engineer", "agent:sre-ops-engineer", "command:cicd-ai", "command:observability", "command:logging-observability", "skill:project-blueprint", "skill:monitoring", "skill:osv-scanner", "skill:ripple-guard", "rule:ui-sat-thuc-te", "rule:seo-geo", "reference:docker", "reference:domain-ssl-checklist"],
+        ["skill:handover-kit", "agent:project-manager", "rule:docs-placement"],
     ],
     "mcp": [
         ["agent:systems-architect", "agent:security-engineer", "skill:mcp", "command:business-flow", "skill:mcp-server-security", "skill:threat-modeling"],

@@ -365,8 +365,8 @@ PROCESS_FILES = [
 
 
 PROCESS_DESC = {
-    "project": ("Dựng trọn 1 dự án với AI: ý tưởng → thiết kế → code → kiểm thử → deploy → vận hành, 19 bước có prompt sẵn.",
-                "Build a full project with AI: idea → design → code → test → deploy → operate, 19 steps with ready prompts."),
+    "project": ("Dựng trọn 1 dự án với AI: ý tưởng → thiết kế → code → kiểm thử → deploy → vận hành → bàn giao, 21 bước có prompt sẵn.",
+                "Build a full project with AI: idea → design → code → test → deploy → operate → hand over, 21 steps with ready prompts."),
     "rag":     ("Dựng trợ lý RAG hỏi đáp tài liệu: dữ liệu → truy xuất → trả lời → bảo mật → đánh giá → vận hành, 18 bước có prompt sẵn.",
                 "Build a RAG Q&A assistant: data → retrieval → answer → security → eval → operations, 18 steps with ready prompts."),
     "mcp":     ("Dựng MCP server nối AI vào dữ liệu: thiết kế tool → API key/scope → Skills dạy AI dùng tool → OAuth → kiểm thử → deploy → vận hành, 17 bước có prompt sẵn.",
