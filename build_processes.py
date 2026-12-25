@@ -52,7 +52,7 @@ CURATED = {
         ["agent:project-manager", "command:business-flow", "command:oss-blueprint", "rule:docs-placement", "rule:folder-structure", "rule:naming-conventions"],
         ["agent:ui-ux-designer", "skill:impeccable", "rule:design-system-first", "skill:git-github-workflow", "skill:diagram-design", "command:repo-scan", "rule:seo-geo"],
         ["agent:systems-architect", "agent:software-engineer", "command:build", "skill:impeccable", "rule:design-system-first", "rule:module-boundaries", "rule:excalidraw-sync", "skill:ripple-guard", "skill:project-blueprint", "command:achitecture-plan", "rule:scope-guard", "rule:roadmap-sync", "rule:architecture-sync", "reference:auth-flow", "reference:RBAC"],
-        ["agent:qa-test-engineer", "agent:security-engineer", "agent:performance-engineer", "skill:qa-testing", "skill:e2e-testing", "skill:pentest-suite", "skill:trufflehog", "skill:osv-scanner", "skill:breakscale"],
+        ["agent:qa-test-engineer", "agent:security-engineer", "agent:performance-engineer", "skill:qa-testing", "skill:e2e-testing", "skill:pentest-suite", "skill:trufflehog", "skill:osv-scanner", "skill:wstg", "skill:breakscale"],
         ["agent:devops-engineer", "agent:sre-ops-engineer", "command:cicd-ai", "command:observability", "command:logging-observability", "skill:project-blueprint", "skill:monitoring", "skill:osv-scanner", "skill:ripple-guard", "rule:seo-geo", "reference:docker", "reference:domain-ssl-checklist"],
     ],
     "mcp": [
