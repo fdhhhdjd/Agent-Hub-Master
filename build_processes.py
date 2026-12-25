@@ -50,10 +50,10 @@ ORDER = {"agent": 0, "command": 1, "skill": 2, "reference": 3, "rule": 4}
 CURATED = {
     "software": [
         ["agent:project-manager", "command:business-flow", "command:oss-blueprint", "rule:docs-placement", "rule:folder-structure", "rule:naming-conventions"],
-        ["agent:ui-ux-designer", "skill:impeccable", "rule:design-system-first", "skill:git-github-workflow", "skill:diagram-design", "command:repo-scan", "rule:seo-geo"],
-        ["agent:systems-architect", "agent:software-engineer", "command:build", "skill:impeccable", "rule:design-system-first", "rule:module-boundaries", "rule:excalidraw-sync", "skill:ripple-guard", "skill:project-blueprint", "command:achitecture-plan", "rule:scope-guard", "rule:roadmap-sync", "rule:architecture-sync", "reference:auth-flow", "reference:RBAC"],
-        ["agent:qa-test-engineer", "agent:security-engineer", "agent:performance-engineer", "skill:qa-testing", "skill:e2e-testing", "skill:pentest-suite", "skill:trufflehog", "skill:osv-scanner", "skill:wstg", "skill:breakscale"],
-        ["agent:devops-engineer", "agent:sre-ops-engineer", "command:cicd-ai", "command:observability", "command:logging-observability", "skill:project-blueprint", "skill:monitoring", "skill:osv-scanner", "skill:ripple-guard", "rule:seo-geo", "reference:docker", "reference:domain-ssl-checklist"],
+        ["agent:ui-ux-designer", "skill:impeccable", "rule:design-system-first", "rule:ui-sat-thuc-te", "reference:quy-trinh-giao-dien-sat-thuc-te", "skill:git-github-workflow", "skill:diagram-design", "command:repo-scan", "rule:seo-geo"],
+        ["agent:systems-architect", "agent:software-engineer", "command:build", "skill:impeccable", "rule:design-system-first", "rule:ui-sat-thuc-te", "rule:module-boundaries", "rule:excalidraw-sync", "skill:ripple-guard", "skill:project-blueprint", "command:achitecture-plan", "rule:scope-guard", "rule:roadmap-sync", "rule:architecture-sync", "reference:auth-flow", "reference:RBAC"],
+        ["agent:qa-test-engineer", "agent:security-engineer", "agent:performance-engineer", "skill:qa-testing", "skill:e2e-testing", "skill:pentest-suite", "skill:trufflehog", "skill:osv-scanner", "skill:wstg", "skill:breakscale", "rule:ui-sat-thuc-te"],
+        ["agent:devops-engineer", "agent:sre-ops-engineer", "command:cicd-ai", "command:observability", "command:logging-observability", "skill:project-blueprint", "skill:monitoring", "skill:osv-scanner", "skill:ripple-guard", "rule:ui-sat-thuc-te", "rule:seo-geo", "reference:docker", "reference:domain-ssl-checklist"],
     ],
     "mcp": [
         ["agent:systems-architect", "agent:security-engineer", "skill:mcp", "command:business-flow", "skill:mcp-server-security", "skill:threat-modeling"],
@@ -108,7 +108,7 @@ for p in PROCESSES:
             "hint": {"vi": pv.get("hint", ""), "en": pe.get("hint", "")},
             "steps": [{"id": sv["id"], "badge": {"vi": sv.get("badge", ""), "en": se.get("badge", "")},
                        "title": {"vi": sv["title"], "en": se["title"]}} for sv, se in zip(pv["steps"], pe["steps"])],
-            "items": list(dict.fromkeys(curated(p["slug"], idx) + [i for i in phase_items(pv) if not i.startswith("master-rule-")]))[:15],
+            "items": list(dict.fromkeys(curated(p["slug"], idx) + [i for i in phase_items(pv) if not i.startswith("master-rule-")]))[:16],
         })
     repo = REPOS[p["repo"]]
     out.append({
